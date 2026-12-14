@@ -1,0 +1,163 @@
+.gitignore
+  s_8d4b6ca17326f1::t_4c7c8b45860f7b 1-8
+README.md
+  s_8d4b6ca17326f1::t_b83c07d5b07e16 1-56
+assets/art/backgrounds/bakery-exterior.webp.import
+  s_8d4b6ca17326f1::t_ea0f1da90217de 1-40
+assets/art/backgrounds/bakery-menu.webp.import
+  s_8d4b6ca17326f1::t_18a6a738252430 1-40
+assets/art/backgrounds/bakery-paper.webp.import
+  s_8d4b6ca17326f1::t_03494446bb5969 1-40
+assets/art/backgrounds/bakery-shift.webp.import
+  s_8d4b6ca17326f1::t_7e02c1449590fe 1-40
+assets/art/ui/checked.png.import
+  s_8d4b6ca17326f1::t_e08868734c4230 1-40
+assets/art/ui/grabber-highlight.png.import
+  s_8d4b6ca17326f1::t_2d2dd18b3b08de 1-40
+assets/art/ui/grabber.png.import
+  s_8d4b6ca17326f1::t_06f79861f247c8 1-40
+assets/art/ui/headphones.webp.import
+  s_8d4b6ca17326f1::t_e816929ce5fbb7 1-40
+assets/art/ui/unchecked.png.import
+  s_8d4b6ca17326f1::t_5a4073a0068e4c 1-40
+assets/audio/music/Theres_More_To_Do_2026-12-14T015017.mp3.import
+  s_8d4b6ca17326f1::t_b25fa2972bb72b 1-19
+assets/audio/sfx/menu_tick.wav.import
+  s_8d4b6ca17326f1::t_b1856497ad4312 1-24
+assets/branding/game_icon.png.import
+  s_8d4b6ca17326f1::t_7961409a84f1b5 1-40
+assets/fonts/CinzelDecorative-Bold.ttf.import
+  s_8d4b6ca17326f1::t_2e5504fefee949 1-36
+assets/fonts/CormorantGaramond-Italic.ttf.import
+  s_8d4b6ca17326f1::t_b40baec66f6636 1-36
+assets/fonts/CormorantGaramond.ttf.import
+  s_8d4b6ca17326f1::t_4f7a8933998a63 1-36
+assets/fonts/OFL-CinzelDecorative.txt
+  s_8d4b6ca17326f1::t_0b2efa924cb9b9 1-93
+assets/fonts/OFL-CormorantGaramond.txt
+  s_8d4b6ca17326f1::t_d30c62b42b5876 1-93
+assets/fonts/OFL-SourceSans3.txt
+  s_8d4b6ca17326f1::t_ff847aa2cb1966 1-93
+assets/fonts/SourceSans3.ttf.import
+  s_8d4b6ca17326f1::t_f43eb730779bfc 1-36
+default_bus_layout.tres
+  s_8d4b6ca17326f1::t_79ca866445a483 1-15
+docs/Slenderman_Gets_a_Job_Ultra_Game_Design_Document.md
+  s_8d4b6ca17326f1::t_d0b890a1fd3675 1-528
+docs/art-direction.md
+  s_8d4b6ca17326f1::t_b609ef81b9bdad 1-51
+export_presets.cfg
+  s_8d4b6ca17326f1::t_5f944bc8db0794 1-32
+project.godot
+  s_8d4b6ca17326f1::t_7b9ebda8f4367e 1-37
+resources/audio/bakery_shift.tres
+  s_8d4b6ca17326f1::t_ebb1afbb70e683 1-9
+resources/themes/bakery.tres
+  s_8d4b6ca17326f1::t_9cbfbc270432ab 1-197
+scenes/components/song_transport.tscn
+  s_8d4b6ca17326f1::t_4c2d55a139c609 1-9
+scenes/gameplay/preview.tscn
+  s_8d4b6ca17326f1::t_1712fdd6dff5c8 1-17
+scenes/menus/confirm_quit.tscn
+  s_8d4b6ca17326f1::t_76f81609a92c10 1-13
+scenes/menus/credits.tscn
+  s_8d4b6ca17326f1::t_57cd80c2cdf739 1-15
+scenes/menus/exit.tscn
+  s_8d4b6ca17326f1::t_ceee82b904a55b 1-15
+scenes/menus/main_menu.tscn
+  s_8d4b6ca17326f1::t_bfed4b6a81daee 1-14
+scenes/menus/pause.tscn
+  s_8d4b6ca17326f1::t_7e0b9686a4d930 1-12
+scenes/menus/practice.tscn
+  s_8d4b6ca17326f1::t_36c7f646019186 1-15
+scenes/menus/results.tscn
+  s_8d4b6ca17326f1::t_a8b0d9be08d007 1-15
+scenes/menus/settings.tscn
+  s_8d4b6ca17326f1::t_5fc7a9a1974252 1-14
+scenes/menus/title.tscn
+  s_8d4b6ca17326f1::t_d37a382766b3b5 1-15
+scenes/startup/game.tscn
+  s_8d4b6ca17326f1::t_beba95e5e96d74 1-41
+scenes/startup/headphones.tscn
+  s_8d4b6ca17326f1::t_5f9cafffead5af 1-17
+scenes/startup/logo_intro.tscn
+  s_8d4b6ca17326f1::t_6950ab6b16d0c2 1-13
+scripts/audio/shift_recording.gd
+  s_8d4b6ca17326f1::t_ee789b88c51bd7 1-6
+scripts/audio/shift_recording.gd.uid
+  s_8d4b6ca17326f1::t_504699d0596f85 1
+scripts/audio/song_transport.gd.uid
+  s_8d4b6ca17326f1::t_9368c68981db21 1
+scripts/core/game.gd
+  s_8d4b6ca17326f1::t_b83109030d1b7a 1-203
+scripts/core/game.gd.uid
+  s_8d4b6ca17326f1::t_a8884dda70713f 1
+scripts/core/game_prefs.gd
+  s_8d4b6ca17326f1::t_00e3d9de2ca4a2 1-228
+scripts/core/game_prefs.gd.uid
+  s_8d4b6ca17326f1::t_d11806b4488c22 1
+scripts/gameplay/gameplay_preview.gd
+  s_8d4b6ca17326f1::t_03327fab09669c 1-170
+scripts/gameplay/gameplay_preview.gd.uid
+  s_8d4b6ca17326f1::t_ff1000624110f8 1
+scripts/gameplay/rhythm_hud.gd
+  s_8d4b6ca17326f1::t_5f23518c5cadc3 1-104
+scripts/gameplay/rhythm_hud.gd.uid
+  s_8d4b6ca17326f1::t_5a8e7a7f6e0269 1
+scripts/ui/bakery_ui.gd
+  s_8d4b6ca17326f1::t_93cd7865381b58 1-147
+scripts/ui/bakery_ui.gd.uid
+  s_8d4b6ca17326f1::t_a5e151565bdd08 1
+scripts/ui/flour_dust.gd
+  s_8d4b6ca17326f1::t_966bf083928099 1-35
+scripts/ui/flour_dust.gd.uid
+  s_8d4b6ca17326f1::t_11e9833ad05675 1
+scripts/ui/headphones.gd
+  s_8d4b6ca17326f1::t_56744517d211b2 1-39
+scripts/ui/headphones.gd.uid
+  s_8d4b6ca17326f1::t_45214f5de3f912 1
+scripts/ui/intro.gd
+  s_8d4b6ca17326f1::t_03c5cb1a42ca76 1-55
+scripts/ui/intro.gd.uid
+  s_8d4b6ca17326f1::t_c2f2616a7fa68c 1
+scripts/ui/main_menu.gd
+  s_8d4b6ca17326f1::t_d522ee514aa0ee 1-46
+scripts/ui/main_menu.gd.uid
+  s_8d4b6ca17326f1::t_78d8db32af7247 1
+scripts/ui/playbill.gd
+  s_8d4b6ca17326f1::t_ce93e196d6bfb1 1-93
+scripts/ui/playbill.gd.uid
+  s_8d4b6ca17326f1::t_da1481c6b9aa6a 1
+scripts/ui/settings_screen.gd
+  s_8d4b6ca17326f1::t_56c1112213ef81 1-185
+scripts/ui/settings_screen.gd.uid
+  s_8d4b6ca17326f1::t_b62f26d623519b 1
+scripts/ui/shift_overlay.gd
+  s_8d4b6ca17326f1::t_5f8346484d5d70 1-45
+scripts/ui/shift_overlay.gd.uid
+  s_8d4b6ca17326f1::t_e5bc2db82e2f60 1
+scripts/ui/stage_screen.gd
+  s_8d4b6ca17326f1::t_a614efca64df3a 1-32
+scripts/ui/stage_screen.gd.uid
+  s_8d4b6ca17326f1::t_fbfc2c5ed410ea 1
+scripts/ui/title.gd
+  s_8d4b6ca17326f1::t_865b894711fa93 1-36
+scripts/ui/title.gd.uid
+  s_8d4b6ca17326f1::t_cc04f7ff053606 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "566d8849bd9cc3ce1983fbef1816752b9c97a417",
+  "prompts": {},
+  "sessions": {
+    "s_8d4b6ca17326f1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27232-7e5c-7420-a007-82add6ac39e5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
