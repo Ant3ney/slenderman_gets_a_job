@@ -1,0 +1,375 @@
+scripts/gameplay/note_renderer.gd.uid
+  s_8d4b6ca17326f1::t_4b833e05675d7d 1
+assets/audio/dialogue/s02_01_ruth.mp3.import
+  s_322b1bbac23b69::t_a54fc69e02ab76 1-19
+scripts/gameplay/horror_feedback.gd
+  s_bec79fad6d905a::t_c8f19afb512a85 1-8,12-23,26-27,47-55,59-68,74-81,88-96,103,109,126-132
+  s_bec79fad6d905a::t_89cb051ab8da0b 9-11,25,29,35-37,97-98,100,104-108,110-125
+  s_bec79fad6d905a::t_d8a44618d3e510 24,28,30-34,38-46,56-58,69-73,82-87,99,101-102,133-136
+README.md
+  s_bec79fad6d905a::t_8907f806fd7172 38,44,48,50,52
+  s_322b1bbac23b69::t_9290507f66cf98 3
+  s_8d4b6ca17326f1::t_b71fa969fe662c 13,15,17-20,24-27,60-64,68
+  s_8d4b6ca17326f1::t_502f8bd3fea5e3 72,74
+  s_bec79fad6d905a::t_670855da50be40 40-42,46
+  s_322b1bbac23b69::t_5b16420ecfba4a 66
+  s_8d4b6ca17326f1::t_14e167d63e7252 70
+  s_bec79fad6d905a::t_f9b17101a20ca2 43
+  s_322b1bbac23b69::t_b1c32097db12e4 39,65,67,69
+scripts/audio/adaptive_music_settings.gd.uid
+  s_bec79fad6d905a::t_9bfa6f0102a80d 1
+assets/audio/sfx/radio-static-loop.wav.import
+  s_bec79fad6d905a::t_d8a44618d3e510 24
+  s_bec79fad6d905a::t_661bd8dbdd3e90 1-23
+docs/art-direction.md
+  s_8d4b6ca17326f1::t_eb292f72295d3d 3-4
+  s_bec79fad6d905a::t_670855da50be40 5,14,18,55-63
+  s_bec79fad6d905a::t_89cb051ab8da0b 64
+scripts/ui/settings_screen.gd
+  s_8d4b6ca17326f1::t_20cb2f2bbba1bd 10-11,100-103,118,123-136,201-203
+scripts/audio/adaptive_music.gd
+  s_bec79fad6d905a::t_f69b45c412f5e0 53-60
+  s_bec79fad6d905a::t_b028bc63961c19 99-104,110
+  s_bec79fad6d905a::t_fe75072230a6db 1-52,61-98,105-109,111-178
+scripts/ui/timing_settings.gd.uid
+  s_8d4b6ca17326f1::t_4b833e05675d7d 1
+scripts/gameplay/rhythm_game_controller.gd
+  s_322b1bbac23b69::t_64cd088347dc91 5,26,33-34,45-50,68,89-106,108-109,116-118,128-130,139,148-150,152,162-163,170-173,191,196,212-214,238,240,246-253,272,298-299,313,377
+  s_bec79fad6d905a::t_7f499879ecc817 9,20-21,39,43-44,59,123-124,165-166,217-218,228,274-288,290-291,293-294,311,314-317
+  s_bec79fad6d905a::t_db42a5b9f96d92 4,6,16,22,60-62,120-121,134,137,158,190,195,201-206,227,241,254-267,271,384-385
+  s_8d4b6ca17326f1::t_ab303ec617a41c 1-3,7-8,10-15,17-19,23-25,27-32,35-38,40-42,51-58,63-67,69-88,107,110-115,119,125-127,131-133,135-136,138,140-147,151,153-157,159-161,167-169,185-189,192-194,197-200,207-211,215-216,219-226,229-237,239,242-245,268-270,273,292,310,312,318-376,378-383,386
+  s_322b1bbac23b69::t_a54f150b7ccc53 122
+  s_bec79fad6d905a::t_b028bc63961c19 164,174-184,289,295-297,300-309
+assets/audio/dialogue/s03_05_slenderman.mp3.import
+  s_322b1bbac23b69::t_a54fc69e02ab76 1-19
+scripts/gameplay/beatmap_loader.gd.uid
+  s_8d4b6ca17326f1::t_4b833e05675d7d 1
+export_presets.cfg
+  s_8d4b6ca17326f1::t_168267e95b39e2 9
+  s_8d4b6ca17326f1::t_b71fa969fe662c 10
+resources/audio/bakery_shift.tres
+  s_8d4b6ca17326f1::t_1685ba37b75ad7 4
+  s_bec79fad6d905a::t_fe75072230a6db 1,5-6,12-13
+scripts/gameplay/rhythm_hud.gd
+  s_8d4b6ca17326f1::t_c6bde65786b8b6 4-37,39-102,104-108
+  s_8d4b6ca17326f1::t_ab303ec617a41c 38,103
+resources/charts/slenderman_standard_draft.chart.json
+  s_8d4b6ca17326f1::t_19854b8b6c4427 6,12-15,17-18,34,76,80-81,94,98,102-104,115,125,197,202,214,218,226,235,263,298,316,323,326,341,362,368,389,391,393,399,415,419-422,433,437,448,460,468,472,474-477,481,489-490,509,523,530,534,538,551,556,584-622
+  s_8d4b6ca17326f1::t_760859905f1b2d 1-5,7-11,20-21,623-624
+  s_8d4b6ca17326f1::t_8d4125e8cbef55 16,19,22-33,35-75,77-79,82-93,95-97,99-101,105-114,116-124,126-196,198-201,203-213,215-217,219-225,227-234,236-262,264-297,299-315,317-322,324-325,327-340,342-361,363-367,369-388,390,392,394-398,400-414,416-418,423-432,434-436,438-447,449-459,461-467,469-471,473,478-480,482-488,491-508,510-522,524-529,531-533,535-537,539-550,552-555,557-583
+scripts/core/game_prefs.gd
+  s_8d4b6ca17326f1::t_168267e95b39e2 6,10,108
+  s_8d4b6ca17326f1::t_41ceff9e897427 14,24-25,76-77,152,154-174,245-246
+tests/rhythm_rules.tscn
+  s_8d4b6ca17326f1::t_14e167d63e7252 1-6
+scripts/audio/song_clock.gd.uid
+  s_8d4b6ca17326f1::t_4b833e05675d7d 1
+scripts/gameplay/input_judge.gd
+  s_bec79fad6d905a::t_b028bc63961c19 7,26,30-32
+  s_8d4b6ca17326f1::t_1685ba37b75ad7 1-6,8-25,27-29,33-150
+assets/audio/sfx/slender-scare.wav.import
+  s_bec79fad6d905a::t_d8a44618d3e510 24
+  s_bec79fad6d905a::t_db869c782fa36a 1-23
+scripts/gameplay/bakery_screenplay.gd.uid
+  s_322b1bbac23b69::t_a54fc69e02ab76 1
+scripts/gameplay/cinematic_cue.gd.uid
+  s_8d4b6ca17326f1::t_4b833e05675d7d 1
+ai_context/web-export.md
+  s_8d4b6ca17326f1::t_502f8bd3fea5e3 1-5
+  s_bec79fad6d905a::t_6ba7ce1212ccc5 6
+  s_bec79fad6d905a::t_8907f806fd7172 7
+scripts/gameplay/music_debug.gd
+  s_bec79fad6d905a::t_7f499879ecc817 1-5,7-8,10,12-17,19,21-27,34-40,42-44,53-59,62-65,68-81,86-90,92-94
+  s_bec79fad6d905a::t_b028bc63961c19 6,9,11,18,28-33,45,48-52,60-61,66-67,82-85
+  s_bec79fad6d905a::t_d8deba74ee9f0a 20,41,46-47,91
+assets/audio/dialogue/s03_01_slenderman.mp3.import
+  s_322b1bbac23b69::t_a54fc69e02ab76 1-19
+scenes/components/horror_feedback.tscn
+  s_bec79fad6d905a::t_c8f19afb512a85 1-58
+assets/audio/dialogue/s02_02_eli.mp3.import
+  s_322b1bbac23b69::t_a54fc69e02ab76 1-19
+scenes/components/song_transport.tscn
+  s_bec79fad6d905a::t_725314cd7bed6a 10-14
+scripts/ui/playbill.gd
+  s_bec79fad6d905a::t_db42a5b9f96d92 11,44-48,51,63,77
+  s_8d4b6ca17326f1::t_683f1a29205644 1,9-10,33,64-76,78-79,82-89
+scripts/gameplay/beatmap.gd
+  s_8d4b6ca17326f1::t_1685ba37b75ad7 1-23
+tests/rhythm_rules.gd
+  s_bec79fad6d905a::t_02bd6282aaf81b 15-17,37-39,139-143,159-163,186-253,256,264-276,278-300,303-305,307
+  s_8d4b6ca17326f1::t_14e167d63e7252 1,30,41
+  s_bec79fad6d905a::t_f69b45c412f5e0 254-255,257-263
+  s_8d4b6ca17326f1::t_ec59e157985ebe 2-14,18-29,31,33-36,40,42-53,74-138,144-158,164-185,308-320
+  s_322b1bbac23b69::t_6a04580adec8ca 32,54-64,68-73
+  s_bec79fad6d905a::t_3bcb1ca5ad7f95 301-302,306
+  s_bec79fad6d905a::t_d8deba74ee9f0a 277
+  s_322b1bbac23b69::t_3a9b6834fc78c3 65-67
+assets/audio/dialogue/bakery_street.mp3.import
+  s_322b1bbac23b69::t_a54fc69e02ab76 1-19
+scripts/gameplay/cinematic_director.gd.uid
+  s_8d4b6ca17326f1::t_4b833e05675d7d 1
+scripts/gameplay/bakery_sequence.gd.uid
+  s_322b1bbac23b69::t_a54fc69e02ab76 1
+scripts/gameplay/beatmap.gd.uid
+  s_8d4b6ca17326f1::t_4b833e05675d7d 1
+ai_context/screen-flow.md
+  s_322b1bbac23b69::t_29f42b9e6edb83 7
+  s_8d4b6ca17326f1::t_14e167d63e7252 8
+  s_322b1bbac23b69::t_5b16420ecfba4a 6
+  s_8d4b6ca17326f1::t_502f8bd3fea5e3 1-5
+scripts/gameplay/cinematic_director.gd
+  s_8d4b6ca17326f1::t_ab303ec617a41c 1-11,13-14,16,18,20,25-46
+  s_322b1bbac23b69::t_45484759407c84 12,15,17,19,21-24
+AGENTS.md
+  s_8d4b6ca17326f1::t_502f8bd3fea5e3 1-6,8-16
+  s_8d4b6ca17326f1::t_eb292f72295d3d 7
+scripts/gameplay/beatmap_loader.gd
+  s_8d4b6ca17326f1::t_1685ba37b75ad7 1-25,32-36,38-53,58,65-109
+  s_8d4b6ca17326f1::t_7a76a5a414d1cd 26-31,37,54-57,59-64
+scripts/ui/timing_settings.gd
+  s_8d4b6ca17326f1::t_cb00549fa2369a 1-58
+assets/audio/sfx/bakery-dread-loop.wav.import
+  s_bec79fad6d905a::t_d8a44618d3e510 24
+  s_bec79fad6d905a::t_09fdee9b2510d6 1-23
+scripts/gameplay/horror_feedback.gd.uid
+  s_bec79fad6d905a::t_60f128d65fabfe 1
+scripts/gameplay/note_highway.gd
+  s_8d4b6ca17326f1::t_c6bde65786b8b6 1-8,11-13,15-17,19-48,51,54-81,83-141,145-157
+  s_8d4b6ca17326f1::t_fa8a4512339734 10,14,18,142-144
+  s_322b1bbac23b69::t_d3c7030d9eb8bd 49-50,52-53,82
+  s_322b1bbac23b69::t_14069c4728c531 9
+scripts/gameplay/input_judge.gd.uid
+  s_8d4b6ca17326f1::t_4b833e05675d7d 1
+scripts/gameplay/score_manager.gd
+  s_8d4b6ca17326f1::t_1685ba37b75ad7 1-20,31-61
+  s_8d4b6ca17326f1::t_41ceff9e897427 21-30
+scripts/gameplay/score_manager.gd.uid
+  s_8d4b6ca17326f1::t_4b833e05675d7d 1
+scripts/gameplay/note_renderer.gd
+  s_bec79fad6d905a::t_d8deba74ee9f0a 70
+  s_8d4b6ca17326f1::t_c6bde65786b8b6 1-15,17-19,21-23,25-27,30-68,71-119,123-128,130,132-134
+  s_8d4b6ca17326f1::t_fa8a4512339734 16,20,24,28-29,120-122,129,131
+  s_bec79fad6d905a::t_b028bc63961c19 69
+docs/art-style/Slenderman_Gets_a_Job_Art_Style_Guide_v2.md
+  s_8d4b6ca17326f1::t_5b110927716042 6-59,61-68,70-77,79-97,102-120,122-159,161-204,212-230
+  s_8d4b6ca17326f1::t_816ee93a815591 1-5,60,69,78,98-101,121,160,205-211
+scripts/core/game.gd
+  s_bec79fad6d905a::t_db42a5b9f96d92 27,54,106-108,163-165
+  s_8d4b6ca17326f1::t_683f1a29205644 26,51-53,103,105,109
+  s_8d4b6ca17326f1::t_ab303ec617a41c 13,49,70,72,78,86-87,90,96-97,118-119,125,132-133,170,172,179
+scripts/gameplay/bakery_sequence.gd
+  s_322b1bbac23b69::t_941e30d231b58e 13-15,50,231
+  s_322b1bbac23b69::t_230ba7752251c8 28,70-73,92-94,102,113,121-125,136-139,141-142,151,159,165-174,189
+  s_322b1bbac23b69::t_bba668d9b20b17 1-12,16-27,29-43,45-49,51-69,74-91,95-101,103-104,106-112,114-120,126-135,140,143-150,152-158,160-164,175-188,190-230,232-243,245-247,249-251
+  s_322b1bbac23b69::t_20da0bbad79b38 44,105,244,248
+scripts/audio/song_transport.gd
+  s_bec79fad6d905a::t_4f9850621c9c80 9,24,70,204,223-227
+  s_bec79fad6d905a::t_9be329c0b2b374 10-11,272-276
+  s_8d4b6ca17326f1::t_fe53aaf099d0e7 5-7,18,25-35,40,46-47,52,61-62,66,71,74,88-90,96,99,102-103,105-108,115-118,121,162-164,178-179,203,207-222
+  s_8d4b6ca17326f1::t_e31dd2e97ab4e5 36-39,41
+  s_bec79fad6d905a::t_d8deba74ee9f0a 80-81,262-263,267-270
+  s_bec79fad6d905a::t_725314cd7bed6a 8,14-16,19-21,50,53-60,63-65,67-69,72-73,75-79,92-95,97,104,109,113,119-120,122-123,128-134,136-139,142-153,157,161,165-174,176,180,184-202,205-206,231-233,236-261,264-266,271
+  s_bec79fad6d905a::t_d66533848794f5 91,98
+scripts/gameplay/bakery_screenplay.gd
+  s_322b1bbac23b69::t_0ccbbdf2ca0d2b 1-3,12-23,29-34,50-51,65-67,78-95
+  s_322b1bbac23b69::t_24bb6477a814cc 4-11,35-49,52-64,68-77
+  s_322b1bbac23b69::t_7e6d49cc2ce8a8 24-28
+ai_context/bakery-screenplay.md
+  s_322b1bbac23b69::t_9a94102b56ddb4 525-526
+  s_322b1bbac23b69::t_489a0dc1dcca35 1-524,527-873
+assets/audio/dialogue/s03_02_eli.mp3.import
+  s_322b1bbac23b69::t_a54fc69e02ab76 1-19
+assets/audio/music/music_slenderman_gets_a_job.mp3.import
+  s_8d4b6ca17326f1::t_4b833e05675d7d 6,11
+  s_8d4b6ca17326f1::t_1685ba37b75ad7 1-5,7-10,12-19
+scripts/audio/adaptive_music.gd.uid
+  s_bec79fad6d905a::t_9bfa6f0102a80d 1
+scripts/gameplay/cinematic_cue.gd
+  s_8d4b6ca17326f1::t_ab303ec617a41c 1-6
+scripts/audio/web_song.js
+  s_bec79fad6d905a::t_9be329c0b2b374 5-11
+  s_bec79fad6d905a::t_d8a44618d3e510 141,143,146-150,240-249,251-263,265-299,303-305,307-330,333-340
+  s_bec79fad6d905a::t_89cb051ab8da0b 250,264,331-332
+  s_bec79fad6d905a::t_6ba7ce1212ccc5 300-302,306
+  s_bec79fad6d905a::t_d8deba74ee9f0a 131-137
+  s_bec79fad6d905a::t_1ed7fea87ba393 1-4,12-130,138-140,142,144-145,151-239,341-343
+scripts/gameplay/note_highway.gd.uid
+  s_8d4b6ca17326f1::t_4b833e05675d7d 1
+scripts/audio/song_clock.gd
+  s_bec79fad6d905a::t_725314cd7bed6a 39-43
+  s_8d4b6ca17326f1::t_fe53aaf099d0e7 1-38,44-55
+scripts/gameplay/music_debug.gd.uid
+  s_bec79fad6d905a::t_9bfa6f0102a80d 1
+default_bus_layout.tres
+  s_bec79fad6d905a::t_725314cd7bed6a 1-11,26-35
+assets/audio/dialogue/bakery_bench_tap.mp3.import
+  s_322b1bbac23b69::t_a54fc69e02ab76 1-19
+scripts/audio/adaptive_music_settings.gd
+  s_bec79fad6d905a::t_9be329c0b2b374 9-10
+  s_bec79fad6d905a::t_fe75072230a6db 1-8,11-23
+assets/audio/dialogue/s02_03_ruth.mp3.import
+  s_322b1bbac23b69::t_a54fc69e02ab76 1-19
+assets/audio/dialogue/s03_03_slenderman.mp3.import
+  s_322b1bbac23b69::t_a54fc69e02ab76 1-19
+assets/audio/dialogue/bakery_doorbell.mp3.import
+  s_322b1bbac23b69::t_a54fc69e02ab76 1-19
+scripts/audio/shift_recording.gd
+  s_bec79fad6d905a::t_fe75072230a6db 7-14,16-18
+  s_bec79fad6d905a::t_d8deba74ee9f0a 15
+docs/Slenderman_Gets_a_Job_Ultra_Game_Design_Document.md
+  s_bec79fad6d905a::t_03e4b3908000f2 389
+  s_bec79fad6d905a::t_9be329c0b2b374 388,390
+  s_bec79fad6d905a::t_8907f806fd7172 60,375,377,380-387,391,395-397,477-478
+  s_bec79fad6d905a::t_670855da50be40 392-394
+scripts/ui/headphones.gd
+  s_8d4b6ca17326f1::t_168267e95b39e2 37
+scenes/gameplay/rhythm_game.tscn
+  s_bec79fad6d905a::t_8ed2e0629775ca 1,7,9-11,21
+  s_8d4b6ca17326f1::t_ab303ec617a41c 2-6,8,12-20,22-33
+ai_context/preferences-and-input.md
+  s_bec79fad6d905a::t_8907f806fd7172 7
+  s_8d4b6ca17326f1::t_14e167d63e7252 5,8
+  s_8d4b6ca17326f1::t_502f8bd3fea5e3 1-4,9-10
+  s_8d4b6ca17326f1::t_e31dd2e97ab4e5 6
+assets/audio/dialogue/s03_04_eli.mp3.import
+  s_322b1bbac23b69::t_a54fc69e02ab76 1-19
+ai_context/presentation.md
+  s_322b1bbac23b69::t_82cfd3e64e81af 19
+  s_bec79fad6d905a::t_670855da50be40 18
+  s_8d4b6ca17326f1::t_502f8bd3fea5e3 1-4
+  s_bec79fad6d905a::t_89cb051ab8da0b 17
+  s_322b1bbac23b69::t_29f42b9e6edb83 20
+  s_322b1bbac23b69::t_83270c941f8a2a 9-10
+  s_8d4b6ca17326f1::t_14e167d63e7252 21
+  s_8d4b6ca17326f1::t_eb292f72295d3d 5-8,11-16,22
+ai_context/index.md
+  s_8d4b6ca17326f1::t_eb292f72295d3d 11
+  s_8d4b6ca17326f1::t_14e167d63e7252 9
+  s_322b1bbac23b69::t_5b23dd82f16432 12-13
+  s_8d4b6ca17326f1::t_502f8bd3fea5e3 1-8,10,14-16
+ai_context/rhythm-and-audio.md
+  s_8d4b6ca17326f1::t_14e167d63e7252 9
+  s_bec79fad6d905a::t_8907f806fd7172 5-6
+  s_8d4b6ca17326f1::t_502f8bd3fea5e3 1-4
+  s_bec79fad6d905a::t_9be329c0b2b374 7
+  s_bec79fad6d905a::t_670855da50be40 8
+  s_322b1bbac23b69::t_82cfd3e64e81af 10-11
+assets/art/backgrounds/slenderman-scare.webp.import
+  s_bec79fad6d905a::t_5593b1697ae879 1-40
+assets/art/screenplay/s01.webp.import
+  s_322b1bbac23b69::t_30e34908f16081 1-40
+assets/art/screenplay/s02.webp.import
+  s_322b1bbac23b69::t_9878ed778dd7ec 1-40
+assets/art/screenplay/s03.webp.import
+  s_322b1bbac23b69::t_534491d45a20bc 1-40
+assets/art/screenplay/s04.webp.import
+  s_322b1bbac23b69::t_0452af35c74f5a 1-40
+assets/art/screenplay/s05.webp.import
+  s_322b1bbac23b69::t_5ab3e4eb49f5f4 1-40
+assets/art/screenplay/s06.webp.import
+  s_322b1bbac23b69::t_9b141c45e71af3 1-40
+assets/art/screenplay/s07.webp.import
+  s_322b1bbac23b69::t_0b5024fc13da94 1-40
+assets/art/screenplay/s08.webp.import
+  s_322b1bbac23b69::t_35ac17a110fe59 1-40
+assets/art/screenplay/s09.webp.import
+  s_322b1bbac23b69::t_eacafb466391e8 1-40
+assets/art/screenplay/s10.webp.import
+  s_322b1bbac23b69::t_3af2779a122296 1-40
+assets/art/screenplay/s11.webp.import
+  s_322b1bbac23b69::t_7797d03a48aa86 1-40
+assets/art/screenplay/s12.webp.import
+  s_322b1bbac23b69::t_24adb0c035137a 1-40
+assets/art/screenplay/s13.webp.import
+  s_bec79fad6d905a::t_81b81b98bcb886 1-40
+assets/art/screenplay/s14.webp.import
+  s_322b1bbac23b69::t_847b7c06916580 1-40
+assets/art/screenplay/s14a.webp.import
+  s_322b1bbac23b69::t_bb209e180e6649 1-40
+assets/art/screenplay/s15.webp.import
+  s_322b1bbac23b69::t_90379f9dd68ffd 1-40
+assets/art/screenplay/s15a.webp.import
+  s_322b1bbac23b69::t_21ca8451efdd07 1-40
+assets/art/screenplay/s16.webp.import
+  s_322b1bbac23b69::t_43426b24ef27db 1-40
+assets/art/screenplay/s17.webp.import
+  s_bec79fad6d905a::t_14629592787ba2 1-40
+assets/art/screenplay/s18.webp.import
+  s_322b1bbac23b69::t_2bcdc8740b78b4 1-40
+assets/art/screenplay/s19.webp.import
+  s_322b1bbac23b69::t_6b86f6e3653cce 1-40
+assets/art/screenplay/s20.webp.import
+  s_322b1bbac23b69::t_9c451808d51468 1-40
+assets/art/screenplay/s21.webp.import
+  s_bec79fad6d905a::t_7a6253fbc4817c 1-40
+assets/art/screenplay/s22.webp.import
+  s_bec79fad6d905a::t_be8c7130972724 1-40
+assets/art/screenplay/s23.webp.import
+  s_322b1bbac23b69::t_5bf0df6e0f1333 1-40
+assets/art/screenplay/s24.webp.import
+  s_322b1bbac23b69::t_8ef9d6c03caaa3 1-40
+assets/art/screenplay/s24a.webp.import
+  s_322b1bbac23b69::t_4e766fab7369d4 1-40
+assets/art/screenplay/s25.webp.import
+  s_322b1bbac23b69::t_f24a6522296bbb 1-40
+assets/art/screenplay/s25a.webp.import
+  s_bec79fad6d905a::t_e7808c098d5cb9 1-40
+assets/art/screenplay/s26.webp.import
+  s_322b1bbac23b69::t_4be30fb3e98c97 1-40
+assets/art/screenplay/s27.webp.import
+  s_322b1bbac23b69::t_ddd0c7c707f755 1-40
+assets/art/screenplay/s27a.webp.import
+  s_bec79fad6d905a::t_cd1f85202d7c15 1-40
+assets/art/screenplay/s28.webp.import
+  s_bec79fad6d905a::t_955d1d0b3065cd 1-40
+assets/art/screenplay/s28a.webp.import
+  s_bec79fad6d905a::t_739b4e13883d1f 1-40
+assets/art/screenplay/s29.webp.import
+  s_322b1bbac23b69::t_70e16e8f8236fe 1-40
+assets/art/screenplay/s30.webp.import
+  s_322b1bbac23b69::t_b564e8385a4b1c 1-40
+assets/audio/dialogue/s30_01_ruth.mp3.import
+  s_322b1bbac23b69::t_18a87d04b2e711 1-19
+assets/audio/dialogue/s30_02_eli.mp3.import
+  s_322b1bbac23b69::t_3360a561a5c270 1-19
+assets/audio/dialogue/s30_03_slenderman.mp3.import
+  s_322b1bbac23b69::t_aabf00ecc4b08c 1-19
+assets/audio/dialogue/s30_04_eli.mp3.import
+  s_322b1bbac23b69::t_c40f95ab295e38 1-19
+assets/audio/dialogue/s30_05_slenderman.mp3.import
+  s_322b1bbac23b69::t_ae5652d41ebd60 1-19
+tests/rhythm_rules.gd.uid
+  s_8d4b6ca17326f1::t_69bc42113c5d3d 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "90c2776f6026e7a093b898fe0c893dc0ca542c03",
+  "prompts": {},
+  "sessions": {
+    "s_322b1bbac23b69": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27298-f72d-7e52-bd32-7fb29f00c8ec",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    },
+    "s_8d4b6ca17326f1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27232-7e5c-7420-a007-82add6ac39e5",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    },
+    "s_bec79fad6d905a": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2727a-2b3c-7c40-a0ce-9e5a6303fc67",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
