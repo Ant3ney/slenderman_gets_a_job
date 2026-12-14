@@ -1,0 +1,8 @@
+.godot/
+.import/
+.export/
+builds/*
+!builds/.gdignore
+.DS_Store
+Thumbs.db
+*.tmp

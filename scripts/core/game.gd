@@ -1,0 +1,203 @@
+extends Control
+
+const INTRO := preload("res://scenes/startup/logo_intro.tscn")
+const PAUSE := preload("res://scenes/menus/pause.tscn")
+const CONFIRM_QUIT := preload("res://scenes/menus/confirm_quit.tscn")
+const SETTINGS := preload("res://scenes/menus/settings.tscn")
+const SCREENS := {
+	&"headphones": preload("res://scenes/startup/headphones.tscn"),
+	&"title": preload("res://scenes/menus/title.tscn"),
+	&"main_menu": preload("res://scenes/menus/main_menu.tscn"),
+	&"practice": preload("res://scenes/menus/practice.tscn"),
+	&"credits": preload("res://scenes/menus/credits.tscn"),
+	&"gameplay": preload("res://scenes/gameplay/preview.tscn"),
+	&"results": preload("res://scenes/menus/results.tscn"),
+	&"exit": preload("res://scenes/menus/exit.tscn"),
+}
+
+@onready var _screen_layer: Control = $ScreenLayer
+@onready var _overlay_layer: Control = $OverlayLayer
+@onready var _curtain: ColorRect = $Curtain
+
+var _screen: StageScreen
+var _overlay: StageScreen
+var _switching := false
+var _practice := false
+var _foreground := true
+var _browser_focus_callback: JavaScriptObject
+
+
+func _ready() -> void:
+	_apply_theme()
+	GamePrefs.accessibility_changed.connect(_apply_theme)
+	_screen = _mount(INTRO, _screen_layer)
+	if OS.has_feature("web"):
+		_connect_browser_focus()
+	else:
+		get_tree().auto_accept_quit = false
+		get_window().close_requested.connect(_route.bind(&"quit"))
+
+
+func _apply_theme() -> void:
+	theme = BakeryUI.active_theme()
+
+
+func _mount(packed: PackedScene, layer: Control) -> StageScreen:
+	var instance := packed.instantiate() as StageScreen
+	if instance is GameplayPreview:
+		instance.practice = _practice
+	instance.requested.connect(_route)
+	layer.add_child(instance)
+	return instance
+
+
+func _route(destination: StringName) -> void:
+	if _switching:
+		return
+	match destination:
+		&"pause":
+			_open_pause()
+		&"resume":
+			_resume()
+		&"restart":
+			_clear_overlay()
+			(_screen as GameplayPreview).restart_preview()
+		&"settings":
+			if _screen is GameplayPreview:
+				_show_overlay(SETTINGS)
+			else:
+				_switch(SETTINGS)
+		&"back_settings":
+			GamePrefs.flush()
+			if _screen is GameplayPreview:
+				_show_overlay(PAUSE)
+			else:
+				_switch(SCREENS[&"main_menu"])
+		&"quit":
+			if OS.has_feature("web"):
+				_switch(SCREENS[&"exit"])
+			else:
+				if _screen is GameplayPreview:
+					(_screen as GameplayPreview).pause_preview()
+				_show_overlay(CONFIRM_QUIT)
+		&"cancel_quit":
+			if _screen is GameplayPreview:
+				_show_overlay(PAUSE)
+			else:
+				_clear_overlay()
+				_screen.focus_primary()
+		&"exit_application":
+			if _screen is GameplayPreview:
+				(_screen as GameplayPreview).stop_preview()
+			GamePrefs.flush()
+			get_tree().quit()
+		&"gameplay", &"practice_play", &"replay":
+			if destination != &"replay":
+				_practice = destination == &"practice_play"
+			_switch(SCREENS[&"gameplay"])
+		_:
+			if SCREENS.has(destination):
+				_switch(SCREENS[destination])
+
+
+func _switch(packed: PackedScene) -> void:
+	_switching = true
+	_curtain.mouse_filter = Control.MOUSE_FILTER_STOP
+	if _screen is GameplayPreview:
+		(_screen as GameplayPreview).stop_preview()
+	await _fade_to(1.0, 0.17)
+	_clear_overlay()
+	_screen_layer.remove_child(_screen)
+	_screen.queue_free()
+	_screen = _mount(packed, _screen_layer)
+	if _screen is GameplayPreview and not _foreground:
+		_open_pause()
+	if not is_instance_valid(_overlay):
+		_screen.focus_primary()
+	await _fade_to(0.0, 0.27)
+	_curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_switching = false
+	if _screen is GameplayPreview:
+		(_screen as GameplayPreview).reveal_finished()
+
+
+func _fade_to(alpha: float, duration: float) -> void:
+	if GamePrefs.reduced_motion:
+		_curtain.color.a = alpha
+		await get_tree().process_frame
+		return
+	var tween := create_tween()
+	tween.tween_property(_curtain, "color:a", alpha, duration).set_trans(Tween.TRANS_SINE)
+	await tween.finished
+
+
+func _show_overlay(packed: PackedScene) -> void:
+	_clear_overlay()
+	_screen.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
+	_overlay = _mount(packed, _overlay_layer)
+	_overlay.focus_primary()
+
+
+func _clear_overlay() -> void:
+	if is_instance_valid(_overlay):
+		_overlay_layer.remove_child(_overlay)
+		_overlay.queue_free()
+		_overlay = null
+	if is_instance_valid(_screen):
+		_screen.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_ENABLED
+
+
+func _open_pause() -> void:
+	if _screen is GameplayPreview and not (_screen as GameplayPreview).paused:
+		(_screen as GameplayPreview).pause_preview()
+		_show_overlay(PAUSE)
+
+
+func _resume() -> void:
+	if _screen is GameplayPreview and _foreground:
+		_clear_overlay()
+		(_screen as GameplayPreview).resume_preview()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _switching:
+		get_viewport().set_input_as_handled()
+		return
+	var pad_pause := event.is_action_pressed(&"pause_game") and _screen is GameplayPreview
+	if not event.is_action_pressed(&"ui_cancel") and not pad_pause:
+		return
+	var receiver := _overlay if is_instance_valid(_overlay) else _screen
+	if receiver.handle_back():
+		get_viewport().set_input_as_handled()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_lost_focus()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		_foreground = true
+
+
+func _connect_browser_focus() -> void:
+	var window := JavaScriptBridge.get_interface("window")
+	var document := JavaScriptBridge.get_interface("document")
+	_browser_focus_callback = JavaScriptBridge.create_callback(_on_browser_focus_event)
+	document.addEventListener("visibilitychange", _browser_focus_callback)
+	window.addEventListener("blur", _browser_focus_callback)
+	window.addEventListener("focus", _browser_focus_callback)
+
+
+func _on_browser_focus_event(arguments: Array) -> void:
+	var event: JavaScriptObject = arguments[0]
+	var blurred := String(event.type) == "blur"
+	var hidden := bool(JavaScriptBridge.eval("document.hidden", true))
+	if blurred or hidden:
+		_lost_focus()
+	else:
+		_foreground = true
+
+
+func _lost_focus() -> void:
+	_foreground = false
+	_open_pause()
+	GamePrefs.flush()

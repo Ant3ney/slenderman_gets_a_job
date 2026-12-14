@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="ShiftRecording" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/shift_recording.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/Theres_More_To_Do_2026-12-14T015017.mp3" id="2"]
+
+[resource]
+script = ExtResource("1")
+title = "There’s More to Do"
+audio = ExtResource("2")
