@@ -10,7 +10,7 @@ const SCREENS := {
 	&"main_menu": preload("res://scenes/menus/main_menu.tscn"),
 	&"practice": preload("res://scenes/menus/practice.tscn"),
 	&"credits": preload("res://scenes/menus/credits.tscn"),
-	&"gameplay": preload("res://scenes/gameplay/preview.tscn"),
+	&"gameplay": preload("res://scenes/gameplay/rhythm_game.tscn"),
 	&"results": preload("res://scenes/menus/results.tscn"),
 	&"exit": preload("res://scenes/menus/exit.tscn"),
 }
@@ -23,6 +23,8 @@ var _screen: StageScreen
 var _overlay: StageScreen
 var _switching := false
 var _practice := false
+var _result: ScoreManager
+var _result_was_loss := false
 var _foreground := true
 var _browser_focus_callback: JavaScriptObject
 
@@ -44,8 +46,12 @@ func _apply_theme() -> void:
 
 func _mount(packed: PackedScene, layer: Control) -> StageScreen:
 	var instance := packed.instantiate() as StageScreen
-	if instance is GameplayPreview:
+	if instance is RhythmGameController:
 		instance.practice = _practice
+	elif instance is Playbill and instance.page == Playbill.Page.RESULTS:
+		instance.performance = _result
+		instance.practice_result = _practice
+		instance.failed_result = _result_was_loss
 	instance.requested.connect(_route)
 	layer.add_child(instance)
 	return instance
@@ -61,15 +67,15 @@ func _route(destination: StringName) -> void:
 			_resume()
 		&"restart":
 			_clear_overlay()
-			(_screen as GameplayPreview).restart_preview()
+			(_screen as RhythmGameController).restart_gameplay()
 		&"settings":
-			if _screen is GameplayPreview:
+			if _screen is RhythmGameController:
 				_show_overlay(SETTINGS)
 			else:
 				_switch(SETTINGS)
 		&"back_settings":
 			GamePrefs.flush()
-			if _screen is GameplayPreview:
+			if _screen is RhythmGameController:
 				_show_overlay(PAUSE)
 			else:
 				_switch(SCREENS[&"main_menu"])
@@ -77,24 +83,30 @@ func _route(destination: StringName) -> void:
 			if OS.has_feature("web"):
 				_switch(SCREENS[&"exit"])
 			else:
-				if _screen is GameplayPreview:
-					(_screen as GameplayPreview).pause_preview()
+				if _screen is RhythmGameController:
+					(_screen as RhythmGameController).pause_gameplay()
 				_show_overlay(CONFIRM_QUIT)
 		&"cancel_quit":
-			if _screen is GameplayPreview:
+			if _screen is RhythmGameController:
 				_show_overlay(PAUSE)
 			else:
 				_clear_overlay()
 				_screen.focus_primary()
 		&"exit_application":
-			if _screen is GameplayPreview:
-				(_screen as GameplayPreview).stop_preview()
+			if _screen is RhythmGameController:
+				(_screen as RhythmGameController).stop_gameplay()
 			GamePrefs.flush()
 			get_tree().quit()
 		&"gameplay", &"practice_play", &"replay":
 			if destination != &"replay":
 				_practice = destination == &"practice_play"
+			_result = null
 			_switch(SCREENS[&"gameplay"])
+		&"results":
+			var gameplay := _screen as RhythmGameController
+			_result = gameplay.result
+			_result_was_loss = gameplay.lost
+			_switch(SCREENS[&"results"])
 		_:
 			if SCREENS.has(destination):
 				_switch(SCREENS[destination])
@@ -103,22 +115,22 @@ func _route(destination: StringName) -> void:
 func _switch(packed: PackedScene) -> void:
 	_switching = true
 	_curtain.mouse_filter = Control.MOUSE_FILTER_STOP
-	if _screen is GameplayPreview:
-		(_screen as GameplayPreview).stop_preview()
+	if _screen is RhythmGameController:
+		(_screen as RhythmGameController).stop_gameplay()
 	await _fade_to(1.0, 0.17)
 	_clear_overlay()
 	_screen_layer.remove_child(_screen)
 	_screen.queue_free()
 	_screen = _mount(packed, _screen_layer)
-	if _screen is GameplayPreview and not _foreground:
+	if _screen is RhythmGameController and not _foreground:
 		_open_pause()
 	if not is_instance_valid(_overlay):
 		_screen.focus_primary()
 	await _fade_to(0.0, 0.27)
 	_curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_switching = false
-	if _screen is GameplayPreview:
-		(_screen as GameplayPreview).reveal_finished()
+	if _screen is RhythmGameController:
+		(_screen as RhythmGameController).reveal_finished()
 
 
 func _fade_to(alpha: float, duration: float) -> void:
@@ -148,22 +160,23 @@ func _clear_overlay() -> void:
 
 
 func _open_pause() -> void:
-	if _screen is GameplayPreview and not (_screen as GameplayPreview).paused:
-		(_screen as GameplayPreview).pause_preview()
+	var gameplay := _screen as RhythmGameController
+	if gameplay and not gameplay.paused and not gameplay.lost:
+		gameplay.pause_gameplay()
 		_show_overlay(PAUSE)
 
 
 func _resume() -> void:
-	if _screen is GameplayPreview and _foreground:
+	if _screen is RhythmGameController and _foreground:
 		_clear_overlay()
-		(_screen as GameplayPreview).resume_preview()
+		(_screen as RhythmGameController).resume_gameplay()
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if _switching:
 		get_viewport().set_input_as_handled()
 		return
-	var pad_pause := event.is_action_pressed(&"pause_game") and _screen is GameplayPreview
+	var pad_pause := event.is_action_pressed(&"pause_game") and _screen is RhythmGameController
 	if not event.is_action_pressed(&"ui_cancel") and not pad_pause:
 		return
 	var receiver := _overlay if is_instance_valid(_overlay) else _screen

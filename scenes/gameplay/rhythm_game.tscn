@@ -1,0 +1,33 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/rhythm_game_controller.gd" id="1"]
+[ext_resource type="Texture2D" path="res://assets/art/backgrounds/bakery-shift.webp" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/components/song_transport.tscn" id="3"]
+[ext_resource type="Script" path="res://scripts/gameplay/cinematic_director.gd" id="4"]
+[ext_resource type="Script" path="res://scripts/audio/adaptive_music_settings.gd" id="5"]
+
+[sub_resource type="Resource" id="AdaptiveMusicSettings"]
+script = ExtResource("5")
+
+[node name="RhythmGame" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+backdrop = ExtResource("2")
+music_settings = SubResource("AdaptiveMusicSettings")
+
+[node name="CinematicDirector" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("4")
+
+[node name="SongTransport" parent="." instance=ExtResource("3")]

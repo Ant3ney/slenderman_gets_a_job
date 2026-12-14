@@ -1,0 +1,7 @@
+# Web export
+
+Read this when exporting the game or debugging behavior specific to the browser.
+
+- The `Web` preset exports a single-threaded Compatibility build to `builds/web/index.html`. The build files stay together on the static host. The README gives the import, release export, and local HTTP serving commands. [Export preset](../export_presets.cfg) · [Project settings](../project.godot) · [Web export steps](../README.md#web-export)
+- The export preset bundles the chart JSON and the local Web Audio script explicitly. The headphone screen checks browser user activation and unlocks audio before the title. Keep a keyboard or mouse path through that screen. The stems use the Web Audio output clock. Their gain and saturation run through Web Audio nodes in the single-threaded export. The horror beds loop in that AudioContext on a separate effects gain. [Export preset](../export_presets.cfg) · [Headphone screen](../scripts/ui/headphones.gd) · [Web Audio backend](../scripts/audio/web_song.js)
+- Browser blur and document visibility changes feed the same pause path as desktop focus loss. Verify repeated pauses, resume at the held offset, and playback stopping on exit from the rhythm scene. Append `?music_debug` to audition the stage fades and try seeking during collapse. [Game router](../scripts/core/game.gd) · [Audio transport](../scripts/audio/song_transport.gd) · [Developer controls](../README.md#music-mix)

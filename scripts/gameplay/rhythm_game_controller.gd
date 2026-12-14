@@ -1,0 +1,386 @@
+class_name RhythmGameController
+extends StageScreen
+
+const HORROR_EFFECTS := preload("res://scenes/components/horror_feedback.tscn")
+const HIGHWAY_FADE_SECONDS := 0.45
+
+@export var recording: ShiftRecording = preload("res://resources/audio/bakery_shift.tres")
+@export_file("*.json") var chart_path := "res://resources/charts/slenderman_standard_draft.chart.json"
+@export var music_settings := AdaptiveMusicSettings.new()
+
+@onready var _transport: SongTransport = $SongTransport
+@onready var _cinematic: CinematicDirector = $CinematicDirector
+
+var practice := false
+var paused := false
+var lost := false
+var result: ScoreManager
+
+var _clock: SongClock
+var _music: AdaptiveMusic
+var _music_debug: MusicDebug
+var _horror: HorrorFeedback
+var _chart: Beatmap
+var _judge: InputJudge
+var _score := ScoreManager.new()
+var _sequence := BakerySequence.new()
+var _highway := NoteHighway.new()
+var _hud := RhythmHUD.new()
+var _held: Array[Dictionary] = [{}, {}, {}, {}]
+var _held_mask := 0
+var _revealed := false
+var _started := false
+var _song_ended := false
+var _fade_rhythm := true
+var _leaving := false
+
+
+func _ready() -> void:
+	_transport.set_recording(recording)
+	_transport.finished.connect(_song_finished)
+	_transport.playback_failed.connect(_playback_failed)
+	_clock = SongClock.new(_transport)
+	_music = AdaptiveMusic.new(music_settings)
+	_transport.set_stem_mix(_music.mix)
+	_cinematic.stage(backdrop, BakeryScreenplay.song_cues())
+	BakeryUI.place(self, _sequence, BakeryUI.STAGE)
+	_sequence.setup(_cinematic, backdrop)
+	_sequence.opening_finished.connect(_start_once)
+	_sequence.coda_finished.connect(func() -> void: requested.emit(&"results"))
+	_sequence.pause_requested.connect(func() -> void: requested.emit(&"pause"))
+
+	_load_chart()
+	BakeryUI.place(self, _highway, BakeryUI.STAGE)
+	_highway.setup(_chart, _judge)
+	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	BakeryUI.place(self, _hud, BakeryUI.STAGE)
+	_hud.setup(recording.title if recording else "Bakery Shift", _clock.duration(), practice, _score)
+	_hud.pause_requested.connect(func() -> void: requested.emit(&"pause"))
+	_setup_music_debug()
+	_horror = HORROR_EFFECTS.instantiate() as HorrorFeedback
+	BakeryUI.place(self, _horror, BakeryUI.STAGE)
+	_horror.scare_finished.connect(_finish_loss)
+	if not _transport.available():
+		_hud.show_notice("Recording unavailable.")
+	elif _chart == null:
+		_hud.show_notice("Chart unavailable. The recording will still play.")
+	Input.joy_connection_changed.connect(_on_controller_connection)
+	_prepare_shift()
+	_render(0.0)
+
+
+func _load_chart() -> void:
+	if not _transport.available():
+		return
+	var loader := BeatmapLoader.new()
+	_chart = loader.load_file(chart_path, _clock.duration())
+	if _chart == null:
+		push_warning(loader.error)
+		return
+	_judge = InputJudge.new()
+	_judge.setup(_chart)
+	_judge.settled.connect(_note_settled)
+	_judge.struck.connect(_note_struck)
+
+
+func reveal_finished() -> void:
+	_revealed = true
+	if not paused:
+		_begin_shift()
+
+
+func _prepare_shift() -> void:
+	_highway.hide()
+	_hud.hide()
+	if practice:
+		_sequence.stop()
+		_sequence.show_song()
+	else:
+		_sequence.prepare_opening()
+		primary = _sequence.entry
+
+
+func _begin_shift() -> void:
+	if not _revealed:
+		return
+	if practice:
+		_start_once()
+	else:
+		_sequence.reveal_opening()
+
+
+func _start_once() -> void:
+	if _started or not _revealed or _leaving:
+		return
+	_started = true
+	_fade_rhythm = not GamePrefs.reduced_motion and _transport.available()
+	_sequence.show_song()
+	_cinematic.sync(0.0)
+	_sync_held()
+	lost = false
+	_horror.reset()
+	_horror.set_paused(false)
+	_music.reset()
+	_transport.set_stem_mix(_music.mix)
+	_clock.start()
+	if _judge:
+		_judge.restore_held(_judgment_time(0.0), _held_mask)
+	_render(0.0)
+	_highway.show()
+	_hud.show()
+
+
+func pause_gameplay() -> void:
+	if paused or _leaving or lost:
+		return
+	_clock.pause()
+	_horror.set_paused(true)
+	paused = true
+	_sequence.set_paused(true)
+	_hud.set_paused(true)
+	_reset_held()
+	_render(_clock.sample())
+
+
+func resume_gameplay() -> void:
+	paused = false
+	_hud.set_paused(false)
+	_sequence.set_paused(false)
+	if _song_ended:
+		return
+	if not _started:
+		_begin_shift()
+		return
+	_sync_held()
+	if _judge:
+		_judge.restore_held(_judgment_time(_clock.sample()), _held_mask)
+	_clock.resume()
+	_horror.set_paused(false)
+
+
+func restart_gameplay() -> void:
+	_clock.stop()
+	_horror.reset()
+	_reset_chart()
+	if _music_debug:
+		_music_debug.show_error("")
+	paused = false
+	_hud.set_paused(false)
+	_started = false
+	_song_ended = false
+	_prepare_shift()
+	_sequence.set_paused(false)
+	_begin_shift()
+	_render(0.0)
+
+
+func _reset_chart(start_at := 0.0) -> void:
+	_score.reset()
+	result = null
+	if _judge:
+		_judge.setup(_chart, start_at)
+	_cinematic.reset()
+	_highway.reset()
+	_hud.reset()
+
+
+func stop_gameplay() -> void:
+	_leaving = true
+	_clock.stop()
+	_horror.stop()
+	_sequence.stop()
+	_reset_held()
+
+
+func _process(delta: float) -> void:
+	if paused or not _started or _song_ended or _leaving or lost:
+		return
+	var time := _clock.sample()
+	if _judge:
+		_judge.advance(_judgment_time(time))
+	_music.advance(time)
+	_transport.set_stem_mix(_music.mix)
+	_horror.update_mix(_music.stage, delta)
+	if _music.stage == AdaptiveMusic.Stage.COLLAPSE and not _music.overridden and is_zero_approx(_music.mix.y):
+		_begin_loss()
+		return
+	_cinematic.sync(time)
+	_render(time)
+
+
+func _render(time: float) -> void:
+	var alpha := smoothstep(0.0, HIGHWAY_FADE_SECONDS, time) if _fade_rhythm else 1.0
+	_highway.modulate.a = alpha
+	_hud.modulate.a = alpha
+	_hud.frame(time, _clock.duration())
+	_highway.render(time, time + GamePrefs.visual_offset_ms * 0.001, _held_mask)
+	if _music_debug and _music_debug.visible:
+		_music_debug.frame(_music, _transport)
+
+
+func _judgment_time(time: float) -> float:
+	return time - GamePrefs.input_offset_ms * 0.001
+
+
+func _note_settled(_note: int, rating: ScoreManager.Judgment) -> void:
+	_score.record(rating)
+	if _transport.is_playing():
+		_music.record(rating, _clock.sample())
+
+
+func _note_struck(lane: int, rating: ScoreManager.Judgment) -> void:
+	var time := _clock.sample()
+	_highway.strike(lane, time)
+	_hud.judgment(rating, time)
+
+
+func _song_finished() -> void:
+	if _leaving or lost or _song_ended:
+		return
+	_song_ended = true
+	_horror.stop()
+	if _judge:
+		_judge.finish(_clock.duration())
+		result = _score
+	_cinematic.sync(_clock.duration())
+	if practice:
+		requested.emit(&"results")
+	else:
+		_highway.hide()
+		_hud.hide()
+		if _music_debug:
+			_music_debug.hide()
+		_sequence.play_coda()
+
+
+func _begin_loss() -> void:
+	lost = true
+	result = _score if _judge else null
+	_clock.stop()
+	_reset_held()
+	_hud.set_paused(true)
+	_horror.play_scare()
+
+
+func _finish_loss() -> void:
+	if not _leaving:
+		requested.emit(&"results")
+
+
+func _playback_failed(message: String) -> void:
+	_horror.stop()
+	_fade_rhythm = false
+	_hud.show_notice(message)
+	if _music_debug:
+		_music_debug.show_error(message)
+
+
+func _setup_music_debug() -> void:
+	var show_on_start := OS.has_feature("web") and bool(JavaScriptBridge.eval(
+		"new URLSearchParams(location.search).has('music_debug')", true
+	))
+	if not (show_on_start or OS.is_debug_build()):
+		return
+	_music_debug = MusicDebug.new()
+	BakeryUI.place(self, _music_debug, BakeryUI.STAGE)
+	_music_debug.setup()
+	_music_debug.stage_requested.connect(_simulate_music_stage)
+	_music_debug.automatic_requested.connect(_music.use_judgments)
+	_music_debug.seek_requested.connect(_seek_debug)
+	_music_debug.visible = show_on_start
+
+
+func _simulate_music_stage(stage: AdaptiveMusic.Stage) -> void:
+	_music.simulate(stage, _clock.sample())
+
+
+func _seek_debug(seconds: float) -> void:
+	if not _started or _song_ended or lost:
+		return
+	var previous := _clock.sample()
+	var time := clampf(previous + seconds, 0.0, maxf(0.0, _clock.duration() - 0.1))
+	_music.shift_time(time - previous)
+	_clock.seek(time)
+	_reset_chart(_judgment_time(time))
+	_sync_held()
+	if _judge:
+		_judge.restore_held(_judgment_time(time), _held_mask)
+	_cinematic.sync(time)
+	_render(time)
+
+
+func _input(event: InputEvent) -> void:
+	if paused or not _started or _song_ended or _leaving or lost or event.is_echo():
+		return
+	if _music_debug and event is InputEventKey and event.pressed and event.physical_keycode == KEY_F2:
+		_music_debug.visible = not _music_debug.visible
+		get_viewport().set_input_as_handled()
+		return
+	if not (event is InputEventKey or event is InputEventJoypadButton):
+		return
+	var device := -1 if event is InputEventKey else event.device
+	for lane in Beatmap.LANE_COUNT:
+		var action := GamePrefs.RHYTHM_ACTIONS[lane]
+		if event.is_action_pressed(action):
+			_set_source(lane, device, true)
+		elif event.is_action_released(action):
+			_set_source(lane, device, false)
+		else:
+			continue
+		get_viewport().set_input_as_handled()
+		return
+
+
+func _set_source(lane: int, device: int, pressed: bool) -> void:
+	var was_held := not _held[lane].is_empty()
+	if pressed:
+		_held[lane][device] = true
+	else:
+		_held[lane].erase(device)
+	var is_held := not _held[lane].is_empty()
+	if was_held == is_held:
+		return
+	var bit := 1 << lane
+	if is_held:
+		_held_mask |= bit
+	else:
+		_held_mask &= ~bit
+	if _judge:
+		var time := _judgment_time(_clock.sample())
+		if is_held:
+			_judge.press(lane, time)
+		else:
+			_judge.release(lane, time)
+
+
+func _reset_held() -> void:
+	_held_mask = 0
+	for sources in _held:
+		sources.clear()
+
+
+func _sync_held() -> void:
+	_reset_held()
+	var controllers := Input.get_connected_joypads()
+	for lane in Beatmap.LANE_COUNT:
+		if Input.is_physical_key_pressed(GamePrefs.physical_key(lane)):
+			_held[lane][-1] = true
+		var button := GamePrefs.PAD_BUTTONS[lane] as JoyButton
+		for device in controllers:
+			if Input.is_joy_button_pressed(device, button):
+				_held[lane][device] = true
+		if not _held[lane].is_empty():
+			_held_mask |= 1 << lane
+
+
+func _on_controller_connection(device: int, connected: bool) -> void:
+	if connected or paused or not _started or _song_ended or _leaving or lost:
+		return
+	for lane in Beatmap.LANE_COUNT:
+		_set_source(lane, device, false)
+
+
+func handle_back() -> bool:
+	if not lost:
+		requested.emit(&"pause")
+	return true

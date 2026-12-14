@@ -1,4 +1,14 @@
-[gd_resource type="AudioBusLayout" format=3]
+[gd_resource type="AudioBusLayout" load_steps=3 format=3]
+
+[sub_resource type="AudioEffectDistortion" id="Distortion_vocals"]
+resource_name = "Vocal saturation"
+mode = 4
+keep_hf_hz = 96000.0
+
+[sub_resource type="AudioEffectDistortion" id="Distortion_instrumental"]
+resource_name = "Instrumental saturation"
+mode = 4
+keep_hf_hz = 96000.0
 
 [resource]
 bus/1/name = &"Music"
@@ -13,3 +23,13 @@ bus/2/mute = false
 bus/2/bypass_fx = false
 bus/2/volume_db = 0.0
 bus/2/send = &"Master"
+bus/3/name = &"Vocals"
+bus/3/volume_db = 0.0
+bus/3/send = &"Music"
+bus/3/effect/0/effect = SubResource("Distortion_vocals")
+bus/3/effect/0/enabled = true
+bus/4/name = &"Instrumental"
+bus/4/volume_db = 0.0
+bus/4/send = &"Music"
+bus/4/effect/0/effect = SubResource("Distortion_instrumental")
+bus/4/effect/0/enabled = true

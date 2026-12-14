@@ -1,6 +1,8 @@
 # Bakery artwork
 
-All five illustrations were made with the built-in OpenAI ImageGen tool for this project. The source PNGs were kept intact. Each project image is a WebP sized for its placement.
+This inventory documents the existing illustrations. For new art, follow the approved v2 direction. [Art Style Guide v2](art-style/Slenderman_Gets_a_Job_Art_Style_Guide_v2.md)
+
+The illustrations were made with the built-in OpenAI ImageGen tool for this project. The source PNGs were kept intact. Each project image is a WebP sized for its placement.
 
 | Artwork | Placement | Image description | Size |
 | --- | --- | --- | ---: |
@@ -9,10 +11,11 @@ All five illustrations were made with the built-in OpenAI ImageGen tool for this
 | [Prep bench](../assets/art/backgrounds/bakery-shift.webp) | Gameplay preview | Slenderman and Eli work side by side at a floured oak bench with an old iron oven behind them. | 90,912 bytes |
 | [Playbill paper](../assets/art/backgrounds/bakery-paper.webp) | Secondary screens | Decorative dark blue paper with wheat printed near its outer edges. | 24,030 bytes |
 | [Radio headset](../assets/art/ui/headphones.webp) | Headphone recommendation | A vintage wired headset with brass-trimmed ear cups and a short coiled cord. | 36,302 bytes |
+| [Slenderman scare](../assets/art/backgrounds/slenderman-scare.webp) | Musical collapse | The faceted baker leans into the camera in the sunrise bakery. | 81,568 bytes |
 
 ## Generation prompts
 
-The same art direction prefaced each prompt.
+The five earlier illustrations shared this art direction.
 
 ```text
 Coherent art direction for the original indie game Slenderman Gets a Job: exquisitely hand-painted, plein-air storybook gouache with dry-brush texture on old plaster, simplified expressive Art Deco-era theater silhouettes, restrained vintage print grain, deep coal blue #182630, muted green #4B5C49, warm ochre #D69A51, dark oak brown, ivory highlights. Cinematic and atmospheric, warm everyday human humor with a slight gothic undertone. No modern objects, no game typography, no interface, no framing border, no watermarks.
@@ -49,3 +52,13 @@ Use: isolated square transparent-background game illustration. An original small
 ```
 
 The paper and exterior also establish the menu palette. Replace the art with the same aspect ratio so the scene can retain its existing layout.
+
+### Slenderman scare
+
+The built-in ImageGen tool used the [approved low-poly gameplay reference](art-style/Slenderman_Gets_a_Job_Art_Reference_v2.png) as the starting frame.
+
+```text
+Edit the supplied approved Slenderman Gets a Job game screenshot into one new full-screen jumpscare frame from the exact same game and bakery. Preserve the retro low-poly 3D rendering, flat polygon faces and matte low-res coarse pixel textures. Change the shot to an extremely close, head-on view of the tall faceless baker from the left side of the source. His complete angular neutral-white blank oval head with no facial features is thrust toward Eli's eye-level camera, centered and very large, occupying roughly half the frame height. His dark angular shoulders, black suit, white collar, black tie and recognizable coarse tan baker's apron fill the lower frame. Head slightly tilted, looking directly into the lens without a face. Let the abrupt impossible proximity be the scare. Keep recognizable rough-textured bakery timbers, sunrise window and warm amber oven behind him at the edges. Light the planes with the existing warm dawn and a cooler shadow side, with high enough contrast that the head reads instantly. Same stylized real-time game look, strong geometric silhouette, matching character proportions and faceting. Wide 16:9 horizontal game frame, tight centered crop safe for a 1280 by 720 viewport. Render only the image, with no lettering, interface, scan lines, overlays, other figures in the foreground, or gore.
+```
+
+The scare uses Anthony's full recording. ElevenLabs Sound Effects v2 supplied the [radio static](../assets/audio/sfx/radio-static-loop.wav) and [bakery ambience](../assets/audio/sfx/bakery-dread-loop.wav), which were trimmed into loops. [ElevenLabs Sound Effects](https://elevenlabs.io/sound-effects)

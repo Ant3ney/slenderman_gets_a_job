@@ -1,0 +1,251 @@
+class_name BakerySequence
+extends Control
+
+signal opening_finished
+signal coda_finished
+signal pause_requested
+
+enum Scene { EXTERIOR, OPENING, SONG, CODA }
+
+const ART := "res://assets/art/screenplay/%s.webp"
+const AUDIO := "res://assets/audio/dialogue/%s.mp3"
+const LINE_GAP := 0.22
+const ORDER_Y := 265.0
+const COMPANY_ORDER_Y := 438.0
+const COMPANY_ORDER_SHOTS := ["s24", "s24a", "s25", "s25a", "s27", "s27a"]
+
+var entry: Button
+
+var _director: CinematicDirector
+var _bench: Texture2D
+var _bench_inset: Panel
+var _order: Panel
+var _order_status: Label
+var _captions: Panel
+var _speaker: Label
+var _line: Label
+var _pause: Button
+var _skip: Button
+var _voice := AudioStreamPlayer.new()
+var _effects := AudioStreamPlayer.new()
+var _wait := Timer.new()
+var _scene := Scene.SONG
+var _shot := ""
+var _line_index := 0
+var _ready_to_open := false
+var _paused := false
+
+
+func setup(director: CinematicDirector, fallback: Texture2D) -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_director = director
+	_bench = _load_art("s04")
+	if _bench == null:
+		_bench = fallback
+	_director.cue_reached.connect(_on_cue)
+	_director.timeline_reset.connect(_clear_order)
+	_bench_inset = BakeryUI.plaque(self, Rect2(927, 332, 320, 185))
+	BakeryUI.art(_bench_inset, _bench, Rect2(4, 4, 312, 177))
+	_bench_inset.hide()
+	_order = BakeryUI.plaque(self, Rect2(31, ORDER_Y, 253, 114))
+	BakeryUI.label(_order, "Order for the hall · 12", Rect2(14, 8, 225, 29), 22, &"Accent")
+	_order_status = BakeryUI.label(_order, "", Rect2(14, 40, 225, 61), 20)
+	_order_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_order.hide()
+
+	_captions = BakeryUI.plaque(self, Rect2(196, 561, 888, 123))
+	_speaker = BakeryUI.label(_captions, "", Rect2(24, 8, 840, 28), 22, &"Accent")
+	_line = BakeryUI.label(_captions, "", Rect2(24, 33, 840, 77), 25)
+	_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_captions.hide()
+
+	entry = BakeryUI.button("Open the bakery door")
+	BakeryUI.place(self, entry, Rect2(496, 617, 288, 55))
+	entry.pressed.connect(_open_door)
+	entry.hide()
+	_pause = BakeryUI.button("Pause")
+	BakeryUI.place(self, _pause, Rect2(1127, 31, 119, 52))
+	_pause.pressed.connect(func() -> void: pause_requested.emit())
+	_pause.hide()
+	_skip = BakeryUI.button("Skip")
+	BakeryUI.place(self, _skip, Rect2(1028, 36, 85, 42))
+	_skip.pressed.connect(_skip_dialogue)
+	_skip.hide()
+
+	_voice.bus = &"SFX"
+	_effects.bus = &"SFX"
+	add_child(_voice)
+	add_child(_effects)
+	add_child(_wait)
+	_wait.one_shot = true
+	_wait.timeout.connect(_advance_dialogue)
+	_voice.finished.connect(func() -> void: _wait.start(LINE_GAP))
+
+
+func prepare_opening() -> void:
+	stop()
+	_scene = Scene.EXTERIOR
+	_show_shot("s01")
+	entry.disabled = true
+	entry.show()
+	_pause.show()
+	_skip.tooltip_text = "Skip opening"
+	_skip.disabled = true
+	_skip.show()
+
+
+func reveal_opening() -> void:
+	if _scene != Scene.EXTERIOR or _ready_to_open:
+		return
+	_ready_to_open = true
+	entry.disabled = _paused
+	_skip.disabled = _paused
+	if not _paused:
+		entry.grab_focus()
+	_play_effect("bakery_street", -10.0, true)
+
+
+func show_song() -> void:
+	_scene = Scene.SONG
+	entry.hide()
+	_captions.hide()
+	_pause.hide()
+	_skip.hide()
+	_show_shot("s04")
+
+
+func play_coda() -> void:
+	_scene = Scene.CODA
+	_line_index = 0
+	_pause.show()
+	_skip.tooltip_text = "Skip closing dialogue"
+	_skip.disabled = _paused
+	_skip.show()
+	if not _paused:
+		_skip.grab_focus()
+	_advance_dialogue()
+
+
+func set_paused(paused: bool) -> void:
+	_paused = paused
+	_wait.paused = paused
+	_voice.stream_paused = paused
+	_effects.stream_paused = paused
+	_pause.disabled = paused
+	entry.disabled = paused or not _ready_to_open
+	_skip.disabled = paused or (_scene == Scene.EXTERIOR and not _ready_to_open)
+	if paused:
+		return
+	if entry.visible:
+		entry.grab_focus()
+	elif _skip.visible:
+		_skip.grab_focus()
+
+
+func stop() -> void:
+	_wait.stop()
+	_voice.stop()
+	_effects.stop()
+	_ready_to_open = false
+	_captions.hide()
+	_skip.hide()
+	_clear_order()
+
+
+func _open_door() -> void:
+	if _scene != Scene.EXTERIOR or _paused or not _ready_to_open:
+		return
+	entry.hide()
+	_skip.grab_focus()
+	_scene = Scene.OPENING
+	_line_index = 0
+	_show_shot("s02")
+	_play_effect("bakery_doorbell", -4.0)
+	_wait.start(0.5)
+
+
+func _skip_dialogue() -> void:
+	if _skip.disabled or not _skip.visible:
+		return
+	stop()
+	if _scene == Scene.CODA:
+		coda_finished.emit()
+	else:
+		opening_finished.emit()
+
+
+func _advance_dialogue() -> void:
+	var lines := BakeryScreenplay.OPENING if _scene == Scene.OPENING else BakeryScreenplay.CODA
+	if _line_index >= lines.size():
+		_captions.hide()
+		if _scene == Scene.OPENING:
+			_play_effect("bakery_bench_tap")
+			opening_finished.emit()
+		elif _line_index == lines.size():
+			_line_index += 1
+			_play_effect("bakery_doorbell", -6.0)
+			_wait.start(0.8)
+		else:
+			stop()
+			coda_finished.emit()
+		return
+
+	var line: Array = lines[_line_index]
+	_line_index += 1
+	_show_shot(line[0])
+	_set_caption(line[2], line[3])
+	var clip := _load_audio(line[1]) if not String(line[1]).is_empty() else null
+	if clip:
+		_voice.stream = clip
+		_voice.play()
+	else:
+		_wait.start(maxf(1.75, _line.text.length() / 20.0))
+
+
+func _set_caption(speaker: String, copy: String) -> void:
+	_speaker.text = speaker
+	_line.text = copy
+	_captions.show()
+
+
+func _on_cue(cue: CinematicCue) -> void:
+	match cue.action:
+		&"bakery_shot":
+			_show_shot(cue.payload["id"])
+		&"bakery_order":
+			_order_status.text = cue.payload["status"]
+			_order.visible = not _order_status.text.is_empty()
+
+
+func _clear_order() -> void:
+	_order.hide()
+
+
+func _show_shot(shot: String) -> void:
+	if shot == _shot:
+		return
+	_shot = shot
+	var texture := _bench if shot == "s04" else _load_art(shot)
+	_director.show_artwork(texture if texture else _bench)
+	_bench_inset.visible = texture != null and shot in BakeryScreenplay.MEMORIES
+	_order.position.y = COMPANY_ORDER_Y if shot in COMPANY_ORDER_SHOTS else ORDER_Y
+
+
+func _load_art(shot: String) -> Texture2D:
+	var path := ART % shot
+	return load(path) as Texture2D if ResourceLoader.exists(path) else null
+
+
+func _load_audio(cue: String) -> AudioStreamMP3:
+	var path := AUDIO % cue
+	return load(path) as AudioStreamMP3 if ResourceLoader.exists(path) else null
+
+
+func _play_effect(cue: String, gain := 0.0, loop := false) -> void:
+	_effects.stop()
+	var clip := _load_audio(cue)
+	if clip:
+		clip.loop = loop
+		_effects.stream = clip
+		_effects.volume_db = gain
+		_effects.play()

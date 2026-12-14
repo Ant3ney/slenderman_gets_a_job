@@ -34,6 +34,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if not activated:
 			_prompt.text = "Click or press a keyboard key to enable browser audio."
 			return
+		SongTransport.unlock_web_audio()
 		if GamePrefs.fullscreen:
 			GamePrefs.apply_fullscreen()
 	requested.emit(&"title")

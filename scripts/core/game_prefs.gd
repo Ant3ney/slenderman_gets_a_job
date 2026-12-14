@@ -3,13 +3,15 @@ extends Node
 signal accessibility_changed
 signal bindings_changed
 signal save_failed
+signal audio_changed
 
 const SAVE_PATH := "user://preferences.cfg"
 const RHYTHM_ACTIONS: Array[StringName] = [&"rhythm_press", &"rhythm_fold", &"rhythm_slide", &"rhythm_check"]
-const ACTION_NAMES: Array[String] = ["Press", "Fold", "Slide", "Check"]
+const ACTION_NAMES: Array[String] = ["Lane 1", "Lane 2", "Lane 3", "Lane 4"]
 const DEFAULT_KEYS: Array[int] = [KEY_D, KEY_F, KEY_J, KEY_K]
 const PAD_BUTTONS: Array[int] = [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_X, JOY_BUTTON_A, JOY_BUTTON_RIGHT_SHOULDER]
 const PAD_LABELS: Array[String] = ["LB", "X", "A", "RB"]
+const MAX_TIMING_OFFSET_MS := 250
 
 var master := 0.85
 var music := 1.0
@@ -19,6 +21,8 @@ var fullscreen := false
 var reduced_motion := false
 var high_contrast := false
 var intro_seen := false
+var input_offset_ms := 0
+var visual_offset_ms := 0
 
 var _keys: Array[int] = []
 var _config := ConfigFile.new()
@@ -69,6 +73,8 @@ func _read_preferences() -> void:
 	reduced_motion = bool(_config.get_value("display", "reduced_motion", reduced_motion))
 	high_contrast = bool(_config.get_value("display", "high_contrast", high_contrast))
 	intro_seen = bool(_config.get_value("startup", "intro_seen", intro_seen))
+	input_offset_ms = _read_timing_offset("input_ms")
+	visual_offset_ms = _read_timing_offset("visual_ms")
 
 	for lane in RHYTHM_ACTIONS.size():
 		var key := int(_config.get_value("controls", RHYTHM_ACTIONS[lane], DEFAULT_KEYS[lane]))
@@ -99,6 +105,7 @@ func _apply_audio() -> void:
 	AudioServer.set_bus_mute(master_index, muted)
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(&"Music"), music)
 	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index(&"SFX"), sfx)
+	audio_changed.emit()
 
 
 func play_click() -> void:
@@ -142,11 +149,29 @@ func mark_intro_seen() -> void:
 
 
 func key_label(lane: int) -> String:
-	var physical_key := _keys[lane] as Key
+	var key := physical_key(lane)
 	if OS.has_feature("web") or DisplayServer.get_name() == "headless":
-		return OS.get_keycode_string(physical_key)
-	var logical_key := DisplayServer.keyboard_get_keycode_from_physical(physical_key)
-	return OS.get_keycode_string(logical_key if logical_key != KEY_NONE else physical_key)
+		return OS.get_keycode_string(key)
+	var logical_key := DisplayServer.keyboard_get_keycode_from_physical(key)
+	return OS.get_keycode_string(logical_key if logical_key != KEY_NONE else key)
+
+
+func physical_key(lane: int) -> Key:
+	return _keys[lane] as Key
+
+
+func _read_timing_offset(field: String) -> int:
+	return clampi(int(_config.get_value("timing", field, 0)), -MAX_TIMING_OFFSET_MS, MAX_TIMING_OFFSET_MS)
+
+
+func set_input_offset(milliseconds: int) -> void:
+	input_offset_ms = clampi(milliseconds, -MAX_TIMING_OFFSET_MS, MAX_TIMING_OFFSET_MS)
+	_queue_save()
+
+
+func set_visual_offset(milliseconds: int) -> void:
+	visual_offset_ms = clampi(milliseconds, -MAX_TIMING_OFFSET_MS, MAX_TIMING_OFFSET_MS)
+	_queue_save()
 
 
 func is_bindable_key(key: int) -> bool:
@@ -217,6 +242,8 @@ func flush() -> void:
 	_config.set_value("display", "reduced_motion", reduced_motion)
 	_config.set_value("display", "high_contrast", high_contrast)
 	_config.set_value("startup", "intro_seen", intro_seen)
+	_config.set_value("timing", "input_ms", input_offset_ms)
+	_config.set_value("timing", "visual_ms", visual_offset_ms)
 	for lane in RHYTHM_ACTIONS.size():
 		_config.set_value("controls", RHYTHM_ACTIONS[lane], _keys[lane])
 	if _config.save(SAVE_PATH) == OK:

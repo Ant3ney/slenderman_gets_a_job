@@ -7,6 +7,8 @@ var _capture: Control
 var _capture_prompt: Label
 var _capture_lane := -1
 var _save_status: Label
+var _timing_button: Button
+var _timing: TimingSettings
 
 
 func _ready() -> void:
@@ -95,6 +97,10 @@ func _build_bindings() -> void:
 	BakeryUI.place(self, restore, Rect2(704, 505, 293, 51))
 	restore.pressed.connect(GamePrefs.restore_bindings)
 	_controls.append(restore)
+	_timing_button = BakeryUI.button("Timing Calibration")
+	BakeryUI.place(self, _timing_button, Rect2(704, 571, 293, 48))
+	_timing_button.pressed.connect(_open_timing)
+	_controls.append(_timing_button)
 
 
 func _link_settings_focus() -> void:
@@ -109,9 +115,23 @@ func _link_settings_focus() -> void:
 		left.focus_neighbor_right = left.get_path_to(right)
 	for index in _controls.size():
 		var right := _controls[index]
-		right.focus_neighbor_left = right.get_path_to(_audio_display[index])
+		right.focus_neighbor_left = right.get_path_to(_audio_display[mini(index, _audio_display.size() - 1)])
 	primary.focus_neighbor_right = primary.get_path_to(_controls.back())
 	_controls.back().focus_neighbor_right = _controls.back().get_path_to(primary)
+
+
+func _open_timing() -> void:
+	_timing = TimingSettings.new()
+	_timing.closed.connect(_close_timing)
+	BakeryUI.place(self, _timing, BakeryUI.STAGE)
+
+
+func _close_timing() -> void:
+	remove_child(_timing)
+	_timing.queue_free()
+	_timing = null
+	_timing_button.grab_focus()
+	GamePrefs.flush()
 
 
 func _begin_capture(lane: int) -> void:
@@ -178,7 +198,9 @@ func _show_save_error() -> void:
 
 
 func handle_back() -> bool:
-	if is_instance_valid(_capture):
+	if is_instance_valid(_timing):
+		_close_timing()
+	elif is_instance_valid(_capture):
 		_stop_capture()
 	else:
 		requested.emit(&"back_settings")

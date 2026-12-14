@@ -1,9 +1,13 @@
-[gd_resource type="Resource" script_class="ShiftRecording" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="ShiftRecording" load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/audio/shift_recording.gd" id="1"]
-[ext_resource type="AudioStream" path="res://assets/audio/music/Theres_More_To_Do_2026-12-14T015017.mp3" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/music_slenderman_gets_a_job.mp3" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/theres_more_to_do_vocals.mp3" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/theres_more_to_do_instrumental.mp3" id="4"]
 
 [resource]
 script = ExtResource("1")
 title = "There’s More to Do"
 audio = ExtResource("2")
+vocals = ExtResource("3")
+instrumental = ExtResource("4")

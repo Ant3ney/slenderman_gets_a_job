@@ -57,7 +57,7 @@ The emotional curve is **apprehension, disbelief, delight, embarrassment, relief
 - **Let the lesson cost somebody something small.** Eli has to say he checked a box before doing the work. Slenderman gives up the roll he saved for tea. The scene gives honesty a consequence and gives generosity a visible price.
 - **Let Slenderman mean it.** He works steadily and believes the song. The comedy comes from seeing a man with that silhouette take pride in an even row of rolls.
 - **Stage the music as dialogue.** Eli's question starts the number. Slenderman's melody makes a claim about work. Eli's mistake puts the claim to a test. His voice joins the refrain after he has acted on it.
-- **Keep the first shift moving.** Timing feedback gives the player room to improve. The band, story, and order stay on schedule through a rough performance.
+- **Keep the first shift moving.** Timing feedback gives the player room to improve. The sound of the number responds to their playing while the song and story stay on schedule.
 
 ### Audience and tone
 
@@ -372,10 +372,28 @@ Record the spoken bridge against the instrumental so it lands in its allotted ba
 
 ### Delivery for the game
 
-- Deliver a reference mix and phase-aligned 48 kHz WAV stems for the band, lead vocal, supporting vocals, and authored count-in or work percussion. All stems start at the first sample of the count-in and share the same 3:16 endpoint.
+- Deliver an isolated vocal and one accompaniment mix, led by piano. Both files share the same start, sample rate, and ending. Keep the full-song recording for reference and fallback playback.
 - Deliver sync references for the first beat of bar 1, all section downbeats, the bar 47 drop, the spoken bridge lines, and the final cadence. A click export helps check the chart against the same master.
-- Deliver one-shot props and the room loop separately. Use the synchronized work percussion stem for authored choreography and the one-shots for player feedback.
+- Deliver one-shot props and the room loop separately. Use the song timeline for authored choreography and the one-shots for player feedback.
 - Export a lyric and dialogue time sheet with speaker, start and end time, and text. Mark sung lyrics in the caption data so the display follows the performance during practice and at full speed.
+
+### Performance-reactive mix
+
+Every run starts with both tracks clean and at their intended levels. The first missed note starts a vocal fade. Further misses advance the deterioration path.
+
+| Deterioration stage | Vocal | Accompaniment |
+| --- | --- | --- |
+| Perfect | Normal and clean | Normal and clean |
+| Reduced vocals | Quiet and clean | Normal and clean |
+| Vocal deterioration | Quiet and heavily overdriven | Normal and clean |
+| Musical deterioration | Quiet and heavily overdriven | Normal gain with heavy overdrive |
+| Musical collapse | Quiet and heavily overdriven | Faded out |
+
+Static and eerie room tone grow louder as the mix deteriorates. If the player recovers, clear the vocal first, then clear any accompaniment distortion and restore the affected gains. Fade out both sound effects as the clean mix returns.
+
+Once the accompaniment has faded out in musical collapse, stop the run. Play the static sting and flash the close-up of Slenderman, then show **Shift Failed** with a retry option. Hold the scare image steady when reduced motion is enabled. A developer can preview collapse and its recovery with the manual stage controls.
+
+Use recent settled note judgments for the mix. Perfect builds recovery faster than Good, and rests leave performance alone. Give track gains and distortion smooth fades with adjustable thresholds and cooldowns. Both recordings follow the same clock through inaudible passages, pause, resume, restart, and seek. The player hears the consequences of their timing through the music.
 
 ### Standalone music prompt
 
@@ -456,7 +474,8 @@ Practice supports a selected section, a preparatory count, and playback at 75%, 
 
 | Component | Responsibility |
 | --- | --- |
-| Audio transport | Schedule the aligned music stems together. Expose song position and support count-in, pause, restart, and section practice. |
+| Audio transport | Schedule the aligned vocal and accompaniment together. Expose song position and support count-in, pause, restart, and section practice. |
+| Adaptive mix | Fade each track's gain and distortion from recent note judgments while the transport runs. |
 | Chart scheduler | Read beat-chart timing and expose upcoming input targets, hold tails, tutorial events, and cue-ready states. |
 | Input judge | Convert timestamped presses and releases to the transport's timing space, match an eligible cue, and settle its judgment once. |
 | Scene timeline | Run dialogue, camera, props, light transitions, and assured story outcomes from authored cues and chapter states. |

@@ -1,3 +1,4 @@
+class_name Playbill
 extends StageScreen
 
 enum Page { PRACTICE, CREDITS, RESULTS, EXIT }
@@ -5,7 +6,9 @@ enum Page { PRACTICE, CREDITS, RESULTS, EXIT }
 @export var page: Page
 @export var recording: ShiftRecording = preload("res://resources/audio/bakery_shift.tres")
 
-var _metrics: Control
+var performance: ScoreManager
+var practice_result := false
+var failed_result := false
 
 
 func _ready() -> void:
@@ -27,12 +30,8 @@ func _practice() -> void:
 	_centered_title("Practice", 140)
 	BakeryUI.label(self, recording.title, Rect2(260, 281, 760, 60), 47, &"Accent", true)
 	BakeryUI.label(
-		self, "Try the four bench actions in the unscored preview.",
+		self, "Play the full chart and practice your timing.",
 		Rect2(210, 357, 860, 46), 26, &"Label", true
-	)
-	BakeryUI.label(
-		self, "Section selection and practice speeds are planned for the full game.",
-		Rect2(210, 406, 860, 34), 21, &"Quiet", true
 	)
 	primary = action("Start Practice", Rect2(403, 515, 218, 54), &"practice_play")
 	var back := action("Main Menu", Rect2(646, 515, 218, 54), &"main_menu")
@@ -42,13 +41,14 @@ func _practice() -> void:
 func _credits() -> void:
 	_centered_title("Credits", 52, 66)
 	_credit_row(200, "Game development", "Contributor credits pending")
-	_credit_row(264, "Game design", "Slenderman Gets a Job Ultra Game Design Document")
-	_credit_row(328, "Music", "%s · %s" % [recording.title, recording.credits])
-	_credit_row(392, "Visual assets", "Original bakery and headphone illustrations by OpenAI ImageGen")
-	_credit_row(456, "Special thanks", "The Godot Engine community")
+	_credit_row(260, "Game design", "Slenderman Gets a Job Ultra Game Design Document")
+	_credit_row(320, "Music", "%s · %s" % [recording.title, recording.credits])
+	_credit_row(380, "Visual assets", "Bakery, headphone, and scare artwork by OpenAI ImageGen")
+	_credit_row(440, "Sound effects", "Scary ambience and radio static by ElevenLabs (elevenlabs.io)")
+	_credit_row(500, "Special thanks", "The Godot Engine community")
 	BakeryUI.label(
 		self, "Cinzel Decorative, Cormorant Garamond, and Source Sans 3 · SIL Open Font License",
-		Rect2(154, 538, 972, 36), 18, &"Quiet", true
+		Rect2(154, 559, 972, 32), 18, &"Quiet", true
 	)
 	primary = action("Main Menu", Rect2(537, 600, 206, 50), &"main_menu")
 
@@ -60,18 +60,33 @@ func _credit_row(y: int, role: String, name_or_note: String) -> void:
 
 
 func _results() -> void:
-	_centered_title("SHIFT COMPLETE", 119, 79)
-	BakeryUI.label(self, recording.title, Rect2(260, 259, 760, 62), 44, &"Accent", true)
-	BakeryUI.label(self, "Unscored gameplay preview", Rect2(210, 341, 860, 52), 27, &"Label", true)
+	_centered_title("SHIFT FAILED" if failed_result else "SHIFT COMPLETE", 59, 79)
+	var subtitle := "%s · Practice" % recording.title if practice_result else recording.title
+	BakeryUI.label(self, subtitle, Rect2(260, 188, 760, 59), 40, &"Accent", true)
+	if performance:
+		_result_value("Final Score", str(performance.score), 382)
+		_result_value("Accuracy", "%.1f%%" % (performance.accuracy() * 100.0), 640)
+		_result_value("Highest Combo", str(performance.highest_combo), 898)
+		BakeryUI.rule(self, Vector2(640, 395), 720)
+		_result_count("Perfect", performance.perfect, 382)
+		_result_count("Good", performance.good, 640)
+		_result_count("Miss", performance.misses, 898)
+	else:
+		BakeryUI.label(self, "No chart results for this shift.", Rect2(210, 341, 860, 52), 27, &"Label", true)
 
-	_metrics = Control.new()
-	_metrics.name = "PerformanceMetrics"
-	_metrics.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	BakeryUI.place(self, _metrics, Rect2(244, 405, 792, 98))
-
-	primary = action("Replay Song", Rect2(414, 525, 205, 56), &"replay")
-	var back := action("Main Menu", Rect2(646, 525, 225, 56), &"main_menu")
+	primary = action("Retry Shift" if failed_result else "Replay Song", Rect2(414, 559, 205, 56), &"replay")
+	var back := action("Main Menu", Rect2(646, 559, 225, 56), &"main_menu")
 	_link_pair(primary, back)
+
+
+func _result_value(copy: String, value: String, center: int) -> void:
+	BakeryUI.label(self, copy, Rect2(center - 120, 267, 240, 32), 23, &"Quiet", true)
+	BakeryUI.label(self, value, Rect2(center - 120, 296, 240, 78), 63, &"Heading", true)
+
+
+func _result_count(copy: String, count: int, center: int) -> void:
+	BakeryUI.label(self, copy, Rect2(center - 100, 421, 200, 32), 23, &"Quiet", true)
+	BakeryUI.label(self, str(count), Rect2(center - 100, 453, 200, 55), 42, &"Heading", true)
 
 
 func _exit_page() -> void:
