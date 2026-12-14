@@ -3,7 +3,7 @@
 [ext_resource type="Script" path="res://scripts/gameplay/horror_feedback.gd" id="1"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/radio-static-loop.wav" id="2"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/bakery-dread-loop.wav" id="3"]
-[ext_resource type="AudioStream" path="res://assets/audio/sfx/slender-scare.wav" id="4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/slender-scare-voiced.wav" id="4"]
 [ext_resource type="Texture2D" path="res://assets/art/backgrounds/slenderman-scare.webp" id="5"]
 
 [node name="HorrorFeedback" type="Control"]

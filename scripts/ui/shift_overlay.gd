@@ -2,6 +2,8 @@ extends StageScreen
 
 @export var confirm_quit := false
 
+var _resume_hint: Label
+
 
 func _ready() -> void:
 	BakeryUI.tint(self, Color(0.021, 0.039, 0.052, 0.72))
@@ -21,9 +23,16 @@ func _build_pause() -> void:
 	choices.append(action("Settings", Rect2(479, 355, 322, 54), &"settings", &"MenuChoice"))
 	choices.append(action("Main Menu", Rect2(479, 419, 322, 54), &"main_menu", &"MenuChoice"))
 	choices.append(action("Quit", Rect2(479, 483, 322, 54), &"quit", &"MenuChoice"))
-	BakeryUI.label(self, "Esc / B   Resume", Rect2(460, 552, 360, 42), 19, &"Quiet", true)
+	_resume_hint = BakeryUI.label(self, "", Rect2(460, 552, 360, 42), 19, &"Quiet", true)
+	ControllerInput.prompts_changed.connect(_refresh_resume_hint)
+	_refresh_resume_hint()
 	BakeryUI.link_vertical(choices)
 	primary = choices[0]
+
+
+func _refresh_resume_hint() -> void:
+	var back := ControllerInput.back_label() if ControllerInput.using_controller() else "Esc"
+	_resume_hint.text = "%s   Resume" % back
 
 
 func _build_confirmation() -> void:

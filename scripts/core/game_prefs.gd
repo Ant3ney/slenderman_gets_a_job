@@ -9,8 +9,6 @@ const SAVE_PATH := "user://preferences.cfg"
 const RHYTHM_ACTIONS: Array[StringName] = [&"rhythm_press", &"rhythm_fold", &"rhythm_slide", &"rhythm_check"]
 const ACTION_NAMES: Array[String] = ["Lane 1", "Lane 2", "Lane 3", "Lane 4"]
 const DEFAULT_KEYS: Array[int] = [KEY_D, KEY_F, KEY_J, KEY_K]
-const PAD_BUTTONS: Array[int] = [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_X, JOY_BUTTON_A, JOY_BUTTON_RIGHT_SHOULDER]
-const PAD_LABELS: Array[String] = ["LB", "X", "A", "RB"]
 const MAX_TIMING_OFFSET_MS := 250
 
 var master := 0.85
@@ -45,10 +43,6 @@ func _ready() -> void:
 	_click.bus = &"SFX"
 	_click.volume_db = -13.0
 	add_child(_click)
-
-	_add_controller_binding(&"ui_accept", JOY_BUTTON_A)
-	_add_controller_binding(&"ui_cancel", JOY_BUTTON_B)
-	_add_controller_binding(&"pause_game", JOY_BUTTON_START)
 
 	if fullscreen and not OS.has_feature("web"):
 		apply_fullscreen()
@@ -156,6 +150,10 @@ func key_label(lane: int) -> String:
 	return OS.get_keycode_string(logical_key if logical_key != KEY_NONE else key)
 
 
+func active_lane_label(lane: int) -> String:
+	return ControllerInput.lane_label(lane) if ControllerInput.using_controller() else key_label(lane)
+
+
 func physical_key(lane: int) -> Key:
 	return _keys[lane] as Key
 
@@ -211,18 +209,7 @@ func _apply_bindings() -> void:
 		var key := InputEventKey.new()
 		key.physical_keycode = _keys[lane] as Key
 		InputMap.action_add_event(action, key)
-		var pad := InputEventJoypadButton.new()
-		pad.button_index = PAD_BUTTONS[lane] as JoyButton
-		InputMap.action_add_event(action, pad)
-
-
-func _add_controller_binding(action: StringName, button: JoyButton) -> void:
-	if not InputMap.has_action(action):
-		InputMap.add_action(action)
-	var event := InputEventJoypadButton.new()
-	event.button_index = button
-	if not InputMap.action_has_event(action, event):
-		InputMap.action_add_event(action, event)
+		InputMap.action_add_event(action, ControllerInput.button_event(ControllerInput.LANE_BUTTONS[lane]))
 
 
 func _queue_save() -> void:

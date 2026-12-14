@@ -272,11 +272,11 @@ The playable view holds Eli at his current workstation. Scene direction moves hi
 | Lane, left to right | Action | Default keyboard | Default controller | Shape | Work animation |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Press | D | Left shoulder | Circle | Push dough down and forward with the heel of the hand. |
-| 2 | Fold | F | West face button | Chevron | Fold dough, then paper or a towel as the task changes. |
+| 2 | Fold | F | D-pad Down | Chevron | Fold dough, then paper or a towel as the task changes. |
 | 3 | Slide | J | South face button | Arrow | Guide a tray, plate, or bag across the bench. |
 | 4 | Check | K | Right shoulder | Square | Verify a tag or count a row, then mark a number where the scene calls for it. |
 
-All four bindings can be remapped. Active props change with the scene while each lane keeps its action and icon. In the example of the packing lesson, Check takes Eli's eyes and finger across a row, displays the count, and marks the ledger on a later authored Check cue.
+The controller layout gives each lane its own finger so players can press or sustain all four together. All four keyboard bindings can be remapped. Active props change with the scene while each lane keeps its action and icon. In the example of the packing lesson, Check takes Eli's eyes and finger across a row, displays the count, and marks the ledger on a later authored Check cue.
 
 ### Cue types
 
@@ -303,7 +303,7 @@ A hit gets the cleanest animation and the clearest foley. On a miss, Eli can set
 - Give the first Press and Fold a pronounced demonstration and one word of text each. Show the binding beside the symbol. Follow with the same free space in the music so the player can answer.
 - Teach Slide with a tap before using the first hold. Let the travel distance show what the tail represents.
 - Introduce Check on the batch tag in the first refrain. Reuse the symbol on the rows in the bridge so the emotionally important moment uses a familiar action.
-- Each lesson continues into the next phrase after the demonstration and reply. A player can replay the opening from Practice.
+- In Practice, Ruth introduces the four lanes one by one. Highlight the current lane, show its active binding, and wait for the matching input at the hit line. Follow the single taps with a Slide hold and a four-lane review in a mixed order.
 
 ## 8. Beat charts and difficulty
 
@@ -379,7 +379,7 @@ Record the spoken bridge against the instrumental so it lands in its allotted ba
 
 ### Performance-reactive mix
 
-Every run starts with both tracks clean and at their intended levels. The first missed note starts a vocal fade. Further misses advance the deterioration path.
+Every run starts with both tracks clean and at their intended levels. By default, the clean mix holds through three net misses. The fourth starts a vocal fade. Once it begins, further misses count half as much toward deterioration through 40 seconds of song time. Their weight returns to normal over eight seconds. At full weight, four net misses advance the deterioration by one stage.
 
 | Deterioration stage | Vocal | Accompaniment |
 | --- | --- | --- |
@@ -462,11 +462,11 @@ For a musical resume, show a two-beat count-in over the paused frame. If a hold 
 
 ## 12. Progress, results, and replay
 
-The first playthrough begins with **Start Shift** and includes the opening and coda. Practice offers the opening vamp as soon as the game launches. Completing the number gives access to the remaining section starts in free practice and makes **Replay Number** available. The first encounter remains reachable through Start Shift. Restart Number returns to the two-bar count-in and restores the first arrangement of the bench.
+Play includes the opening and coda. Practice starts with Ruth's lane lesson and offers the Normal chart at the end. Replay Song starts at the beginning of the recording. The planned free-practice menu adds section starts after the player completes the number.
 
 Show **Shift Complete** when the coda ends. Beneath it, report weighted accuracy, longest combo, and counts for On Beat, Close, and Miss. If the player wants to improve something specific, the results can point to the chart section with the lowest accuracy and offer to start practice there. Use the real song section name, such as **Bridge** or **First Refrain**.
 
-Practice supports a selected section, a preparatory count, and playback at 75%, 90%, or full speed. Starting a section reconstructs the relevant station. At the bridge, the tray has six and five, the dropped roll is already out of play, and the ledger still shows the premature packed tally. Practice scores stay on that session's results. Save best full-number results separately for each difficulty and chart revision, along with settings and completed-story status.
+The planned section practice supports a preparatory count and playback at 75%, 90%, or full speed. Starting a section reconstructs the relevant station. At the bridge, the tray has six and five, the dropped roll is already out of play, and the ledger still shows the premature packed tally. Practice scores stay on that session's results. Save best full-number results separately for each difficulty and chart revision, along with settings and completed-story status.
 
 ## 13. Implementation specification
 

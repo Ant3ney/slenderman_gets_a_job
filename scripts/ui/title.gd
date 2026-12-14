@@ -1,6 +1,7 @@
 extends StageScreen
 
 var _contrast: ColorRect
+var _start: Button
 
 
 func _ready() -> void:
@@ -18,13 +19,20 @@ func _ready() -> void:
 	var subtitle := BakeryUI.label(self, "GETS A JOB", Rect2(80, 297, 556, 101), 96, &"Accent")
 	subtitle.add_theme_font_override(&"font", BakeryUI.ITALIC_FACE)
 	BakeryUI.rule(self, Vector2(309, 412), 445)
-	primary = action("PRESS START", Rect2(187, 461, 244, 58), &"main_menu", &"StartButton")
+	_start = action("PRESS START", Rect2(187, 461, 244, 58), &"main_menu", &"StartButton")
+	primary = _start
+	ControllerInput.prompts_changed.connect(_refresh_start)
+	_refresh_start()
 	_primary_contrast()
 	GamePrefs.accessibility_changed.connect(_primary_contrast)
 
 
 func _primary_contrast() -> void:
 	_contrast.visible = GamePrefs.high_contrast
+
+
+func _refresh_start() -> void:
+	_start.text = "%s   Start" % ControllerInput.confirm_label() if ControllerInput.using_controller() else "PRESS START"
 
 
 func _unhandled_input(event: InputEvent) -> void:

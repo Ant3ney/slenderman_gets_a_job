@@ -9,6 +9,8 @@ const HALF_WIDTH := LANE_WIDTH * Beatmap.LANE_COUNT * 0.5
 const APPROACH := 2.25
 const BEHIND := 0.20
 const DEPTH := 1.27
+const PROMPT_WIDTH := 70.0
+const PROMPT_SIZE := 19
 
 const PAINT := [
 	Color("#f0ac73"), Color("#b4d29c"), Color("#a8d5eb"), Color("#eb9fa3")
@@ -35,6 +37,9 @@ var _slot_count := 0
 var _time := 0.0
 var _high_contrast := false
 var _trail := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
+var _prompt_font: Font
+var _prompts := PackedStringArray()
+var _prompt_sizes := PackedInt32Array()
 
 
 static func depth_scale(distance: float) -> float:
@@ -55,6 +60,17 @@ func setup(chart: Beatmap, judge: InputJudge) -> void:
 	_judge = judge
 	if chart:
 		_pool.resize(chart.size())
+
+
+func set_button_prompts(prompts: PackedStringArray, font: Font) -> void:
+	_prompts = prompts
+	_prompt_font = font
+	_prompt_sizes.clear()
+	for prompt in _prompts:
+		var width := font.get_string_size(prompt, HORIZONTAL_ALIGNMENT_LEFT, -1.0, PROMPT_SIZE).x
+		var font_size := floori(PROMPT_SIZE * PROMPT_WIDTH / width) if width > PROMPT_WIDTH else PROMPT_SIZE
+		_prompt_sizes.append(font_size)
+	queue_redraw()
 
 
 func frame(time: float, high_contrast: bool) -> void:
@@ -120,15 +136,25 @@ func _draw_cap(lane: int, distance: float, paint: Color, alpha: float) -> void:
 	draw_colored_polygon(_edge, Color("#0b131c", alpha))
 	draw_colored_polygon(_top, Color(paint.darkened(0.28), alpha))
 	draw_colored_polygon(_face, Color(paint.lightened(0.20), alpha))
-	draw_line(Vector2(-22, -9), Vector2(22, -9), Color("#f8ead2", alpha), 1.0, true)
 	var mark_color := Color("#080f17", alpha) if _high_contrast else Color("#22303a", alpha)
+	if _prompts.is_empty():
+		draw_line(Vector2(-22, -9), Vector2(22, -9), Color("#f8ead2", alpha), 1.0, true)
+		_draw_lane_mark(lane, mark_color)
+	else:
+		draw_string(
+			_prompt_font, Vector2(-PROMPT_WIDTH * 0.5, 3.0), _prompts[lane],
+			HORIZONTAL_ALIGNMENT_CENTER, PROMPT_WIDTH, _prompt_sizes[lane], mark_color
+		)
+	draw_set_transform(Vector2.ZERO)
+
+
+func _draw_lane_mark(lane: int, color: Color) -> void:
 	match lane:
 		0:
-			draw_circle(Vector2(0, -3), 4.0, mark_color, false, 1.5, true)
+			draw_circle(Vector2(0, -3), 4.0, color, false, 1.5, true)
 		1:
-			draw_polyline(_chevron, mark_color, 1.8, true)
+			draw_polyline(_chevron, color, 1.8, true)
 		2:
-			draw_polyline(_diamond, mark_color, 1.7, true)
+			draw_polyline(_diamond, color, 1.7, true)
 		3:
-			draw_rect(Rect2(-4, -7, 8, 8), mark_color, false, 1.6)
-	draw_set_transform(Vector2.ZERO)
+			draw_rect(Rect2(-4, -7, 8, 8), color, false, 1.6)

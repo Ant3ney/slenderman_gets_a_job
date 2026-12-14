@@ -71,6 +71,9 @@ func setup(director: CinematicDirector, fallback: Texture2D) -> void:
 	BakeryUI.place(self, _skip, Rect2(1028, 36, 85, 42))
 	_skip.pressed.connect(_skip_dialogue)
 	_skip.hide()
+	BakeryUI.link_vertical([entry, _skip, _pause])
+	_skip.focus_neighbor_right = _skip.get_path_to(_pause)
+	_pause.focus_neighbor_left = _pause.get_path_to(_skip)
 
 	_voice.bus = &"SFX"
 	_effects.bus = &"SFX"

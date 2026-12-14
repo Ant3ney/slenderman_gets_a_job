@@ -29,8 +29,12 @@ var _failures := 0
 
 func _ready() -> void:
 	_check_bundled_chart()
+	_check_difficulty_charts()
 	_check_chart_during_cutaway()
 	_check_windows_and_chords()
+	_check_controller_chord()
+	_check_pointer_chord()
+	_check_practice_lesson()
 	_check_sustains()
 	_check_combo_and_zero_input()
 	_check_clock_and_cinematics()
@@ -51,6 +55,19 @@ func _check_bundled_chart() -> void:
 		{"time": 1.3, "lane": 0, "type": "tap"}
 	]}, 2.0)
 	_expect(chart == null and not loader.error.is_empty(), "Reject notes that overlap a hold in the same lane")
+
+
+func _check_difficulty_charts() -> void:
+	var loader := BeatmapLoader.new()
+	var duration := preload("res://resources/audio/bakery_shift.tres").audio.get_length()
+	var previous_count := 0
+	for level in RhythmDifficulty.LEVELS:
+		var chart := loader.load_file(RhythmDifficulty.CHARTS[level], duration)
+		var label := RhythmDifficulty.TITLES[level]
+		_expect(chart != null, "Load the %s chart against the bundled recording: %s" % [label, loader.error])
+		if chart:
+			_expect(chart.size() > previous_count, "%s has more playable notes than the preceding level" % label)
+			previous_count = chart.size()
 
 
 func _check_chart_during_cutaway() -> void:
@@ -92,6 +109,168 @@ func _check_windows_and_chords() -> void:
 	judge.press(2, 3.0)
 	_expect(score.perfect == 2 and score.good == 1 and score.misses == 1, "Include exact timing windows, resolve chords, ignore repeat and expired hits")
 	_expect(score.combo == 0 and score.highest_combo == 3 and score.score == 2700, "Misses reset combo and committed hits award points once")
+
+
+func _check_controller_chord() -> void:
+	var chart := Beatmap.new()
+	for lane in Beatmap.LANE_COUNT:
+		chart.add_note(1.0, 1.0, lane)
+	for lane in Beatmap.LANE_COUNT:
+		chart.add_note(2.0, 2.5, lane)
+
+	var game := preload("res://scenes/gameplay/rhythm_game.tscn").instantiate() as RhythmGameController
+	add_child(game)
+	var original_clock := game._clock
+	var transport := ClockTransport.new()
+	game._clock = SongClock.new(transport)
+	game._clock.start()
+	game._judge.setup(chart)
+	game._started = true
+
+	var offset := GamePrefs.input_offset_ms * 0.001
+	transport.recorded_position = 1.0 + offset
+	_send_controller_chord(true)
+	_expect(game._score.perfect == 4 and game._held_mask == 15, "Accept all four note buttons on the same beat and controller")
+	_send_controller_chord(false)
+	_expect(game._held_mask == 0, "Release all four rhythm lanes")
+
+	transport.recorded_position = 2.0 + offset
+	_send_controller_chord(true)
+	_expect(game._judge.states.count(InputJudge.NoteState.HOLDING) == 4, "Start four simultaneous controller sustains")
+	transport.recorded_position = 2.5 + offset
+	_send_controller_chord(false)
+	_expect(game._score.perfect == 8 and game._held_mask == 0, "Score all four sustains and clear the held buttons")
+
+	game._clock = original_clock
+	game.stop_gameplay()
+	game.free()
+	transport.free()
+
+
+func _send_controller_chord(pressed: bool) -> void:
+	for button in ControllerInput.LANE_BUTTONS:
+		var event := ControllerInput.button_event(button, 2)
+		event.pressed = pressed
+		get_viewport().push_input(event)
+
+
+func _check_pointer_chord() -> void:
+	var chart := Beatmap.new()
+	for lane in Beatmap.LANE_COUNT:
+		chart.add_note(1.0, 1.5, lane)
+
+	var game := preload("res://scenes/gameplay/rhythm_game.tscn").instantiate() as RhythmGameController
+	game.practice = true
+	add_child(game)
+	var original_clock := game._clock
+	var transport := ClockTransport.new()
+	game._clock = SongClock.new(transport)
+	game._chart = chart
+	game._judge.setup(chart)
+	game._highway.setup(chart, game._judge)
+	game.reveal_finished()
+
+	var offset := GamePrefs.input_offset_ms * 0.001
+	transport.recorded_position = 1.0 + offset
+	var outside := Vector2(60, 620)
+	var mouse := InputEventMouseButton.new()
+	mouse.button_index = MOUSE_BUTTON_LEFT
+	mouse.position = outside
+	mouse.pressed = true
+	get_viewport().push_input(mouse, true)
+	mouse.position = NoteRenderer.project(NoteRenderer.lane_x(0), 0.0)
+	mouse.device = InputEvent.DEVICE_ID_EMULATION
+	get_viewport().push_input(mouse, true)
+	_expect(game._held_mask == 0, "Ignore clicks outside the bands and emulated mouse presses")
+	mouse.device = InputEvent.DEVICE_ID_MOUSE
+	get_viewport().push_input(mouse, true)
+
+	var touches: Array[InputEventScreenTouch] = []
+	for lane in range(1, Beatmap.LANE_COUNT):
+		var touch := InputEventScreenTouch.new()
+		touch.index = lane - 1
+		touch.position = NoteRenderer.project(NoteRenderer.lane_x(lane), 0.9)
+		touch.pressed = true
+		get_viewport().push_input(touch, true)
+		touches.append(touch)
+	_expect(game._judge.states.count(InputJudge.NoteState.HOLDING) == 4, "Start a hold in each band with a click and three touches")
+
+	transport.recorded_position = 1.5 + offset
+	mouse.position = outside
+	mouse.pressed = false
+	get_viewport().push_input(mouse, true)
+	for touch in touches:
+		touch.position = outside
+		touch.pressed = false
+		get_viewport().push_input(touch, true)
+	_expect(game._score.perfect == 4 and game._held_mask == 0, "Release each pointer's original lane outside the bands and score once")
+
+	game._clock = original_clock
+	game.stop_gameplay()
+	game.free()
+	transport.free()
+
+
+func _check_practice_lesson() -> void:
+	var game := preload("res://scenes/gameplay/rhythm_game.tscn").instantiate() as RhythmGameController
+	game.practice = true
+	game.teach_practice = true
+	add_child(game)
+	game.reveal_finished()
+	var lesson := game._lesson
+	_expect(lesson._voice.playing and not game._started, "Start Practice with Ruth's instruction before the song")
+	lesson._finish_instruction()
+	for lane in Beatmap.LANE_COUNT:
+		lesson._finish_instruction()
+		_expect(lesson._lane == lane and lesson._highway._guide_lane == lane, "Show each upcoming cue in its own highlighted lane")
+		if lane == 0:
+			_press_practice_lane(lane, true)
+			_press_practice_lane(lane, false)
+			_expect(lesson._early and lesson._phase == PracticeLesson.Phase.APPROACH, "Wait for a note to arrive before accepting a tap")
+			game.pause_gameplay()
+			lesson._process(2.0)
+			_expect(is_zero_approx(lesson._time), "Freeze the lesson clock in Pause")
+			game.resume_gameplay()
+		lesson._process(PracticeLesson.HIT_TIME + 1.0)
+		_press_practice_lane((lane + 1) % Beatmap.LANE_COUNT, true)
+		_press_practice_lane((lane + 1) % Beatmap.LANE_COUNT, false)
+		_expect(lesson._phase == PracticeLesson.Phase.APPROACH, "Keep the cue at the hit line after a wrong-lane press")
+		_press_practice_lane(lane, true)
+		_press_practice_lane(lane, false)
+		_expect(lesson._phase == PracticeLesson.Phase.FEEDBACK and not lesson._retry, "Accept a correct controller tap")
+		lesson._on_wait_finished()
+
+	lesson._finish_instruction()
+	lesson._process(PracticeLesson.HIT_TIME)
+	_press_practice_lane(2, true)
+	_press_practice_lane(2, false)
+	_expect(lesson._retry, "Repeat a practice hold when released too soon")
+	lesson._on_wait_finished()
+	lesson._process(PracticeLesson.HIT_TIME)
+	_press_practice_lane(2, true)
+	lesson._process(2.0)
+	_press_practice_lane(2, false)
+	_expect(lesson._phase == PracticeLesson.Phase.FEEDBACK and not lesson._retry, "Complete a practice hold when its tail clears")
+	lesson._on_wait_finished()
+
+	lesson._finish_instruction()
+	for lane in [3, 1, 0, 2]:
+		lesson._process(PracticeLesson.HIT_TIME)
+		_press_practice_lane(lane, true)
+		_press_practice_lane(lane, false)
+		lesson._on_wait_finished()
+	lesson._finish_instruction()
+	_expect(lesson._phase == PracticeLesson.Phase.COMPLETE and not game._started, "Finish the lesson before offering the song")
+	lesson._play_song.pressed.emit()
+	_expect(game._started and not lesson.visible, "Play the Normal practice song from the completed lesson")
+	game.stop_gameplay()
+	game.free()
+
+
+func _press_practice_lane(lane: int, pressed: bool) -> void:
+	var event := ControllerInput.button_event(ControllerInput.LANE_BUTTONS[lane], 2)
+	event.pressed = pressed
+	get_viewport().push_input(event)
 
 
 func _check_sustains() -> void:
@@ -186,15 +365,23 @@ func _check_clock_and_cinematics() -> void:
 
 
 func _check_adaptive_music() -> void:
+	_check_opening_forgiveness()
 	var settings := AdaptiveMusicSettings.new()
+	settings.opening_forgiveness_seconds = 0.0
 	var music := AdaptiveMusic.new(settings)
 	var miss := ScoreManager.Judgment.MISS
 	var good := ScoreManager.Judgment.GOOD
 	var perfect := ScoreManager.Judgment.PERFECT
 	_expect(music.stage == AdaptiveMusic.Stage.PERFECT and music.mix == Vector4(1, 1, 0, 0), "Start in the clean full mix")
+	_record_music(music, miss, 0.8, settings.misses_before_deterioration - 1)
+	music.advance(0.9)
+	_expect(music.stage == AdaptiveMusic.Stage.PERFECT and music.mix == Vector4(1, 1, 0, 0), "Hold the clean mix during the opening grace period")
+	music.record(perfect, 0.92)
+	music.record(miss, 0.95)
+	_expect(music.stage == AdaptiveMusic.Stage.PERFECT, "A hit can offset a miss during the grace period")
 	music.record(miss, 1.0)
 	music.advance(1.2)
-	_expect(music.stage == AdaptiveMusic.Stage.REDUCED_VOCALS and music.mix.x < 1.0 and music.mix.x > settings.reduced_vocal_volume, "The first miss immediately starts a vocal fade")
+	_expect(music.stage == AdaptiveMusic.Stage.REDUCED_VOCALS and music.mix.x < 1.0 and music.mix.x > settings.reduced_vocal_volume, "Start the vocal fade when misses exhaust the grace period")
 	_expect(is_equal_approx(music.mix.y, 1.0) and is_zero_approx(music.mix.z), "The first fade changes vocal gain only")
 	_record_music(music, miss, 1.3, settings.misses_per_stage)
 	_expect(music.stage == AdaptiveMusic.Stage.REDUCED_VOCALS, "Cooldown holds closely spaced misses for the next transition")
@@ -220,12 +407,29 @@ func _check_adaptive_music() -> void:
 	_record_music(music, perfect, 34.0, 3)
 	music.advance(34.5)
 	_expect(music.stage == AdaptiveMusic.Stage.FULL_RESTORATION and music.mix.z == 0.0 and music.mix.w == 0.0, "Restore both gains through a clean fade")
-	music.advance(35.0)
+	_record_music(music, miss, 34.75, settings.misses_per_stage)
+	_record_music(music, miss, 35.0, settings.misses_before_deterioration - 1)
 	_expect(music.stage == AdaptiveMusic.Stage.PERFECT and music.mix == Vector4(1, 1, 0, 0), "Successful play can fully restore the original mix")
+	music.record(miss, 35.1)
+	_expect(music.stage == AdaptiveMusic.Stage.REDUCED_VOCALS, "Restoring the clean mix gives a fresh grace period")
+
+
+func _check_opening_forgiveness() -> void:
+	var settings := AdaptiveMusicSettings.new()
+	var music := AdaptiveMusic.new(settings)
+	var miss := ScoreManager.Judgment.MISS
+	for example: Vector2 in [Vector2(5.0, 8), Vector2(40.0, 8), Vector2(44.0, 6), Vector2(48.0, 4)]:
+		music.reset()
+		_record_music(music, miss, 0.0, settings.misses_before_deterioration)
+		_record_music(music, miss, example.x, int(example.y) - 1)
+		_expect(music.stage == AdaptiveMusic.Stage.REDUCED_VOCALS, "Stay below the miss threshold at %.0f song seconds" % example.x)
+		music.record(miss, example.x)
+		_expect(music.stage == AdaptiveMusic.Stage.VOCAL_DETERIORATION, "Advance after %.0f misses at %.0f song seconds" % [example.y, example.x])
 
 
 func _check_intermediate_recovery() -> void:
 	var settings := AdaptiveMusicSettings.new()
+	settings.opening_forgiveness_seconds = 0.0
 	var music := AdaptiveMusic.new(settings)
 	var perfect := ScoreManager.Judgment.PERFECT
 	var miss := ScoreManager.Judgment.MISS
@@ -247,7 +451,7 @@ func _check_intermediate_recovery() -> void:
 	_expect(music.mix.is_equal_approx(before_seek), "Keep an in-progress fade at the same point during a seek")
 
 	music.reset()
-	music.record(miss, 1.0)
+	_record_music(music, miss, 1.0, settings.misses_before_deterioration)
 	_record_music(music, miss, 2.0, 2)
 	music.record(perfect, 2.1)
 	music.record(miss, 2.2)
@@ -256,8 +460,8 @@ func _check_intermediate_recovery() -> void:
 	_expect(music.stage == AdaptiveMusic.Stage.FULL_RESTORATION and music.mix.z == 0.0, "Recover from reduced vocals directly through a clean volume fade")
 
 	music.reset()
-	music.record(miss, 0.0)
-	for index in 6:
+	_record_music(music, miss, 0.0, settings.misses_before_deterioration)
+	for index in settings.misses_per_stage * 2:
 		music.record(ScoreManager.Judgment.GOOD, 1.0 + index)
 		music.record(miss, 1.1 + index)
 	_expect(music.stage == AdaptiveMusic.Stage.VOCAL_DETERIORATION, "An alternating run of Good judgments and misses trends downward")

@@ -1,6 +1,7 @@
 extends StageScreen
 
 var _keys: Array[Button] = []
+var _controller_labels: Array[Label] = []
 var _controls: Array[Control] = []
 var _audio_display: Array[Control] = []
 var _capture: Control
@@ -41,6 +42,7 @@ func _ready() -> void:
 	_save_status = BakeryUI.label(self, "", Rect2(355, 627, 759, 40), 20, &"Accent")
 	_link_settings_focus()
 	GamePrefs.bindings_changed.connect(_refresh_keys)
+	ControllerInput.prompts_changed.connect(_refresh_controller_labels)
 	GamePrefs.save_failed.connect(_show_save_error)
 
 
@@ -89,7 +91,9 @@ func _build_bindings() -> void:
 		button.tooltip_text = "Remap %s" % GamePrefs.ACTION_NAMES[lane]
 		button.pressed.connect(_begin_capture.bind(lane))
 		BakeryUI.place(self, button, Rect2(867, y, 112, 42))
-		BakeryUI.label(self, GamePrefs.PAD_LABELS[lane], Rect2(1002, y, 104, 42), 23, &"Quiet", true)
+		_controller_labels.append(BakeryUI.label(
+			self, ControllerInput.lane_label(lane), Rect2(992, y, 124, 42), 21, &"Quiet", true
+		))
 		_keys.append(button)
 		_controls.append(button)
 
@@ -157,6 +161,8 @@ func _begin_capture(lane: int) -> void:
 	BakeryUI.place(_capture, cancel, Rect2(552, 410, 176, 48))
 	cancel.pressed.connect(_stop_capture)
 	BakeryUI.link_vertical([cancel])
+	cancel.focus_neighbor_left = cancel.get_path_to(cancel)
+	cancel.focus_neighbor_right = cancel.get_path_to(cancel)
 	cancel.grab_focus()
 
 
@@ -191,6 +197,11 @@ func _stop_capture() -> void:
 func _refresh_keys() -> void:
 	for lane in _keys.size():
 		_keys[lane].text = GamePrefs.key_label(lane)
+
+
+func _refresh_controller_labels() -> void:
+	for lane in _controller_labels.size():
+		_controller_labels[lane].text = ControllerInput.lane_label(lane)
 
 
 func _show_save_error() -> void:

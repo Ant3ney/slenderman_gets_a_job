@@ -31,9 +31,10 @@ func _ready() -> void:
 	BakeryUI.place(self, done, Rect2(657, 501, 205, 48))
 	done.pressed.connect(func() -> void: closed.emit())
 	BakeryUI.link_vertical([_input_slider, _visual_slider, reset, done])
-	for button in [reset, done]:
-		button.focus_neighbor_left = button.get_path_to(button)
-		button.focus_neighbor_right = button.get_path_to(button)
+	reset.focus_neighbor_left = reset.get_path_to(reset)
+	reset.focus_neighbor_right = reset.get_path_to(done)
+	done.focus_neighbor_left = done.get_path_to(reset)
+	done.focus_neighbor_right = done.get_path_to(done)
 	_input_slider.grab_focus()
 
 

@@ -10,7 +10,11 @@ extends Resource
 @export_range(0.0, 1.0, 0.01) var instrumental_distortion := 0.98
 
 @export_group("Deterioration")
-@export_range(1, 32) var misses_per_stage := 3
+@export_range(1, 32) var misses_before_deterioration := 4
+@export_range(1, 32) var misses_per_stage := 4
+@export_range(0.0, 120.0, 0.5, "suffix:s") var opening_forgiveness_seconds := 40.0
+@export_range(0.1, 1.0, 0.05) var opening_miss_weight := 0.5
+@export_range(0.05, 30.0, 0.05, "suffix:s") var opening_miss_ramp_seconds := 8.0
 @export_range(0.05, 5.0, 0.01, "suffix:s") var decline_volume_seconds := 0.58
 @export_range(0.05, 5.0, 0.01, "suffix:s") var decline_distortion_seconds := 0.48
 @export_range(0.0, 5.0, 0.01, "suffix:s") var decline_cooldown_seconds := 0.18

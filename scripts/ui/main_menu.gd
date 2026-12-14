@@ -1,6 +1,7 @@
 extends StageScreen
 
 var _contrast: ColorRect
+var _navigation_hint: Label
 
 
 func _ready() -> void:
@@ -18,7 +19,7 @@ func _ready() -> void:
 	BakeryUI.rule(self, Vector2(238, 255), 283)
 
 	var choices: Array[Control] = []
-	choices.append(_menu_choice("Play", &"gameplay", 278))
+	choices.append(_menu_choice("Play", &"difficulty", 278))
 	choices.append(_menu_choice("Practice", &"practice", 341))
 	choices.append(_menu_choice("Settings", &"settings", 404))
 	choices.append(_menu_choice("Credits", &"credits", 467))
@@ -26,7 +27,9 @@ func _ready() -> void:
 	primary = choices[0]
 	BakeryUI.link_vertical(choices)
 
-	BakeryUI.label(self, "Esc / B   Title screen", Rect2(104, 608, 265, 36), 18, &"Quiet")
+	_navigation_hint = BakeryUI.label(self, "", Rect2(104, 599, 400, 44), 18, &"Quiet")
+	ControllerInput.prompts_changed.connect(_refresh_navigation_hint)
+	_refresh_navigation_hint()
 	_apply_contrast()
 	GamePrefs.accessibility_changed.connect(_apply_contrast)
 
@@ -39,6 +42,15 @@ func _menu_choice(copy: String, destination: StringName, y: int) -> Button:
 
 func _apply_contrast() -> void:
 	_contrast.visible = GamePrefs.high_contrast
+
+
+func _refresh_navigation_hint() -> void:
+	if ControllerInput.using_controller():
+		_navigation_hint.text = "D-pad / stick  Move    %s  Select    %s  Back" % [
+			ControllerInput.confirm_label(), ControllerInput.back_label()
+		]
+	else:
+		_navigation_hint.text = "Esc   Title screen"
 
 
 func handle_back() -> bool:

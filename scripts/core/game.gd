@@ -8,6 +8,7 @@ const SCREENS := {
 	&"headphones": preload("res://scenes/startup/headphones.tscn"),
 	&"title": preload("res://scenes/menus/title.tscn"),
 	&"main_menu": preload("res://scenes/menus/main_menu.tscn"),
+	&"difficulty": preload("res://scenes/menus/difficulty.tscn"),
 	&"practice": preload("res://scenes/menus/practice.tscn"),
 	&"credits": preload("res://scenes/menus/credits.tscn"),
 	&"gameplay": preload("res://scenes/gameplay/rhythm_game.tscn"),
@@ -23,6 +24,8 @@ var _screen: StageScreen
 var _overlay: StageScreen
 var _switching := false
 var _practice := false
+var _teach_practice := false
+var _difficulty := RhythmDifficulty.Level.NORMAL
 var _result: ScoreManager
 var _result_was_loss := false
 var _foreground := true
@@ -48,13 +51,26 @@ func _mount(packed: PackedScene, layer: Control) -> StageScreen:
 	var instance := packed.instantiate() as StageScreen
 	if instance is RhythmGameController:
 		instance.practice = _practice
+		instance.teach_practice = _teach_practice
+		if _difficulty != RhythmDifficulty.Level.NORMAL:
+			instance.chart_path = RhythmDifficulty.CHARTS[_difficulty]
+	elif instance is DifficultyMenu:
+		instance.selected.connect(_select_difficulty)
 	elif instance is Playbill and instance.page == Playbill.Page.RESULTS:
 		instance.performance = _result
 		instance.practice_result = _practice
 		instance.failed_result = _result_was_loss
+		instance.difficulty = _difficulty
 	instance.requested.connect(_route)
 	layer.add_child(instance)
 	return instance
+
+
+func _select_difficulty(level: RhythmDifficulty.Level) -> void:
+	if _switching:
+		return
+	_difficulty = level
+	_route(&"gameplay")
 
 
 func _route(destination: StringName) -> void:
@@ -98,8 +114,11 @@ func _route(destination: StringName) -> void:
 			GamePrefs.flush()
 			get_tree().quit()
 		&"gameplay", &"practice_play", &"replay":
+			_teach_practice = destination == &"practice_play"
 			if destination != &"replay":
 				_practice = destination == &"practice_play"
+				if _practice:
+					_difficulty = RhythmDifficulty.Level.NORMAL
 			_result = null
 			_switch(SCREENS[&"gameplay"])
 		&"results":

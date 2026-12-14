@@ -9,6 +9,7 @@ enum Page { PRACTICE, CREDITS, RESULTS, EXIT }
 var performance: ScoreManager
 var practice_result := false
 var failed_result := false
+var difficulty := RhythmDifficulty.Level.NORMAL
 
 
 func _ready() -> void:
@@ -28,12 +29,11 @@ func _centered_title(copy: String, y: int, point_size := 74) -> void:
 
 func _practice() -> void:
 	_centered_title("Practice", 140)
-	BakeryUI.label(self, recording.title, Rect2(260, 281, 760, 60), 47, &"Accent", true)
 	BakeryUI.label(
-		self, "Play the full chart and practice your timing.",
-		Rect2(210, 357, 860, 46), 26, &"Label", true
+		self, "Ruth will show you which button goes with each lane.",
+		Rect2(210, 300, 860, 56), 28, &"Label", true
 	)
-	primary = action("Start Practice", Rect2(403, 515, 218, 54), &"practice_play")
+	primary = action("Start Lesson", Rect2(403, 515, 218, 54), &"practice_play")
 	var back := action("Main Menu", Rect2(646, 515, 218, 54), &"main_menu")
 	_link_pair(primary, back)
 
@@ -61,7 +61,8 @@ func _credit_row(y: int, role: String, name_or_note: String) -> void:
 
 func _results() -> void:
 	_centered_title("SHIFT FAILED" if failed_result else "SHIFT COMPLETE", 59, 79)
-	var subtitle := "%s · Practice" % recording.title if practice_result else recording.title
+	var mode := "Practice" if practice_result else RhythmDifficulty.TITLES[difficulty]
+	var subtitle := "%s · %s" % [recording.title, mode]
 	BakeryUI.label(self, subtitle, Rect2(260, 188, 760, 59), 40, &"Accent", true)
 	if performance:
 		_result_value("Final Score", str(performance.score), 382)

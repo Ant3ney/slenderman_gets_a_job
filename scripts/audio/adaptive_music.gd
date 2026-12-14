@@ -55,26 +55,32 @@ func record(rating: ScoreManager.Judgment, time: float) -> void:
 		weight = 1.0
 	elif rating == ScoreManager.Judgment.MISS:
 		weight = -1.0
-	var lower := 0.0 if stage == Stage.COLLAPSE else -float(_settings.misses_per_stage)
-	var upper := 0.0 if stage == Stage.PERFECT else _settings.hits_per_stage
-	_evidence = clampf(_evidence + weight, lower, upper)
-	advance(time)
+	advance(time, weight)
 
 
-func advance(time: float) -> void:
+func advance(time: float, judgment_weight := 0.0) -> void:
 	_sample_mix(time)
 	if overridden:
 		return
 	if stage == Stage.FULL_RESTORATION and time >= _settled_at:
 		stage = Stage.PERFECT
 		_last_decline = Stage.PERFECT
+		_evidence = 0.0
+	var miss_threshold := _settings.misses_before_deterioration if stage == Stage.PERFECT else _settings.misses_per_stage
+	var lower := 0.0 if stage == Stage.COLLAPSE else -float(miss_threshold)
+	var upper := 0.0 if stage == Stage.PERFECT else _settings.hits_per_stage
+	var opening := _settings.opening_forgiveness_seconds
+	if judgment_weight < 0.0 and stage != Stage.PERFECT and opening > 0.0:
+		var ramp := smoothstep(opening, opening + _settings.opening_miss_ramp_seconds, time)
+		judgment_weight *= lerpf(_settings.opening_miss_weight, 1.0, ramp)
+	_evidence = clampf(_evidence + judgment_weight, lower, upper)
 	if stage == Stage.PERFECT:
-		if _evidence < 0.0:
+		if _evidence <= -miss_threshold:
 			_begin(Stage.REDUCED_VOCALS, time)
 		return
 	if time < _next_transition_at:
 		return
-	if _evidence <= -_settings.misses_per_stage:
+	if _evidence <= -miss_threshold:
 		if stage != _last_decline:
 			_begin(_last_decline, time)
 		elif stage < Stage.COLLAPSE:

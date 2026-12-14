@@ -3,6 +3,9 @@ extends StageScreen
 
 const HORROR_EFFECTS := preload("res://scenes/components/horror_feedback.tscn")
 const HIGHWAY_FADE_SECONDS := 0.45
+const KEYBOARD_SOURCE := -1
+const MOUSE_SOURCE := -2
+const FIRST_TOUCH_SOURCE := -3
 
 @export var recording: ShiftRecording = preload("res://resources/audio/bakery_shift.tres")
 @export_file("*.json") var chart_path := "res://resources/charts/slenderman_standard_draft.chart.json"
@@ -12,6 +15,7 @@ const HIGHWAY_FADE_SECONDS := 0.45
 @onready var _cinematic: CinematicDirector = $CinematicDirector
 
 var practice := false
+var teach_practice := false
 var paused := false
 var lost := false
 var result: ScoreManager
@@ -20,6 +24,7 @@ var _clock: SongClock
 var _music: AdaptiveMusic
 var _music_debug: MusicDebug
 var _horror: HorrorFeedback
+var _lesson: PracticeLesson
 var _chart: Beatmap
 var _judge: InputJudge
 var _score := ScoreManager.new()
@@ -64,6 +69,12 @@ func _ready() -> void:
 		_hud.show_notice("Recording unavailable.")
 	elif _chart == null:
 		_hud.show_notice("Chart unavailable. The recording will still play.")
+	if teach_practice:
+		_lesson = PracticeLesson.new()
+		BakeryUI.place(self, _lesson, BakeryUI.STAGE)
+		_lesson.play_song_requested.connect(_start_once)
+		_lesson.main_menu_requested.connect(func() -> void: requested.emit(&"main_menu"))
+		_lesson.pause_requested.connect(func() -> void: requested.emit(&"pause"))
 	Input.joy_connection_changed.connect(_on_controller_connection)
 	_prepare_shift()
 	_render(0.0)
@@ -103,15 +114,20 @@ func _prepare_shift() -> void:
 func _begin_shift() -> void:
 	if not _revealed:
 		return
-	if practice:
+	if _lesson and _lesson.visible:
+		_lesson.start()
+	elif practice:
 		_start_once()
 	else:
 		_sequence.reveal_opening()
 
 
 func _start_once() -> void:
-	if _started or not _revealed or _leaving:
+	if _started or not _revealed or paused or _leaving:
 		return
+	if _lesson and _lesson.visible:
+		_lesson.stop()
+		_lesson.hide()
 	_started = true
 	_fade_rhythm = not GamePrefs.reduced_motion and _transport.available()
 	_sequence.show_song()
@@ -139,6 +155,8 @@ func pause_gameplay() -> void:
 	_sequence.set_paused(true)
 	_hud.set_paused(true)
 	_reset_held()
+	if _lesson and _lesson.visible:
+		_lesson.set_paused(true)
 	_render(_clock.sample())
 
 
@@ -146,6 +164,9 @@ func resume_gameplay() -> void:
 	paused = false
 	_hud.set_paused(false)
 	_sequence.set_paused(false)
+	if _lesson and _lesson.visible:
+		_sync_held()
+		_lesson.set_paused(false, _held_mask)
 	if _song_ended:
 		return
 	if not _started:
@@ -159,6 +180,13 @@ func resume_gameplay() -> void:
 
 
 func restart_gameplay() -> void:
+	if _lesson and _lesson.visible:
+		paused = false
+		_sequence.set_paused(false)
+		_hud.set_paused(false)
+		_sync_held()
+		_lesson.restart()
+		return
 	_clock.stop()
 	_horror.reset()
 	_reset_chart()
@@ -186,6 +214,8 @@ func _reset_chart(start_at := 0.0) -> void:
 
 func stop_gameplay() -> void:
 	_leaving = true
+	if _lesson:
+		_lesson.stop()
 	_clock.stop()
 	_horror.stop()
 	_sequence.stop()
@@ -310,33 +340,57 @@ func _seek_debug(seconds: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if paused or not _started or _song_ended or _leaving or lost or event.is_echo():
+	if not _accepting_notes() or event.is_echo():
 		return
-	if _music_debug and event is InputEventKey and event.pressed and event.physical_keycode == KEY_F2:
+	if _started and _music_debug and event is InputEventKey and event.pressed and event.physical_keycode == KEY_F2:
 		_music_debug.visible = not _music_debug.visible
 		get_viewport().set_input_as_handled()
 		return
+	if event.device != InputEvent.DEVICE_ID_EMULATION:
+		if event is InputEventScreenTouch:
+			_pointer_input(event.position, FIRST_TOUCH_SOURCE - event.index, event.is_pressed())
+			return
+		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+			_pointer_input(event.position, MOUSE_SOURCE, event.is_pressed())
+			return
 	if not (event is InputEventKey or event is InputEventJoypadButton):
 		return
-	var device := -1 if event is InputEventKey else event.device
+	var source := KEYBOARD_SOURCE if event is InputEventKey else event.device
 	for lane in Beatmap.LANE_COUNT:
 		var action := GamePrefs.RHYTHM_ACTIONS[lane]
 		if event.is_action_pressed(action):
-			_set_source(lane, device, true)
+			_set_source(lane, source, true)
 		elif event.is_action_released(action):
-			_set_source(lane, device, false)
+			_set_source(lane, source, false)
 		else:
 			continue
 		get_viewport().set_input_as_handled()
 		return
 
 
-func _set_source(lane: int, device: int, pressed: bool) -> void:
+func _pointer_input(viewport_position: Vector2, source: int, pressed: bool) -> void:
+	for lane in Beatmap.LANE_COUNT:
+		if _held[lane].has(source):
+			_set_source(lane, source, pressed)
+			get_viewport().set_input_as_handled()
+			return
+	if not pressed:
+		return
+	var lane := (
+		_lesson.lane_at(viewport_position) if _lesson and _lesson.visible
+		else _highway.lane_at(viewport_position)
+	)
+	if lane >= 0:
+		_set_source(lane, source, true)
+		get_viewport().set_input_as_handled()
+
+
+func _set_source(lane: int, source: int, pressed: bool) -> void:
 	var was_held := not _held[lane].is_empty()
 	if pressed:
-		_held[lane][device] = true
+		_held[lane][source] = true
 	else:
-		_held[lane].erase(device)
+		_held[lane].erase(source)
 	var is_held := not _held[lane].is_empty()
 	if was_held == is_held:
 		return
@@ -345,7 +399,9 @@ func _set_source(lane: int, device: int, pressed: bool) -> void:
 		_held_mask |= bit
 	else:
 		_held_mask &= ~bit
-	if _judge:
+	if _lesson and _lesson.visible:
+		_lesson.lane_input(lane, is_held, _held_mask)
+	elif _judge:
 		var time := _judgment_time(_clock.sample())
 		if is_held:
 			_judge.press(lane, time)
@@ -364,8 +420,8 @@ func _sync_held() -> void:
 	var controllers := Input.get_connected_joypads()
 	for lane in Beatmap.LANE_COUNT:
 		if Input.is_physical_key_pressed(GamePrefs.physical_key(lane)):
-			_held[lane][-1] = true
-		var button := GamePrefs.PAD_BUTTONS[lane] as JoyButton
+			_held[lane][KEYBOARD_SOURCE] = true
+		var button := ControllerInput.LANE_BUTTONS[lane]
 		for device in controllers:
 			if Input.is_joy_button_pressed(device, button):
 				_held[lane][device] = true
@@ -374,10 +430,16 @@ func _sync_held() -> void:
 
 
 func _on_controller_connection(device: int, connected: bool) -> void:
-	if connected or paused or not _started or _song_ended or _leaving or lost:
+	if connected or not _accepting_notes():
 		return
 	for lane in Beatmap.LANE_COUNT:
 		_set_source(lane, device, false)
+
+
+func _accepting_notes() -> bool:
+	return not (paused or _leaving or lost or _song_ended) and (
+		_started or (_lesson != null and _lesson.handles_lane_input())
+	)
 
 
 func handle_back() -> bool:
