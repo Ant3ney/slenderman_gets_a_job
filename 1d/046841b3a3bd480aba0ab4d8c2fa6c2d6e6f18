@@ -1,0 +1,185 @@
+assets/art/tribunal/court_right.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+ai_context/presentation.md
+  s_412fd8c634ef66::t_45a20b959aba1e 24
+assets/art/tribunal/judgment.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/ascent.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+assets/art/tribunal/answer.webp.import
+  s_412fd8c634ef66::t_9832e928a8314c 18-20
+  s_412fd8c634ef66::t_2236ed6b3e9fc3 1-17,21-40
+assets/art/tribunal/band.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+assets/art/tribunal/pride.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/address.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18-20
+  s_412fd8c634ef66::t_225ce3302330c1 1-17,21-40
+assets/art/tribunal/teeth.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+assets/art/tribunal/demand.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/descent.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/landing.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/united.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+assets/art/tribunal/monitors.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/first_light.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18-20
+  s_412fd8c634ef66::t_a80dca545c8c7d 1-17,21-40
+assets/art/tribunal/duet.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+scripts/gameplay/rhythm_hud.gd
+  s_412fd8c634ef66::t_1d4c2ef7a77326 8-9,29-32,57-85
+  s_412fd8c634ef66::t_18cae7961f9518 86-87
+tests/rhythm_rules.gd
+  s_412fd8c634ef66::t_8ec285a8d4e07c 155-162,170-172,179,182-186,188-190,192-193
+  s_412fd8c634ef66::t_805e911ffb676d 181
+assets/art/tribunal/diagonal.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18-20
+  s_412fd8c634ef66::t_c6b0f7606ba885 1-17,21-40
+assets/art/tribunal/formation.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+assets/art/tribunal/doubt.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18-20
+  s_412fd8c634ef66::t_b7581f1247e25d 1-17,21-40
+assets/art/tribunal/chorus.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/creed.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/grin.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18-20
+  s_412fd8c634ef66::t_cfa026ac1b30e6 1-17,21-40
+assets/art/tribunal/dining.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+assets/art/tribunal/crimson.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18-20
+  s_412fd8c634ef66::t_c60d39ac34168f 1-17,21-40
+scripts/gameplay/tribunal/cue_sheet.gd
+  s_412fd8c634ef66::t_4c5f3f6916ef6a 39,44,147,159,193
+assets/art/tribunal/asleep.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/soma.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+assets/art/tribunal/threshold.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/await.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+assets/art/tribunal/window.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+assets/art/tribunal/skeptics.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+assets/art/tribunal/clown.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+scripts/gameplay/tribunal/staging.gd
+  s_412fd8c634ef66::t_9185ad8cb7cdd4 152,154
+  s_412fd8c634ef66::t_b286c8ac8f83aa 83,102-104
+  s_412fd8c634ef66::t_42c1e574534a03 156-161
+  s_412fd8c634ef66::t_63babc02048fc0 43,70,73
+  s_412fd8c634ef66::t_85e79a35938033 26
+  s_412fd8c634ef66::t_73c0ae937fdedd 1,4-7,11-16,18-23,27-39,41-42,44-48,52-66,68-69,71-72,77-78,80-82,84,86-98,101,105-113,116-126,128-134,137-145,147,150-151,153,155
+  s_412fd8c634ef66::t_805e911ffb676d 8,40,49-51,67,74-75,79,85,146
+  s_412fd8c634ef66::t_cbb5069ea37bc8 76,135-136
+assets/art/tribunal/pizza.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/refuse.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/challenge.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/alien.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+assets/art/tribunal/amnesia.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/street.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+assets/art/tribunal/summon.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+assets/art/tribunal/counter.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18-20
+  s_412fd8c634ef66::t_98734db4550f9a 1-17,21-40
+assets/art/tribunal/oath.webp.import
+  s_412fd8c634ef66::t_9832e928a8314c 18-20
+  s_412fd8c634ef66::t_318263d26b3516 1-17,21-40
+assets/art/tribunal/respect.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18-20
+  s_412fd8c634ef66::t_3a30e697c85ab3 1-17,21-40
+scripts/gameplay/tribunal/performance.gd
+  s_412fd8c634ef66::t_4c5f3f6916ef6a 25,115
+  s_412fd8c634ef66::t_1d4c2ef7a77326 26
+docs/art-direction.md
+  s_412fd8c634ef66::t_45a20b959aba1e 16-19,21-29
+  s_412fd8c634ef66::t_85e79a35938033 20
+assets/art/tribunal/turn.webp.import
+  s_412fd8c634ef66::t_9832e928a8314c 18-20
+  s_412fd8c634ef66::t_5e19f461b568fe 1-17,21-40
+assets/art/tribunal/reproach.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/solo.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+scenes/gameplay/slender_must_fall.tscn
+  s_412fd8c634ef66::t_4c5f3f6916ef6a 32-39
+assets/art/tribunal/watchers.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+assets/art/tribunal/exchange.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/bow.webp.import
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+assets/art/tribunal/court_left.webp.import
+  s_412fd8c634ef66::t_b9993ec3dad87c 18,20
+  s_412fd8c634ef66::t_38d27a916147a8 1-17,19,21-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "1d046841b3a3bd480aba0ab4d8c2fa6c2d6e6f18",
+  "prompts": {},
+  "sessions": {
+    "s_412fd8c634ef66": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28685-a7ef-7991-aa53-8c11b310860e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
