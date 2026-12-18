@@ -1,0 +1,445 @@
+scripts/gameplay/tribunal/tea_break.gd
+  s_412fd8c634ef66::t_a0c3ecf6e94016 1-3,5-7,9-24,26-61,63-81,83
+  s_412fd8c634ef66::t_978d91fec82f9c 4,8,25,62,82,84-93
+assets/audio/dialogue/rt09_03_slenderman.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+scripts/gameplay/tribunal/performer.gd
+  s_412fd8c634ef66::t_92600ed909e51e 220-269,272,274-291,293-294,296-327,329-410
+  s_412fd8c634ef66::t_28c178ace7d08d 26,82-106,192,198-199,205-206,328
+  s_412fd8c634ef66::t_32548bcdbb042e 270-271,273,292,295
+  s_412fd8c634ef66::t_9b7875e94285c8 15
+  s_412fd8c634ef66::t_1402140bc3357b 1-14,16-25,27-81,107-191,193-197,200-204,207-219
+assets/audio/dialogue/rt09_01_slenderman.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/audio/dialogue/rt11_03_eli.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+resources/audio/slender_must_fall.tres
+  s_412fd8c634ef66::t_859ea76e472ba1 1-11
+assets/audio/dialogue/rt05_02_ruth.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/art/screenplay/rt04.webp.import
+  s_36028804ea6744::t_dab3398aa8a540 1-40
+scripts/gameplay/tribunal/street.gd.uid
+  s_412fd8c634ef66::t_bb2e4d4b984610 1
+scripts/ui/playbill.gd
+  s_36028804ea6744::t_17c335bfeceeb7 4,12,24,43-44,50-55,58-60,100-113
+  s_412fd8c634ef66::t_35f6b27356e61c 45-46,48-49,67-70,73,75
+  s_36028804ea6744::t_c3eb48bc67e0a7 63-66
+  s_412fd8c634ef66::t_94ce2123bab3db 47,56-57
+resources/charts/slender_must_fall_hard.chart.json
+  s_412fd8c634ef66::t_e6a6190bdd3059 20-742,746
+  s_412fd8c634ef66::t_2570d5c679b128 1-19,743-745,747-790
+resources/charts/morning_rush_hard.chart.json
+  s_36028804ea6744::t_2c6b896fc1686b 1-841
+assets/audio/dialogue/rt01_02_eli.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+scenes/menus/shifts.tscn
+  s_36028804ea6744::t_17c335bfeceeb7 1-15
+assets/art/screenplay/rt01.webp.import
+  s_36028804ea6744::t_dab3398aa8a540 1-40
+ai_context/screen-flow.md
+  s_412fd8c634ef66::t_71c438e55f4071 6-7
+  s_36028804ea6744::t_20be39a6559346 9
+scripts/gameplay/eli_flow_shot.gd
+  s_36028804ea6744::t_7a8cbd27852791 1-10,12-61,63-77
+  s_36028804ea6744::t_bae179f33f79f9 11,62
+scripts/gameplay/tribunal/performance.gd
+  s_412fd8c634ef66::t_56614dcd97242d 2-12,16-22,32-33,35,39,41-44,46,48-49,53,56-57,60-61,64,73-76,83,88-89,92,94,96-97,101-102,109-110,115-116,122-123,132-133,135
+  s_412fd8c634ef66::t_90823099156eff 1,14-15,23-31,34,36-38,45,47,50-52,54-55,58-59,62-63,65-68,70-72,78-82,84-87,90-91,93,95,98-100,103-108,111-114,117-121,124,127-131,134,137-138
+  s_412fd8c634ef66::t_d079b7ce29a12f 69,125-126,136
+  s_412fd8c634ef66::t_8fab847295f4b1 13,40,77
+assets/audio/dialogue/rt10_01_slenderman.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/audio/dialogue/rt01_01_eli.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+scenes/gameplay/slender_must_fall.tscn
+  s_412fd8c634ef66::t_6a9bbd8d6429f6 2-7,10-17,30-31,33-36,38-41,43-44
+  s_412fd8c634ef66::t_48bbb33510cfc0 1,8-9,18-29,32,37,42
+scripts/gameplay/tribunal/cue_sheet.gd
+  s_412fd8c634ef66::t_c198c652196d96 47,60,73,86,99,112,125,135,145,158,168,178,191,204,217,230,243,253,263,273,283,293,308-371
+  s_412fd8c634ef66::t_24f9e6b2321262 1-46,48-59,61-72,74-85,87-98,100-111,113-124,126-134,136-144,146-157,159-167,169-177,179-190,192-203,205-216,218-229,231-242,244-252,254-262,264-272,274-282,284-292,294-307
+assets/audio/dialogue/rt06_01_june.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+scripts/gameplay/tribunal/cellar.gd.uid
+  s_412fd8c634ef66::t_bb2e4d4b984610 1
+assets/audio/dialogue/rt06_02_tomas.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/art/screenplay/rt12.webp.import
+  s_36028804ea6744::t_8b4fe5ec9c0b20 1-40
+assets/audio/dialogue/rt02_04_tomas.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/art/screenplay/slow_motion.gdshader
+  s_36028804ea6744::t_656f630658d151 1-46
+scripts/gameplay/tribunal/company.gd.uid
+  s_412fd8c634ef66::t_bb2e4d4b984610 1
+scripts/gameplay/morning_rush_opening.gd.uid
+  s_36028804ea6744::t_731fa0cb86f011 1
+assets/art/screenplay/rt08.webp.import
+  s_36028804ea6744::t_8b4fe5ec9c0b20 1-40
+assets/audio/dialogue/rt03_03_eli.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/art/screenplay/r05.webp.import
+  s_36028804ea6744::t_4e39f8867c5d6b 1-40
+scripts/gameplay/cinematic_director.gd
+  s_36028804ea6744::t_cf96a2d82c0781 80-83,91-93
+  s_36028804ea6744::t_7aeab8d83758d1 27
+  s_36028804ea6744::t_f5e22092e93c56 15,21,24-26,34-35,51-52,54-56,61-62,72-73
+  s_36028804ea6744::t_656f630658d151 7-8,16-18,36,40-48,53,60,74-79,84-90
+  s_36028804ea6744::t_c759e14f4a1a00 49-50
+scripts/gameplay/tribunal/dining.gd
+  s_412fd8c634ef66::t_7ffcb7098330b7 10,24,29,77-89,130,146-147,196-197
+  s_412fd8c634ef66::t_ce1a6ec12b5be4 148,150
+  s_412fd8c634ef66::t_f68ddb66e60c8b 1-9,11-15,17-23,25-28,30-37,39-50,52-76,90-129,131-145,149,151-168,170-195
+  s_412fd8c634ef66::t_47ccfc4906b3fc 16,38,51,169
+resources/charts/slender_must_fall_normal.chart.json
+  s_412fd8c634ef66::t_e6a6190bdd3059 37,117,144-145,275-560,564
+  s_412fd8c634ef66::t_2570d5c679b128 1-36,38-116,118-143,146-274,561-563,565-608
+resources/charts/slender_must_fall_super_hard.chart.json
+  s_412fd8c634ef66::t_e6a6190bdd3059 55-56,71-1002,1006
+  s_412fd8c634ef66::t_2570d5c679b128 1-54,57-70,1003-1005,1007-1050
+scripts/gameplay/tribunal/craft.gd
+  s_412fd8c634ef66::t_a660c3c66b6f27 96
+  s_412fd8c634ef66::t_788180d31a553b 1-95,97-121
+assets/art/eli-flow/workbench.gdshader
+  s_36028804ea6744::t_7a8cbd27852791 1-14,17-19,27-32,34-53,55-59,63-70,94-95
+  s_36028804ea6744::t_66472962b22cb9 15-16,20-26,33,54,60-62,71,93
+  s_36028804ea6744::t_d88c3051ee5f63 72-92
+assets/audio/dialogue/rt07_05_slenderman.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+scripts/gameplay/rhythm_difficulty.gd
+  s_412fd8c634ef66::t_94ce2123bab3db 33-40
+  s_36028804ea6744::t_17c335bfeceeb7 25-32
+README.md
+  s_36028804ea6744::t_20be39a6559346 74
+  s_412fd8c634ef66::t_71c438e55f4071 3,56,58,66,86
+  s_36028804ea6744::t_0bea1e4b3be1ae 92
+  s_412fd8c634ef66::t_e5af34c720e0c6 54-55,57,59,62
+  s_412fd8c634ef66::t_3455dbfa4c7044 93
+assets/art/screenplay/rt05.webp.import
+  s_36028804ea6744::t_8b4fe5ec9c0b20 1-40
+assets/audio/dialogue/rt04_02_ben.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+tests/rhythm_rules.gd
+  s_36028804ea6744::t_b0fb661dc243ea 33,77-82,84-100,105,108-109
+  s_36028804ea6744::t_88e7dd27226463 113,117,119-122,126,129-132
+  s_36028804ea6744::t_bae179f33f79f9 210-211,215-219,221-235,260-268
+  s_36028804ea6744::t_cf96a2d82c0781 36,212-214,236-243,245-256,258-259
+  s_412fd8c634ef66::t_863b9914924a86 35,134-136,142-152,155-158,163,170-172,174-176,178-179,181-182
+  s_36028804ea6744::t_0bea1e4b3be1ae 118,127-128,133
+  s_36028804ea6744::t_4c6cb50018fa38 83,101-104,106-107
+  s_36028804ea6744::t_38e21b31a58509 34,110-112,114-116,123-125
+  s_412fd8c634ef66::t_fbadb7e0ce6735 137-141,153-154,159-162,164-169,173,177,180,183-209,220,281
+  s_36028804ea6744::t_5a9c777f71a4af 244,257
+  s_412fd8c634ef66::t_3c3a6ab1c8a40a 269-270
+scripts/gameplay/tribunal/street.gd
+  s_412fd8c634ef66::t_566b616a2ba503 246-250,252,256,258-287,289-301,303-346,348-351,354-430
+  s_412fd8c634ef66::t_e96176bd8189c3 251,253
+  s_412fd8c634ef66::t_50431383333fd0 14,16-17,24-25,65,69,73,82-83,96-99,143-153,162,165,167,171-172,254-255,257,352-353
+  s_412fd8c634ef66::t_a3641c26747957 4,20,37-38,58-62
+  s_412fd8c634ef66::t_2492127cb0bc45 137,178,183,196
+  s_412fd8c634ef66::t_1363183ef3c52f 1-3,5-13,15,18-19,21-23,26-36,39-57,63-64,66-68,70-72,74-81,84-95,100-136,138-142,154-161,163-164,166,168-170,173-177,179-182,184-195,197-245
+  s_412fd8c634ef66::t_e83e66a3adb5df 288,302,347
+assets/audio/dialogue/rt12_03_june.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+ai_context/presentation.md
+  s_412fd8c634ef66::t_71c438e55f4071 20,24
+  s_36028804ea6744::t_6ee4f9c53efe90 23
+  s_36028804ea6744::t_0bea1e4b3be1ae 21
+  s_36028804ea6744::t_952e0928c032be 22
+resources/audio/morning_rush.tres
+  s_36028804ea6744::t_d329940050a782 1-13
+assets/audio/dialogue/rt04_03_june.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+scripts/gameplay/tribunal/tea_break.gd.uid
+  s_412fd8c634ef66::t_f072dd2ffc889f 1
+assets/audio/dialogue/rt10_03_eli.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/art/screenplay/rt07.webp.import
+  s_36028804ea6744::t_8b4fe5ec9c0b20 1-40
+scripts/gameplay/tribunal/cellar.gd
+  s_412fd8c634ef66::t_ce1a6ec12b5be4 105,117
+  s_412fd8c634ef66::t_c0001c67f8f044 17-18,71,90,107-108
+  s_412fd8c634ef66::t_940d0e5a0fc162 74
+  s_412fd8c634ef66::t_f1c4e1d123be04 10,20,27-31,106
+  s_412fd8c634ef66::t_db4b5b0595a2a5 1-9,11-16,19,21-26,32,34-68,70,72-73,75-89,91-93,95-104,109-116,118-119
+  s_412fd8c634ef66::t_47ccfc4906b3fc 33,69,94
+scenes/gameplay/rhythm_game.tscn
+  s_412fd8c634ef66::t_48bbb33510cfc0 1,8,24-34
+scripts/gameplay/shift_sequence.gd.uid
+  s_412fd8c634ef66::t_4f94df060b3543 1
+assets/art/screenplay/rt06.webp.import
+  s_36028804ea6744::t_8b4fe5ec9c0b20 1-40
+scripts/gameplay/tribunal/venue.gd.uid
+  s_412fd8c634ef66::t_bb2e4d4b984610 1
+assets/audio/dialogue/rt08_02_eli.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/art/screenplay/rt03.webp.import
+  s_36028804ea6744::t_b31fc45d7c5ad5 1-40
+assets/audio/dialogue/rt07_01_ruth.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/audio/dialogue/rt07_04_eli.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/audio/dialogue/rt12_02_ben.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+scripts/gameplay/tribunal/venue.gd
+  s_412fd8c634ef66::t_7f24f77fd6787c 27,55-57,105-126
+  s_412fd8c634ef66::t_ce1a6ec12b5be4 29
+  s_412fd8c634ef66::t_c0001c67f8f044 249
+  s_412fd8c634ef66::t_26e14710d10788 32,53-54,58-64,162,172,231,246-247,250-251,253
+  s_412fd8c634ef66::t_0d0c97531d0b10 1-26,28,30-31,33-42,44-52,65-86,88-104,127-130,132-161,163-171,173,175-207,209-230,232-245,248,254-256,260-266,269-271,276-277,279-284
+  s_412fd8c634ef66::t_a7a4f8ad41451c 252,257-259,278
+  s_412fd8c634ef66::t_47ccfc4906b3fc 43,87,131,174
+  s_412fd8c634ef66::t_f1c4e1d123be04 208,267-268,272-275
+assets/art/screenplay/rt11.webp.import
+  s_36028804ea6744::t_219e455834f19b 1-40
+assets/audio/dialogue/rt04_04_eli.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/audio/dialogue/rt04_05_ruth.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/audio/dialogue/rt03_02_ruth.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/art/screenplay/r12-turning-point.webp.import
+  s_36028804ea6744::t_5c4a9acdb601da 1-40
+scripts/audio/web_song.js
+  s_36028804ea6744::t_c3eb48bc67e0a7 19,157,171,182,186
+assets/audio/dialogue/rt02_01_ruth.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/art/screenplay/r07.webp.import
+  s_36028804ea6744::t_5aeb2e837ddc63 1-40
+assets/audio/dialogue/rt03_04_ruth.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+scripts/gameplay/morning_rush_opening.gd
+  s_36028804ea6744::t_2cc6363f906884 28-29
+  s_36028804ea6744::t_d9f5671bf11608 48,54
+  s_36028804ea6744::t_f389ae88c4f94a 1-22,24-27,30-47,49-53,55-59
+  s_36028804ea6744::t_539c4e036d0bdd 23
+scripts/core/game.gd
+  s_412fd8c634ef66::t_699c31b5ccb02b 7,21-22,155
+  s_412fd8c634ef66::t_d05258c9fabeee 23
+  s_36028804ea6744::t_17c335bfeceeb7 8,17,78,144-145,153
+  s_412fd8c634ef66::t_94ce2123bab3db 9-12,37,40,66-75,77,79-80,86-88,142-143,150,154,159
+scripts/gameplay/shift_sequence.gd
+  s_412fd8c634ef66::t_c65c50496f2937 1-24
+scripts/gameplay/bakery_sequence.gd
+  s_36028804ea6744::t_44332e1dc3e542 15,50-51,117,130,191-192,201-202
+  s_36028804ea6744::t_c3eb48bc67e0a7 196-197
+  s_36028804ea6744::t_656f630658d151 235-236
+  s_36028804ea6744::t_011c6e7e098f33 10,48-49,255-256
+  s_412fd8c634ef66::t_48bbb33510cfc0 2,14,35,37-39,42,118-125,231-232
+  s_36028804ea6744::t_f5e22092e93c56 237-238
+  s_36028804ea6744::t_72e6ad240703b4 213
+  s_36028804ea6744::t_1f8a9ed82b8338 40,91,108,174
+  s_36028804ea6744::t_0b295424b8837e 214
+resources/charts/morning_rush_super_easy.chart.json
+  s_36028804ea6744::t_2c6b896fc1686b 1-274
+assets/audio/dialogue/rt04_06_slenderman.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/audio/dialogue/rt04_01_nora.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/audio/dialogue/rt11_01_june.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+resources/charts/slender_must_fall_easy.chart.json
+  s_412fd8c634ef66::t_2570d5c679b128 1-114,324-326,328-371
+  s_412fd8c634ef66::t_e6a6190bdd3059 115-323,327
+scripts/gameplay/tribunal/company.gd
+  s_412fd8c634ef66::t_ded38ba3b6696e 1-19,21-24,26-38,41-42,47-69,74,79-83,85-190
+  s_412fd8c634ef66::t_9b7875e94285c8 20
+  s_412fd8c634ef66::t_83e05e99963ed7 70-73,237,355,359,361-365,373,375,377
+  s_412fd8c634ef66::t_ca983ba22d04dd 191-215,217,219-227,229-230,232-236,238,243-308,319-354,356-358,360,366-372,374,376,378-389
+  s_412fd8c634ef66::t_beca450f7b82f5 75-78,231,239-242,412-414,421-422
+  s_412fd8c634ef66::t_258a36523eb899 43-46,309-318
+  s_412fd8c634ef66::t_752fee5b042b42 25,39-40,84,216,218,228
+  s_412fd8c634ef66::t_0972804ac81ec1 390-411,415-420,423-437
+assets/art/screenplay/r06.webp.import
+  s_36028804ea6744::t_cb7a35810f37f9 1-40
+assets/art/screenplay/rt02.webp.import
+  s_36028804ea6744::t_b31fc45d7c5ad5 1-40
+resources/charts/morning_rush_super_hard.chart.json
+  s_36028804ea6744::t_2c6b896fc1686b 1-1048
+scripts/gameplay/morning_rush_screenplay.gd
+  s_36028804ea6744::t_8521f8b2ff07c3 1-3,6-11,13,18-36,63-67,69-79,90-91,93-100,102-104
+  s_36028804ea6744::t_e3ff8c6f25289d 14-17
+  s_36028804ea6744::t_651c8639cb8906 40-42
+  s_36028804ea6744::t_f5e22092e93c56 5,92
+  s_36028804ea6744::t_5a9c777f71a4af 52-54,68
+  s_36028804ea6744::t_72e6ad240703b4 4,101
+  s_36028804ea6744::t_feaf6d1708ec23 12
+  s_36028804ea6744::t_20b162b08c3f40 46-48
+  s_36028804ea6744::t_fc79a3ee8d7ad9 58-60
+  s_36028804ea6744::t_656f630658d151 37-39,43-45,49-51,55-57,61-62,80-89
+assets/audio/dialogue/rt05_01_slenderman.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/audio/dialogue/rt11_02_slenderman.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+scripts/gameplay/rhythm_game_controller.gd
+  s_36028804ea6744::t_9b8ef066eb3db1 393
+  s_412fd8c634ef66::t_48bbb33510cfc0 15,52-54,135,211-212,239,255-257,291,354
+  s_36028804ea6744::t_44332e1dc3e542 19-20,40-41,245-246,248,258-266
+assets/audio/dialogue/rt09_02_eli.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/audio/dialogue/tea_break.mp3.import
+  s_412fd8c634ef66::t_bb2e4d4b984610 1-19
+assets/audio/dialogue/rt12_04_slenderman.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/art/screenplay/rt10.webp.import
+  s_36028804ea6744::t_219e455834f19b 1-40
+scripts/gameplay/tribunal/staging.gd
+  s_412fd8c634ef66::t_ebc23b29eaa194 1-10,12-48,54-56,62-141,143-145,147-156
+  s_412fd8c634ef66::t_1f206d58f9cd6d 11,49-53,57-61,142,146
+scripts/gameplay/tribunal/cue_sheet.gd.uid
+  s_412fd8c634ef66::t_bb2e4d4b984610 1
+assets/audio/dialogue/rt08_03_slenderman.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+scripts/gameplay/tribunal/performance.gd.uid
+  s_412fd8c634ef66::t_f072dd2ffc889f 1
+scripts/ui/main_menu.gd
+  s_36028804ea6744::t_17c335bfeceeb7 22
+assets/audio/dialogue/rt02_02_tomas.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/audio/dialogue/rt12_01_eli.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+scripts/gameplay/tribunal/dining.gd.uid
+  s_412fd8c634ef66::t_bb2e4d4b984610 1
+ai_context/rhythm-and-audio.md
+  s_36028804ea6744::t_20be39a6559346 13
+  s_412fd8c634ef66::t_e5af34c720e0c6 5
+  s_412fd8c634ef66::t_71c438e55f4071 6-7,14
+resources/charts/morning_rush_normal.chart.json
+  s_36028804ea6744::t_2c6b896fc1686b 1-658
+assets/audio/dialogue/rt03_01_ruth.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+scripts/gameplay/tribunal/staging.gd.uid
+  s_412fd8c634ef66::t_bb2e4d4b984610 1
+assets/audio/dialogue/rt07_03_slenderman.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+ai_context/index.md
+  s_412fd8c634ef66::t_e5af34c720e0c6 11
+assets/art/screenplay/rt09.webp.import
+  s_36028804ea6744::t_219e455834f19b 1-40
+scripts/ui/difficulty_menu.gd
+  s_36028804ea6744::t_17c335bfeceeb7 9,14-15,19-21,27,46
+resources/charts/morning_rush_easy.chart.json
+  s_36028804ea6744::t_2c6b896fc1686b 1-412
+assets/audio/dialogue/rt02_03_eli.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/audio/dialogue/rt07_02_slenderman.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/audio/dialogue/rt08_01_slenderman.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+resources/charts/slender_must_fall_super_easy.chart.json
+  s_412fd8c634ef66::t_2570d5c679b128 1-99,230-232,234-277
+  s_412fd8c634ef66::t_e6a6190bdd3059 100-229,233
+scripts/gameplay/rhythm_hud.gd
+  s_36028804ea6744::t_52390facd0ecb8 9,25-28,30,33-43,48-49,55,92-93
+  s_36028804ea6744::t_c32b7517ce99fa 94-95
+assets/art/screenplay/r08.webp.import
+  s_36028804ea6744::t_4e39f8867c5d6b 1-40
+assets/audio/dialogue/rt10_02_tomas.mp3.import
+  s_36028804ea6744::t_731fa0cb86f011 1-19
+assets/art/screenplay/r09.webp.import
+  s_36028804ea6744::t_cb7a35810f37f9 1-40
+scripts/gameplay/note_renderer.gd
+  s_36028804ea6744::t_dd579710e00e73 125-126
+assets/art/screenplay/r04.webp.import
+  s_36028804ea6744::t_4e39f8867c5d6b 1-40
+assets/art/eli-flow/props.webp.import
+  s_36028804ea6744::t_3930389b3e42d2 1-40
+assets/art/eli-flow/workbench.gdshader.uid
+  s_36028804ea6744::t_41a7de1e461cd4 1
+assets/art/eli-flow/workbench.webp.import
+  s_36028804ea6744::t_fa10f78f5439fe 1-40
+assets/art/screenplay/r10.webp.import
+  s_36028804ea6744::t_77a6e8bbd1d629 1-40
+assets/art/screenplay/r11.webp.import
+  s_36028804ea6744::t_63acf63a25f080 1-40
+assets/art/screenplay/r12-counter.webp.import
+  s_36028804ea6744::t_85bd4b36a62ea0 1-40
+assets/art/screenplay/r12-knead.webp.import
+  s_36028804ea6744::t_b1a37e549e2bdd 1-40
+assets/art/screenplay/r12-relay.webp.import
+  s_36028804ea6744::t_495e95f00c7de0 1-40
+assets/art/screenplay/r14a.webp.import
+  s_36028804ea6744::t_51f87f6198307e 1-40
+assets/art/screenplay/r14b.webp.import
+  s_36028804ea6744::t_682f3bd23ddb71 1-40
+assets/art/screenplay/slow_motion.gdshader.uid
+  s_36028804ea6744::t_67cd73b631cb57 1
+assets/audio/dialogue/r15_01_eli.mp3.import
+  s_36028804ea6744::t_38a27bd52b823c 1-19
+assets/audio/dialogue/r15_02_slenderman.mp3.import
+  s_36028804ea6744::t_da0ab5498705dc 1-19
+assets/audio/dialogue/r15_03_slenderman.mp3.import
+  s_36028804ea6744::t_f59e54b12dfc74 1-19
+assets/audio/dialogue/r15_04_ruth.mp3.import
+  s_36028804ea6744::t_3e1542b10bfeb2 1-19
+assets/audio/dialogue/rt10_04_slenderman.mp3.import
+  s_36028804ea6744::t_8d6e9a662e6022 1-19
+assets/audio/dialogue/rt12_00_slenderman.mp3.import
+  s_36028804ea6744::t_b51f588b650c96 1-19
+assets/audio/music/knead_and_shape.mp3.import
+  s_36028804ea6744::t_4968881294c925 1-19
+assets/audio/music/knead_and_shape_instrumental.mp3.import
+  s_36028804ea6744::t_739ac4ff3ef013 1-19
+assets/audio/music/knead_and_shape_vocals.mp3.import
+  s_36028804ea6744::t_dd9a9243674d94 1-19
+assets/audio/music/slender_must_fall.mp3.import
+  s_412fd8c634ef66::t_77e4ef3c1394dc 1-19
+scripts/gameplay/eli_flow_shot.gd.uid
+  s_36028804ea6744::t_8d5ca79d31fef6 1
+scripts/gameplay/morning_rush_screenplay.gd.uid
+  s_36028804ea6744::t_db2d5fc33a9982 1
+scripts/gameplay/tribunal/craft.gd.uid
+  s_412fd8c634ef66::t_05fcf47a32b5ef 1
+scripts/gameplay/tribunal/performer.gd.uid
+  s_412fd8c634ef66::t_beb7ae4a5719d7 1
+assets/art/screenplay/r00.webp.import
+  s_36028804ea6744::t_0006fb868d24a6 1-40
+assets/art/screenplay/r01.webp.import
+  s_36028804ea6744::t_7eb7d4a24ac5d7 1-40
+assets/art/screenplay/r02.webp.import
+  s_36028804ea6744::t_3b5641373fe6ec 1-40
+assets/art/screenplay/r03.webp.import
+  s_ad8b40de749548::t_eb873a5801a394 1-40
+assets/art/screenplay/r11a.webp.import
+  s_ad8b40de749548::t_ddc2e205bd7af7 1-40
+assets/art/screenplay/r12.webp.import
+  s_ad8b40de749548::t_4aa51a0d29331a 1-40
+assets/art/screenplay/r13.webp.import
+  s_ad8b40de749548::t_86808a7e432e3f 1-40
+assets/art/screenplay/r14.webp.import
+  s_ad8b40de749548::t_625b0486e2ef62 1-40
+assets/art/screenplay/r15.webp.import
+  s_ad8b40de749548::t_63698aafdec523 1-40
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "012a7940dd2da4744199f98b6d41b9198a7ce88a",
+  "prompts": {},
+  "sessions": {
+    "s_36028804ea6744": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27be9-4298-7f42-ac84-f46510e983f3",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    },
+    "s_412fd8c634ef66": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28685-a7ef-7991-aa53-8c11b310860e",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    },
+    "s_ad8b40de749548": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a27c42-e494-7f53-adc5-e5d36ad98da0",
+        "model": "unknown"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
