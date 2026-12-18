@@ -1,9 +1,5 @@
 class_name BakerySequence
-extends Control
-
-signal opening_finished
-signal coda_finished
-signal pause_requested
+extends ShiftSequence
 
 enum Scene { EXTERIOR, OPENING, SONG, CODA }
 
@@ -11,12 +7,12 @@ const ART := "res://assets/art/screenplay/%s.webp"
 const AUDIO := "res://assets/audio/dialogue/%s.mp3"
 const LINE_GAP := 0.22
 const ORDER_Y := 265.0
+const MARKET_ORDER_BOUNDS := Rect2(996, 524, 253, 114)
 const COMPANY_ORDER_Y := 438.0
 const COMPANY_ORDER_SHOTS := ["s24", "s24a", "s25", "s25a", "s27", "s27a"]
 
-var entry: Button
-
-var _director: CinematicDirector
+@onready var _director: CinematicDirector = $CinematicDirector
+var _morning_rush := false
 var _bench: Texture2D
 var _bench_inset: Panel
 var _order: Panel
@@ -36,19 +32,23 @@ var _ready_to_open := false
 var _paused := false
 
 
-func setup(director: CinematicDirector, fallback: Texture2D) -> void:
+func setup(game: RhythmGameController) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_director = director
-	_bench = _load_art("s04")
+	_morning_rush = game.morning_rush
+	var cues := MorningRushScreenplay.song_cues() if _morning_rush else BakeryScreenplay.song_cues()
+	_director.stage(game.backdrop, cues, _morning_rush)
+	_bench = _load_art("r00" if _morning_rush else "s04")
 	if _bench == null:
-		_bench = fallback
+		_bench = game.backdrop
 	_director.cue_reached.connect(_on_cue)
 	_director.timeline_reset.connect(_clear_order)
 	_bench_inset = BakeryUI.plaque(self, Rect2(927, 332, 320, 185))
 	BakeryUI.art(_bench_inset, _bench, Rect2(4, 4, 312, 177))
 	_bench_inset.hide()
-	_order = BakeryUI.plaque(self, Rect2(31, ORDER_Y, 253, 114))
-	BakeryUI.label(_order, "Order for the hall · 12", Rect2(14, 8, 225, 29), 22, &"Accent")
+	var order_bounds := MARKET_ORDER_BOUNDS if _morning_rush else Rect2(31, ORDER_Y, 253, 114)
+	_order = BakeryUI.plaque(self, order_bounds)
+	var order_title := "Market day orders" if _morning_rush else "Order for the hall · 12"
+	BakeryUI.label(_order, order_title, Rect2(14, 8, 225, 29), 22, &"Accent")
 	_order_status = BakeryUI.label(_order, "", Rect2(14, 40, 225, 61), 20)
 	_order_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_order.hide()
@@ -88,7 +88,7 @@ func setup(director: CinematicDirector, fallback: Texture2D) -> void:
 func prepare_opening() -> void:
 	stop()
 	_scene = Scene.EXTERIOR
-	_show_shot("s01")
+	_show_shot("rt01" if _morning_rush else "s01")
 	entry.disabled = true
 	entry.show()
 	_pause.show()
@@ -105,7 +105,7 @@ func reveal_opening() -> void:
 	_skip.disabled = _paused
 	if not _paused:
 		entry.grab_focus()
-	_play_effect("bakery_street", -10.0, true)
+		_play_effect("bakery_street", -18.0 if _morning_rush else -10.0, true)
 
 
 func show_song() -> void:
@@ -114,11 +114,20 @@ func show_song() -> void:
 	_captions.hide()
 	_pause.hide()
 	_skip.hide()
-	_show_shot("s04")
+	_show_shot("r01" if _morning_rush else "s04")
+
+
+func sync(seconds: float) -> void:
+	_director.sync(seconds)
+
+
+func reset() -> void:
+	_director.reset()
 
 
 func play_coda() -> void:
 	_scene = Scene.CODA
+	_clear_order()
 	_line_index = 0
 	_pause.show()
 	_skip.tooltip_text = "Skip closing dialogue"
@@ -162,7 +171,7 @@ func _open_door() -> void:
 	_skip.grab_focus()
 	_scene = Scene.OPENING
 	_line_index = 0
-	_show_shot("s02")
+	_show_shot("rt01" if _morning_rush else "s02")
 	_play_effect("bakery_doorbell", -4.0)
 	_wait.start(0.5)
 
@@ -179,14 +188,18 @@ func _skip_dialogue() -> void:
 
 func _advance_dialogue() -> void:
 	var lines := BakeryScreenplay.OPENING if _scene == Scene.OPENING else BakeryScreenplay.CODA
+	if _morning_rush:
+		lines = MorningRushScreenplay.OPENING if _scene == Scene.OPENING else MorningRushScreenplay.CODA
 	if _line_index >= lines.size():
 		_captions.hide()
 		if _scene == Scene.OPENING:
-			_play_effect("bakery_bench_tap")
+			if not _morning_rush:
+				_play_effect("bakery_bench_tap")
 			opening_finished.emit()
 		elif _line_index == lines.size():
 			_line_index += 1
-			_play_effect("bakery_doorbell", -6.0)
+			if not _morning_rush:
+				_play_effect("bakery_doorbell", -6.0)
 			_wait.start(0.8)
 		else:
 			stop()
@@ -197,6 +210,8 @@ func _advance_dialogue() -> void:
 	_line_index += 1
 	_show_shot(line[0])
 	_set_caption(line[2], line[3])
+	if line.size() > 4:
+		_play_effect(line[4], -10.0)
 	var clip := _load_audio(line[1]) if not String(line[1]).is_empty() else null
 	if clip:
 		_voice.stream = clip
@@ -213,8 +228,14 @@ func _set_caption(speaker: String, copy: String) -> void:
 
 func _on_cue(cue: CinematicCue) -> void:
 	match cue.action:
+		&"rhythm_visibility":
+			rhythm_visibility_changed.emit(cue.payload["visible"], cue.seconds)
 		&"bakery_shot":
 			_show_shot(cue.payload["id"])
+			if cue.payload.has("slow_until"):
+				_director.show_slow_motion(cue)
+		&"eli_flow":
+			_director.show_eli_flow(cue.seconds, cue.payload["end"])
 		&"bakery_order":
 			_order_status.text = cue.payload["status"]
 			_order.visible = not _order_status.text.is_empty()
@@ -231,7 +252,8 @@ func _show_shot(shot: String) -> void:
 	var texture := _bench if shot == "s04" else _load_art(shot)
 	_director.show_artwork(texture if texture else _bench)
 	_bench_inset.visible = texture != null and shot in BakeryScreenplay.MEMORIES
-	_order.position.y = COMPANY_ORDER_Y if shot in COMPANY_ORDER_SHOTS else ORDER_Y
+	if not _morning_rush:
+		_order.position.y = COMPANY_ORDER_Y if shot in COMPANY_ORDER_SHOTS else ORDER_Y
 
 
 func _load_art(shot: String) -> Texture2D:

@@ -12,13 +12,14 @@ const FIRST_TOUCH_SOURCE := -3
 @export var music_settings := AdaptiveMusicSettings.new()
 
 @onready var _transport: SongTransport = $SongTransport
-@onready var _cinematic: CinematicDirector = $CinematicDirector
+@onready var _sequence: ShiftSequence = $Sequence
 
 var practice := false
 var teach_practice := false
+var morning_rush := false
+var result: ScoreManager
 var paused := false
 var lost := false
-var result: ScoreManager
 
 var _clock: SongClock
 var _music: AdaptiveMusic
@@ -28,7 +29,6 @@ var _lesson: PracticeLesson
 var _chart: Beatmap
 var _judge: InputJudge
 var _score := ScoreManager.new()
-var _sequence := BakerySequence.new()
 var _highway := NoteHighway.new()
 var _hud := RhythmHUD.new()
 var _held: Array[Dictionary] = [{}, {}, {}, {}]
@@ -37,6 +37,8 @@ var _revealed := false
 var _started := false
 var _song_ended := false
 var _fade_rhythm := true
+var _rhythm_visible := true
+var _rhythm_visibility_time := -HIGHWAY_FADE_SECONDS
 var _leaving := false
 
 
@@ -47,14 +49,13 @@ func _ready() -> void:
 	_clock = SongClock.new(_transport)
 	_music = AdaptiveMusic.new(music_settings)
 	_transport.set_stem_mix(_music.mix)
-	_cinematic.stage(backdrop, BakeryScreenplay.song_cues())
-	BakeryUI.place(self, _sequence, BakeryUI.STAGE)
-	_sequence.setup(_cinematic, backdrop)
+	_load_chart()
+	_sequence.rhythm_visibility_changed.connect(_set_rhythm_visibility)
+	_sequence.setup(self)
 	_sequence.opening_finished.connect(_start_once)
 	_sequence.coda_finished.connect(func() -> void: requested.emit(&"results"))
 	_sequence.pause_requested.connect(func() -> void: requested.emit(&"pause"))
 
-	_load_chart()
 	BakeryUI.place(self, _highway, BakeryUI.STAGE)
 	_highway.setup(_chart, _judge)
 	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -131,7 +132,7 @@ func _start_once() -> void:
 	_started = true
 	_fade_rhythm = not GamePrefs.reduced_motion and _transport.available()
 	_sequence.show_song()
-	_cinematic.sync(0.0)
+	_sequence.sync(0.0)
 	_sync_held()
 	lost = false
 	_horror.reset()
@@ -207,7 +208,8 @@ func _reset_chart(start_at := 0.0) -> void:
 	result = null
 	if _judge:
 		_judge.setup(_chart, start_at)
-	_cinematic.reset()
+	_set_rhythm_visibility(true, -HIGHWAY_FADE_SECONDS)
+	_sequence.reset()
 	_highway.reset()
 	_hud.reset()
 
@@ -234,18 +236,32 @@ func _process(delta: float) -> void:
 	if _music.stage == AdaptiveMusic.Stage.COLLAPSE and not _music.overridden and is_zero_approx(_music.mix.y):
 		_begin_loss()
 		return
-	_cinematic.sync(time)
+	_sequence.sync(time)
 	_render(time)
 
 
 func _render(time: float) -> void:
 	var alpha := smoothstep(0.0, HIGHWAY_FADE_SECONDS, time) if _fade_rhythm else 1.0
-	_highway.modulate.a = alpha
+	var rhythm_alpha := _rhythm_alpha(time)
+	_highway.modulate.a = alpha * rhythm_alpha
 	_hud.modulate.a = alpha
+	_hud.set_readout_alpha(rhythm_alpha)
 	_hud.frame(time, _clock.duration())
 	_highway.render(time, time + GamePrefs.visual_offset_ms * 0.001, _held_mask)
 	if _music_debug and _music_debug.visible:
 		_music_debug.frame(_music, _transport)
+
+
+func _set_rhythm_visibility(enabled: bool, seconds: float) -> void:
+	_rhythm_visible = enabled
+	_rhythm_visibility_time = seconds
+
+
+func _rhythm_alpha(time: float) -> float:
+	if GamePrefs.reduced_motion:
+		return 1.0 if _rhythm_visible else 0.0
+	var blend := smoothstep(0.0, HIGHWAY_FADE_SECONDS, time - _rhythm_visibility_time)
+	return blend if _rhythm_visible else 1.0 - blend
 
 
 func _judgment_time(time: float) -> float:
@@ -272,7 +288,7 @@ func _song_finished() -> void:
 	if _judge:
 		_judge.finish(_clock.duration())
 		result = _score
-	_cinematic.sync(_clock.duration())
+	_sequence.sync(_clock.duration())
 	if practice:
 		requested.emit(&"results")
 	else:
@@ -335,7 +351,7 @@ func _seek_debug(seconds: float) -> void:
 	_sync_held()
 	if _judge:
 		_judge.restore_held(_judgment_time(time), _held_mask)
-	_cinematic.sync(time)
+	_sequence.sync(time)
 	_render(time)
 
 
@@ -374,7 +390,7 @@ func _pointer_input(viewport_position: Vector2, source: int, pressed: bool) -> v
 			_set_source(lane, source, pressed)
 			get_viewport().set_input_as_handled()
 			return
-	if not pressed:
+	if not pressed or not _rhythm_visible:
 		return
 	var lane := (
 		_lesson.lane_at(viewport_position) if _lesson and _lesson.visible

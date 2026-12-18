@@ -4,14 +4,23 @@ const INTRO := preload("res://scenes/startup/logo_intro.tscn")
 const PAUSE := preload("res://scenes/menus/pause.tscn")
 const CONFIRM_QUIT := preload("res://scenes/menus/confirm_quit.tscn")
 const SETTINGS := preload("res://scenes/menus/settings.tscn")
+const BAKERY_GAMEPLAY := preload("res://scenes/gameplay/rhythm_game.tscn")
+const MORNING_RUSH_RECORDING := "res://resources/audio/morning_rush.tres"
+const NEXT_SHIFT: Dictionary[StringName, StringName] = {
+	&"first_shift": &"morning_rush",
+	&"morning_rush": &"slender_must_fall",
+}
 const SCREENS := {
 	&"headphones": preload("res://scenes/startup/headphones.tscn"),
 	&"title": preload("res://scenes/menus/title.tscn"),
 	&"main_menu": preload("res://scenes/menus/main_menu.tscn"),
+	&"shifts": preload("res://scenes/menus/shifts.tscn"),
 	&"difficulty": preload("res://scenes/menus/difficulty.tscn"),
 	&"practice": preload("res://scenes/menus/practice.tscn"),
 	&"credits": preload("res://scenes/menus/credits.tscn"),
-	&"gameplay": preload("res://scenes/gameplay/rhythm_game.tscn"),
+	&"first_shift": BAKERY_GAMEPLAY,
+	&"morning_rush": BAKERY_GAMEPLAY,
+	&"slender_must_fall": preload("res://scenes/gameplay/slender_must_fall.tscn"),
 	&"results": preload("res://scenes/menus/results.tscn"),
 	&"exit": preload("res://scenes/menus/exit.tscn"),
 }
@@ -25,8 +34,10 @@ var _overlay: StageScreen
 var _switching := false
 var _practice := false
 var _teach_practice := false
+var _shift := &"first_shift"
 var _difficulty := RhythmDifficulty.Level.NORMAL
 var _result: ScoreManager
+var _result_recording: ShiftRecording
 var _result_was_loss := false
 var _foreground := true
 var _browser_focus_callback: JavaScriptObject
@@ -52,14 +63,29 @@ func _mount(packed: PackedScene, layer: Control) -> StageScreen:
 	if instance is RhythmGameController:
 		instance.practice = _practice
 		instance.teach_practice = _teach_practice
-		if _difficulty != RhythmDifficulty.Level.NORMAL:
-			instance.chart_path = RhythmDifficulty.CHARTS[_difficulty]
+		match _shift:
+			&"morning_rush":
+				instance.morning_rush = true
+				instance.recording = load(MORNING_RUSH_RECORDING) as ShiftRecording
+				instance.chart_path = RhythmDifficulty.MORNING_RUSH_CHARTS[_difficulty]
+			&"slender_must_fall":
+				instance.chart_path = RhythmDifficulty.SLENDER_MUST_FALL_CHARTS[_difficulty]
+			&"first_shift":
+				if _difficulty != RhythmDifficulty.Level.NORMAL:
+					instance.chart_path = RhythmDifficulty.CHARTS[_difficulty]
 	elif instance is DifficultyMenu:
+		if _shift == &"morning_rush":
+			instance.shift_title = "The Morning Rush"
+		elif _shift == &"slender_must_fall":
+			instance.shift_title = "Slender Must Fall"
 		instance.selected.connect(_select_difficulty)
 	elif instance is Playbill and instance.page == Playbill.Page.RESULTS:
 		instance.performance = _result
 		instance.practice_result = _practice
 		instance.failed_result = _result_was_loss
+		instance.next_shift_available = NEXT_SHIFT.has(_shift) and not (_practice or _result_was_loss)
+		instance.recording = _result_recording
+		_result_recording = null
 		instance.difficulty = _difficulty
 	instance.requested.connect(_route)
 	layer.add_child(instance)
@@ -113,17 +139,24 @@ func _route(destination: StringName) -> void:
 				(_screen as RhythmGameController).stop_gameplay()
 			GamePrefs.flush()
 			get_tree().quit()
-		&"gameplay", &"practice_play", &"replay":
+		&"first_shift", &"morning_rush", &"slender_must_fall":
+			_shift = destination
+			_switch(SCREENS[&"difficulty"])
+		&"gameplay", &"practice_play", &"replay", &"next_shift":
 			_teach_practice = destination == &"practice_play"
 			if destination != &"replay":
 				_practice = destination == &"practice_play"
 				if _practice:
+					_shift = &"first_shift"
 					_difficulty = RhythmDifficulty.Level.NORMAL
 			_result = null
-			_switch(SCREENS[&"gameplay"])
+			if destination == &"next_shift":
+				_shift = NEXT_SHIFT[_shift]
+			_switch(SCREENS[_shift])
 		&"results":
 			var gameplay := _screen as RhythmGameController
 			_result = gameplay.result
+			_result_recording = gameplay.recording
 			_result_was_loss = gameplay.lost
 			_switch(SCREENS[&"results"])
 		_:

@@ -22,3 +22,19 @@ const CHARTS: Dictionary[Level, String] = {
 	Level.HARD: "res://resources/charts/slenderman_hard.chart.json",
 	Level.SUPER_HARD: "res://resources/charts/slenderman_super_hard.chart.json",
 }
+
+const MORNING_RUSH_CHARTS: Dictionary[Level, String] = {
+	Level.SUPER_EASY: "res://resources/charts/morning_rush_super_easy.chart.json",
+	Level.EASY: "res://resources/charts/morning_rush_easy.chart.json",
+	Level.NORMAL: "res://resources/charts/morning_rush_normal.chart.json",
+	Level.HARD: "res://resources/charts/morning_rush_hard.chart.json",
+	Level.SUPER_HARD: "res://resources/charts/morning_rush_super_hard.chart.json",
+}
+
+const SLENDER_MUST_FALL_CHARTS: Dictionary[Level, String] = {
+	Level.SUPER_EASY: "res://resources/charts/slender_must_fall_super_easy.chart.json",
+	Level.EASY: "res://resources/charts/slender_must_fall_easy.chart.json",
+	Level.NORMAL: "res://resources/charts/slender_must_fall_normal.chart.json",
+	Level.HARD: "res://resources/charts/slender_must_fall_hard.chart.json",
+	Level.SUPER_HARD: "res://resources/charts/slender_must_fall_super_hard.chart.json",
+}

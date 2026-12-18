@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ShiftRecording" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/shift_recording.gd" id="1"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/knead_and_shape.mp3" id="2"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/knead_and_shape_vocals.mp3" id="3"]
+[ext_resource type="AudioStream" path="res://assets/audio/music/knead_and_shape_instrumental.mp3" id="4"]
+
+[resource]
+script = ExtResource("1")
+title = "Knead and Shape"
+audio = ExtResource("2")
+vocals = ExtResource("3")
+instrumental = ExtResource("4")

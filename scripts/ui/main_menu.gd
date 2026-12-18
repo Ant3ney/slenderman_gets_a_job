@@ -19,7 +19,7 @@ func _ready() -> void:
 	BakeryUI.rule(self, Vector2(238, 255), 283)
 
 	var choices: Array[Control] = []
-	choices.append(_menu_choice("Play", &"difficulty", 278))
+	choices.append(_menu_choice("Play", &"shifts", 278))
 	choices.append(_menu_choice("Practice", &"practice", 341))
 	choices.append(_menu_choice("Settings", &"settings", 404))
 	choices.append(_menu_choice("Credits", &"credits", 467))

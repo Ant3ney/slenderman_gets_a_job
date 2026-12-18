@@ -122,6 +122,8 @@ func _draw_trail(lane: int, start: float, end: float, paint: Color, missed: bool
 	_trail[1] = project(x + 12.0, start)
 	_trail[2] = project(x + 12.0, end)
 	_trail[3] = project(x - 12.0, end)
+	if _trail[0].y - _trail[3].y < 0.5:
+		return
 	var alpha := 0.24 if missed else 0.84
 	draw_colored_polygon(_trail, Color(paint.darkened(0.43), alpha))
 	draw_line(_trail[0], _trail[3], Color(paint, alpha), 1.8)

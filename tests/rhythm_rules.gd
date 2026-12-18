@@ -30,6 +30,10 @@ var _failures := 0
 func _ready() -> void:
 	_check_bundled_chart()
 	_check_difficulty_charts()
+	_check_morning_rush_charts()
+	_check_morning_rush_assets()
+	_check_slender_must_fall()
+	_check_solo_and_choir()
 	_check_chart_during_cutaway()
 	_check_windows_and_chords()
 	_check_controller_chord()
@@ -70,6 +74,200 @@ func _check_difficulty_charts() -> void:
 			previous_count = chart.size()
 
 
+func _check_morning_rush_charts() -> void:
+	var recording := preload("res://resources/audio/morning_rush.tres")
+	_expect(recording.has_stems(), "Morning Rush has both aligned stems")
+	var duration := recording.vocals.get_length()
+	var loader := BeatmapLoader.new()
+	var previous_count := 0
+	var calibration := GamePrefs.MAX_TIMING_OFFSET_MS * 0.001
+	var visibility := MorningRushScreenplay.song_cues().filter(
+		func(cue: CinematicCue) -> bool: return cue.action == &"rhythm_visibility"
+	)
+	visibility.sort_custom(func(a: CinematicCue, b: CinematicCue) -> bool: return a.seconds < b.seconds)
+	for level in RhythmDifficulty.LEVELS:
+		var chart := loader.load_file(RhythmDifficulty.MORNING_RUSH_CHARTS[level], duration)
+		var label := RhythmDifficulty.TITLES[level]
+		_expect(chart != null, "Load the Morning Rush %s chart: %s" % [label, loader.error])
+		if chart == null:
+			continue
+		_expect(chart.size() > previous_count, "Morning Rush %s increases note count" % label)
+		previous_count = chart.size()
+		var windows_clear := true
+		for index in visibility.size():
+			var cue: CinematicCue = visibility[index]
+			if cue.payload["visible"]:
+				continue
+			var next := duration
+			if index + 1 < visibility.size():
+				next = visibility[index + 1].seconds + NoteRenderer.APPROACH + calibration
+				next += RhythmGameController.HIGHWAY_FADE_SECONDS
+			for note in chart.size():
+				var last_input := maxf(chart.ends[note], chart.times[note] + InputJudge.GOOD_WINDOW)
+				if last_input + calibration >= cue.seconds and chart.times[note] < next:
+					windows_clear = false
+		_expect(windows_clear, "Morning Rush %s keeps every playable note outside hidden sections" % label)
+
+
+func _check_morning_rush_assets() -> void:
+	var shots := {"r00": true, "rt01": true}
+	for cue in MorningRushScreenplay.song_cues():
+		if cue.action == &"bakery_shot":
+			shots[cue.payload["id"]] = true
+	var opening_duration := 0.5
+	var rush_reveal := -1.0
+	var lines := MorningRushScreenplay.OPENING + MorningRushScreenplay.CODA
+	for index in lines.size():
+		var line: Array = lines[index]
+		shots[line[0]] = true
+		var path := BakerySequence.AUDIO % line[1]
+		var clip := load(path) as AudioStreamMP3 if ResourceLoader.exists(path) else null
+		_expect(clip != null and clip.get_length() > 0.0 and not clip.loop, "Play dialogue for %s" % line[1])
+		if clip != null and index < MorningRushScreenplay.OPENING.size():
+			if line[0] == "rt05" and rush_reveal < 0.0:
+				rush_reveal = opening_duration
+			opening_duration += clip.get_length() + BakerySequence.LINE_GAP
+	for shot in shots:
+		_expect(ResourceLoader.exists(BakerySequence.ART % shot, "Texture2D"), "Load Morning Rush shot %s" % shot)
+	_expect(opening_duration >= 105.0 and opening_duration <= 145.0, "Tuesday opening lasts about two minutes")
+	_expect(rush_reveal >= 45.0 and rush_reveal <= 75.0, "Tuesday rush emerges about a minute into the opening")
+
+
+func _check_slender_must_fall() -> void:
+	var game := preload("res://scenes/gameplay/slender_must_fall.tscn").instantiate() as RhythmGameController
+	add_child(game)
+	var scene := game._sequence
+	var duration := game._clock.duration()
+	_expect(not game._transport.uses_stems() and duration > 243.82, "Play the master through the final sustain")
+	var previous_end := -INF
+	var lyrics := 0
+	for cue in scene._sheet.cues:
+		var start: float = cue.verified_start_seconds
+		var end: float = cue.verified_end_seconds
+		_expect(start >= previous_end and start < end and end <= duration, "Time cue %s within the track" % cue.cue_id)
+		_expect(scene._sheet.at(start) == cue, "Resolve %s on its first frame" % cue.cue_id)
+		previous_end = end
+		if cue.line > 0:
+			lyrics += 1
+	_expect(lyrics == 102 and scene._sheet.at(0.0).shot_id == 4, "Start at the facade and cover all seventeen stanzas")
+	_check_fall_charts(duration, scene._sheet.at(35.24).verified_start_seconds)
+	_expect(game._chart != null and game._judge != null, "Load a scored chart for Slender Must Fall")
+	var cast: Array = scene._stage.company.cast
+	var motion := GamePrefs.reduced_motion
+	for reduced in [false, true]:
+		GamePrefs.reduced_motion = reduced
+		scene.show_song()
+		scene.sync(22.0)
+		game._render(22.0)
+		_expect(is_zero_approx(game._highway.modulate.a), "Leave the instrumental introduction clear")
+		var sleeping := [cast[1].head.transform, cast[2].head.transform]
+		for time in [34.0, 35.24, 105.0, 151.71, 215.0, 244.0, 251.0]:
+			scene.sync(time)
+			game._render(time)
+			_expect(is_equal_approx(game._highway.modulate.a, 1.0) and game._highway._renderer._slot_count > 0,
+				"Show the approach, voices and instrumental ending at %.2f" % time)
+		scene.sync(151.71)
+		for i in [1, 2]:
+			_expect(cast[i].head.transform == sleeping[i - 1] and cast[i]._iris.emission_energy_multiplier == 0.0,
+				"Keep both wings dormant through the question")
+		scene.sync(151.72)
+		_expect(scene._lyric.text == "His bread", "Activate on the first ensemble lyric")
+		for i in [1, 2]:
+			_expect(cast[i]._iris.emission_energy_multiplier > 0.0, "Light the wings immediately on the answer")
+		scene.sync(239.0)
+		_expect(cast.size() == 12 and cast.all(func(actor: Node3D) -> bool: return actor.is_visible_in_tree()),
+			"Hold the entire company through the title")
+		scene.sync(duration)
+		_expect(not scene._subtitles.visible and scene._sheet.at(duration).shot_id == 31, "Hold the stage to natural end")
+	GamePrefs.reduced_motion = motion
+	game.free()
+
+
+func _check_fall_charts(duration: float, first_lyric: float) -> void:
+	var loader := BeatmapLoader.new()
+	var previous_count := 0
+	for level in RhythmDifficulty.LEVELS:
+		var chart := loader.load_file(RhythmDifficulty.SLENDER_MUST_FALL_CHARTS[level], duration)
+		var label := "Slender Must Fall " + RhythmDifficulty.TITLES[level]
+		_expect(chart != null, "Load %s: %s" % [label, loader.error])
+		if not chart:
+			continue
+		_expect(chart.size() > previous_count, label + " increases note count")
+		previous_count = chart.size()
+		_expect(is_equal_approx(chart.times[0], first_lyric), label + " starts with Lights")
+		var covered_until := first_lyric
+		var gap := 0.0
+		for note in chart.size():
+			gap = maxf(gap, chart.times[note] - covered_until)
+			covered_until = maxf(covered_until, chart.ends[note])
+		_expect(gap < 1.85, label + " keeps a continuous rhythm through the final refrain")
+		_expect(is_equal_approx(chart.times[-1], 251.955), label + " reaches the last orchestral accent")
+		if level == RhythmDifficulty.Level.SUPER_EASY:
+			_expect(chart.longest_hold == 0.0 and chart.lane_indices[0].is_empty() and chart.lane_indices[3].is_empty(),
+				"Super Easy uses single taps on the two center lanes")
+		else:
+			_expect(covered_until >= 254.0, label + " sustains the last chord through its decay")
+
+
+func _check_solo_and_choir() -> void:
+	var original_motion := GamePrefs.reduced_motion
+	GamePrefs.reduced_motion = false
+	var game := preload("res://scenes/gameplay/rhythm_game.tscn").instantiate() as RhythmGameController
+	game.morning_rush = true
+	game.recording = preload("res://resources/audio/morning_rush.tres")
+	game.chart_path = RhythmDifficulty.MORNING_RUSH_CHARTS[RhythmDifficulty.Level.NORMAL]
+	add_child(game)
+	var director := (game._sequence as BakerySequence)._director
+	var shot := director._eli_flow
+	var start := MorningRushScreenplay.GUITAR_SOLO + MorningRushScreenplay.MP3_LEAD
+	var finish := MorningRushScreenplay.QUIET_CHOIR + MorningRushScreenplay.MP3_LEAD
+	director.sync(start - 0.1)
+	_expect(not shot.visible, "Eli's push-in waits for the guitar solo")
+	director.sync(start)
+	_expect(shot.visible and is_zero_approx(shot.progress), "Start the solo wide on Eli")
+	var late := lerpf(start, finish, 0.78)
+	director.sync(late)
+	game._render(late)
+	_expect(
+		shot.visible and is_equal_approx(shot.progress, 0.78) and game._highway._renderer._slot_count > 0,
+		"Keep chart notes visible through the same continuous solo shot"
+	)
+	director.sync(finish)
+	_expect(not shot.visible and game._sequence._shot == "r12-knead", "Cut to the crew at the end of Eli's solo")
+	for cue in MorningRushScreenplay.CHOIR_SHOTS:
+		var time := float(cue["time"]) + MorningRushScreenplay.MP3_LEAD + 1.0
+		director.sync(time)
+		game._render(time)
+		var material := director._artwork.material as ShaderMaterial
+		_expect(
+			game._sequence._shot == cue["id"] and is_zero_approx(game._highway.modulate.a)
+			and not game._sequence._order.visible
+			and material != null and float(material.get_shader_parameter("progress")) > 0.0,
+			"Animate %s with the highway faded during the choir" % cue["id"]
+		)
+	GamePrefs.reduced_motion = true
+	director.sync(director.song_time)
+	_expect(director._artwork.material == null, "Reduced motion holds the current choir artwork still")
+	GamePrefs.reduced_motion = false
+	var march := MorningRushScreenplay.FINAL_BATCH + MorningRushScreenplay.MP3_LEAD
+	director.sync(march + RhythmGameController.HIGHWAY_FADE_SECONDS)
+	game._render(director.song_time)
+	_expect(
+		game._sequence._shot == "r13" and director._artwork.material == null
+		and is_equal_approx(game._highway.modulate.a, 1.0) and game._sequence._order.visible,
+		"The choir montage releases when the march and highway return"
+	)
+	director.reset()
+	director.sync(late)
+	_expect(shot.visible and is_equal_approx(shot.progress, 0.78), "Reconstruct the push-in after a seek")
+	GamePrefs.reduced_motion = true
+	director.sync(late)
+	_expect(shot._effect.get_shader_parameter("progress") == 0.0, "Reduced motion keeps the solo artwork still")
+	GamePrefs.reduced_motion = original_motion
+	game.stop_gameplay()
+	game.free()
+
+
 func _check_chart_during_cutaway() -> void:
 	var game := preload("res://scenes/gameplay/rhythm_game.tscn").instantiate() as RhythmGameController
 	add_child(game)
@@ -80,7 +278,7 @@ func _check_chart_during_cutaway() -> void:
 		"Keep every authored note and sustain in the chart played by the gameplay scene"
 	)
 	var cutaway_midpoint := (BakeryScreenplay.ACCIDENT_START + BakeryScreenplay.ACCIDENT_END) * 0.5
-	game._cinematic.sync(cutaway_midpoint)
+	game._sequence.sync(cutaway_midpoint)
 	game._render(cutaway_midpoint)
 	_expect(
 		game._sequence._shot == "s19" and game._highway._renderer._slot_count > 0,

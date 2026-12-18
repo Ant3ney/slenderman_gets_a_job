@@ -1,6 +1,6 @@
 # Slenderman Gets a Job
 
-A four-lane Godot rhythm game set at Morrow Street Bakery. Open the bakery door on Eli Turner's first day, meet the crew, and play Press, Fold, Slide, and Check through the musical number.
+A four-lane Godot rhythm game set at Morrow Street Bakery. Meet the crew on Eli Turner's first day, then return for market day in The Morning Rush. Play Press, Fold, Slide, and Check through all three numbers. In the third, Slender Must Fall, the camera leaves the bakery for an abandoned party restaurant.
 
 ## Launch
 
@@ -51,13 +51,19 @@ The export writes Open Graph and X share card tags to `index.html` and places th
 
 Use the [itch.io thumbnail](assets/branding/web/slenderman-gets-a-job-itch-cover.png) for **Cover image** on the game's itch.io edit page. [itch.io creator guide](https://itch.io/docs/creators/getting-started#basic-information)
 
+## Slender Must Fall
+
+Choose **Play → Slender Must Fall** and pick a difficulty, or choose **Next Shift** after The Morning Rush to keep your difficulty. **Skip** jumps from the tea break to the instrumental intro. **CC** toggles the lyrics and speaker names.
+
+The first note reaches the line on “Lights” at 35.24 seconds. Keep playing through the rests between singers and the orchestral ending. Super Easy ends with a tap on the last chord. On the other four difficulties, hold the chord as it fades. The [cue sheet](scripts/gameplay/tribunal/cue_sheet.gd) and [charts](resources/charts/) follow the same [stereo recording](resources/audio/slender_must_fall.tres).
+
 ## Music mix
 
-*There’s More to Do* plays from the supplied [vocals](assets/audio/music/theres_more_to_do_vocals.mp3) and [instrumental](assets/audio/music/theres_more_to_do_instrumental.mp3). By default, the mix stays clean through three net misses. The fourth starts lowering the vocal. Further misses add distortion and bring up the static and eerie ambience. Hits offset misses and restore the mix.
+The first two songs play from separate vocal and instrumental stems. By default, the mix stays clean through three net misses. The fourth starts lowering the vocal. Further misses add distortion and bring up the static and eerie ambience. Hits offset misses and restore the mix.
 
 After the first vocal fade starts, misses count half as much toward deterioration for the first 40 seconds of the song. They return to full weight over the next eight seconds. At full weight, advancing another stage takes four net misses.
 
-When the accompaniment fades out completely during play, the music stops and the Slenderman scare leads to **Shift Failed**. The **Sound effects** slider controls the ambience, static, and scare cue. Turn on **Reduced motion** to see the scare as a still frame.
+Slender Must Fall uses one stereo track. Misses build static and ambience while the full mix plays. On all three shifts, reaching musical collapse stops the song and triggers the scare before **Shift Failed**. The **Sound effects** slider controls the ambience, static, and scare cue. Turn on **Reduced motion** to see the scare as a still frame.
 
 Open [RhythmGame](scenes/gameplay/rhythm_game.tscn) in Godot and expand **Music Settings** in the Inspector to adjust gain, distortion, fade times, judgment thresholds, and cooldowns. Normal and reduced gain values are relative to the imported tracks, with a shared output trim for peak headroom.
 
@@ -65,7 +71,7 @@ Press **F2** during a desktop editor run, or open the Web export with **`?music_
 
 ### Manage the recordings
 
-Open [the shared recording resource](resources/audio/bakery_shift.tres) in the Inspector. **Vocals** and **Instrumental** accept non-looping MP3s with a shared start and length. Disable **Use Stems** to listen to the original full-song MP3. The same fallback plays if either stem is missing. **Title** and **Credits** supply the names shown across the menus and HUD.
+Open the recording resource for [There’s More to Do](resources/audio/bakery_shift.tres) or [Knead and Shape](resources/audio/morning_rush.tres) in the Inspector. **Vocals** and **Instrumental** accept non-looping MP3s with a shared start and length. Disable **Use Stems** to listen to the original full-song MP3. The same fallback plays if either stem is missing. **Title** supplies the name shown on the HUD and Results.
 
 Check chart timing against the replacement audio before exporting. The [song clock](scripts/audio/song_clock.gd) uses the Godot mixer on native builds and Web Audio’s output clock in browsers. The highway, judgments, and cinematic timeline all read that clock.
 
@@ -77,11 +83,13 @@ The title, menu, bench, and secondary screen images are original illustrations m
 
 ## Edit the chart
 
-Play opens the difficulty menu with Normal in focus and marked as recommended. Normal plays the [original chart](resources/charts/slenderman_standard_draft.chart.json). Super Easy uses two lanes for single taps, Easy leaves more space and includes a few holds, and Hard and Super Hard add faster phrases and more chords. Each level has an editable chart in [resources/charts](resources/charts/). Restart, retry, and replay use the selected chart.
+Choose **Play**, pick a shift, then select a difficulty. Normal is recommended and starts in focus. Super Easy uses two lanes for single taps, Easy leaves more space, and Hard and Super Hard add faster phrases and more chords. Each shift has five editable charts in [resources/charts](resources/charts/). Restart, retry, and replay keep the song and difficulty. **Next Shift** carries the difficulty into the next song.
 
 Every note has a timestamp in seconds and a zero-based lane from 0 through 3. Notes use `type` of `tap` or `hold`. Holds also include a positive `duration` in seconds. Give notes distinct IDs and give simultaneous notes on different lanes the same timestamp. The optional `beat_markers` array contains timestamps for visible guides. The [loader](scripts/gameplay/beatmap_loader.gd) checks the chart's time bounds and overlapping notes within each lane.
 
 The [bakery sequence](scripts/gameplay/bakery_sequence.gd) plays the voiced opening and coda with captions. The bench tap starts the song and fades in the note highway. Use **Skip** beside **Pause** to jump from the opening to the song or from the coda to Results. The [cinematic director](scripts/gameplay/cinematic_director.gd) uses the song clock to advance the [artwork and order ledger cues](scripts/gameplay/bakery_screenplay.gd). Notes and sustains remain playable through the dropped-roll scene. The [screenplay](ai_context/bakery-screenplay.md) includes the dialogue, storyboard, and shot prompts.
+
+The Morning Rush begins with a [voiced Tuesday cold open](scripts/gameplay/morning_rush_opening.gd). Catch up with the crew, discover the unexpected market crowd, and watch Slenderman coach Eli through the work before the song starts. The [song timeline](scripts/gameplay/morning_rush_screenplay.gd) handles market-day artwork, pending orders, and unscored choir and finale passages.
 
 Run the rhythm rules checks from the project folder after changing the chart, timing, or scoring.
 

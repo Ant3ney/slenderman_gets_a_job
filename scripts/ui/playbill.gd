@@ -1,7 +1,7 @@
 class_name Playbill
 extends StageScreen
 
-enum Page { PRACTICE, CREDITS, RESULTS, EXIT }
+enum Page { PRACTICE, CREDITS, RESULTS, EXIT, SHIFTS }
 
 @export var page: Page
 @export var recording: ShiftRecording = preload("res://resources/audio/bakery_shift.tres")
@@ -9,6 +9,7 @@ enum Page { PRACTICE, CREDITS, RESULTS, EXIT }
 var performance: ScoreManager
 var practice_result := false
 var failed_result := false
+var next_shift_available := false
 var difficulty := RhythmDifficulty.Level.NORMAL
 
 
@@ -20,6 +21,7 @@ func _ready() -> void:
 		Page.CREDITS: _credits()
 		Page.RESULTS: _results()
 		Page.EXIT: _exit_page()
+		Page.SHIFTS: _shifts()
 
 
 func _centered_title(copy: String, y: int, point_size := 74) -> void:
@@ -38,19 +40,39 @@ func _practice() -> void:
 	_link_pair(primary, back)
 
 
+func _shifts() -> void:
+	_centered_title("Choose a Shift", 78)
+	primary = _shift_choice("Eli’s First Day", recording.title, &"first_shift", 220)
+	var rush := _shift_choice("The Morning Rush", "Knead and Shape", &"morning_rush", 320)
+	var finale := _shift_choice("Slender Must Fall", "", &"slender_must_fall", 420)
+	var back := action("Main Menu", Rect2(530, 562, 220, 53), &"main_menu")
+	BakeryUI.link_vertical([primary, rush, finale, back])
+
+
+func _shift_choice(title: String, song: String, destination: StringName, y: int) -> Button:
+	var choice := action(title, Rect2(234, y, 812, 80), destination, &"MenuChoice")
+	choice.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	choice.add_theme_font_size_override(&"font_size", 38)
+	if not song.is_empty():
+		BakeryUI.label(choice, song, Rect2(526, 0, 268, 80), 27, &"Quiet")
+	return choice
+
+
 func _credits() -> void:
 	_centered_title("Credits", 52, 66)
-	_credit_row(200, "Game development", "Contributor credits pending")
-	_credit_row(260, "Game design", "Slenderman Gets a Job Ultra Game Design Document")
-	_credit_row(320, "Music", "%s · %s" % [recording.title, recording.credits])
-	_credit_row(380, "Visual assets", "Bakery, headphone, and scare artwork by OpenAI ImageGen")
-	_credit_row(440, "Sound effects", "Scary ambience and radio static by ElevenLabs (elevenlabs.io)")
-	_credit_row(500, "Special thanks", "The Godot Engine community")
+	_credit_row(166, "Game development", "Contributor credits pending")
+	_credit_row(221, "Game design", "Slenderman Gets a Job Ultra Game Design Document")
+	_credit_row(276, "Music", "%s · %s" % [recording.title, recording.credits])
+	_credit_row(331, "", "Knead and Shape · Supplied recording")
+	_credit_row(386, "", "Slender Must Fall · Supplied recording")
+	_credit_row(441, "Visual assets", "Bakery, headphone, and scare artwork by OpenAI ImageGen")
+	_credit_row(496, "Sound effects", "Scary ambience and radio static by ElevenLabs (elevenlabs.io)")
+	_credit_row(551, "Special thanks", "The Godot Engine community")
 	BakeryUI.label(
 		self, "Cinzel Decorative, Cormorant Garamond, and Source Sans 3 · SIL Open Font License",
-		Rect2(154, 559, 972, 32), 18, &"Quiet", true
+		Rect2(154, 605, 972, 32), 18, &"Quiet", true
 	)
-	primary = action("Main Menu", Rect2(537, 600, 206, 50), &"main_menu")
+	primary = action("Main Menu", Rect2(537, 644, 206, 50), &"main_menu")
 
 
 func _credit_row(y: int, role: String, name_or_note: String) -> void:
@@ -75,9 +97,20 @@ func _results() -> void:
 	else:
 		BakeryUI.label(self, "No chart results for this shift.", Rect2(210, 341, 860, 52), 27, &"Label", true)
 
-	primary = action("Retry Shift" if failed_result else "Replay Song", Rect2(414, 559, 205, 56), &"replay")
-	var back := action("Main Menu", Rect2(646, 559, 225, 56), &"main_menu")
-	_link_pair(primary, back)
+	var retry_or_replay := "Retry Shift" if failed_result else "Replay Song"
+	if next_shift_available:
+		primary = action("Next Shift", Rect2(305, 559, 206, 56), &"next_shift")
+		var replay := action(retry_or_replay, Rect2(537, 559, 206, 56), &"replay")
+		var back := action("Main Menu", Rect2(769, 559, 206, 56), &"main_menu")
+		BakeryUI.link_vertical([primary, replay, back])
+		replay.focus_neighbor_left = replay.get_path_to(primary)
+		replay.focus_neighbor_right = replay.get_path_to(back)
+		primary.focus_neighbor_right = primary.get_path_to(replay)
+		back.focus_neighbor_left = back.get_path_to(replay)
+	else:
+		primary = action(retry_or_replay, Rect2(414, 559, 205, 56), &"replay")
+		var back := action("Main Menu", Rect2(646, 559, 225, 56), &"main_menu")
+		_link_pair(primary, back)
 
 
 func _result_value(copy: String, value: String, center: int) -> void:

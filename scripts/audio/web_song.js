@@ -16,6 +16,7 @@
     let tracks = [];
     let duration = 0;
     let trackKey;
+    let decodeVersion = 0;
     let decoding = false;
     let failure = "";
     let playback;
@@ -153,6 +154,7 @@
     async function prepare(key, primary, instrumental) {
         stop();
         trackKey = key;
+        const version = ++decodeVersion;
         for (const track of tracks) {
             track.level.disconnect();
         }
@@ -166,7 +168,7 @@
         decoding = true;
         try {
             const buffers = await Promise.all(instrumental ? [decode(primary), decode(instrumental)] : [decode(primary)]);
-            if (key !== trackKey) {
+            if (version !== decodeVersion) {
                 return;
             }
             duration = Math.min(...buffers.map((buffer) => buffer.duration));
@@ -177,11 +179,11 @@
             tracks = buffers.map(makeTrack);
             begin();
         } catch {
-            if (key === trackKey) {
+            if (version === decodeVersion) {
                 failure = "This browser could not decode the recording.";
             }
         } finally {
-            if (key === trackKey) {
+            if (version === decodeVersion) {
                 decoding = false;
             }
         }

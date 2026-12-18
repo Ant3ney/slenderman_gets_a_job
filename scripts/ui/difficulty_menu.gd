@@ -6,22 +6,25 @@ signal selected(level: RhythmDifficulty.Level)
 const DESCRIPTIONS: Dictionary[RhythmDifficulty.Level, String] = {
 	RhythmDifficulty.Level.SUPER_EASY: "Two keys, single notes",
 	RhythmDifficulty.Level.EASY: "More space between notes",
-	RhythmDifficulty.Level.NORMAL: "Recommended for your first shift",
+	RhythmDifficulty.Level.NORMAL: "Recommended",
 	RhythmDifficulty.Level.HARD: "Quicker runs and more chords",
 	RhythmDifficulty.Level.SUPER_HARD: "Dense runs, chords, and overlapping holds",
 }
 
+var shift_title := "Eli’s First Day"
+
 
 func _ready() -> void:
 	draw_backdrop()
-	BakeryUI.label(self, "Choose Difficulty", Rect2(190, 40, 900, 96), 76, &"Heading", true)
-	BakeryUI.rule(self, Vector2(640, 143), 172)
+	BakeryUI.label(self, "Choose Difficulty", Rect2(190, 29, 900, 83), 66, &"Heading", true)
+	BakeryUI.label(self, shift_title, Rect2(190, 112, 900, 36), 29, &"Accent", true)
+	BakeryUI.rule(self, Vector2(640, 157), 172)
 
 	var choices: Array[Control] = []
 	for index in RhythmDifficulty.LEVELS.size():
 		var level := RhythmDifficulty.LEVELS[index]
 		choices.append(_choice(level, 172 + index * 80))
-	choices.append(action("Main Menu", Rect2(545, 597, 190, 52), &"main_menu"))
+	choices.append(action("Back to Shifts", Rect2(525, 597, 230, 52), &"shifts"))
 	BakeryUI.link_vertical(choices)
 
 
@@ -40,5 +43,5 @@ func _choice(level: RhythmDifficulty.Level, y: int) -> Button:
 
 
 func handle_back() -> bool:
-	requested.emit(&"main_menu")
+	requested.emit(&"shifts")
 	return true
