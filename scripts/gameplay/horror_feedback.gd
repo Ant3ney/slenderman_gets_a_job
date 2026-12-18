@@ -9,14 +9,17 @@ const RELEASE_SECONDS := 0.8
 const SCARE_PULSE_TIMES := [0.23, 2.55, 4.40, 6.45]
 const PULSE_DIM_SECONDS := 0.055
 const PULSE_RETURN_SECONDS := 0.145
+const LUNGE_SECONDS := 0.16
 
 @export_range(0.0, 1.0, 0.01) var static_volume := 0.8
 @export_range(0.0, 1.0, 0.01) var ambience_volume := 0.65
+@export_range(1.0, 2.5, 0.01) var scare_zoom := 1.0
 
 @onready var _static_noise: AudioStreamPlayer = $Static
 @onready var _ambience: AudioStreamPlayer = $Ambience
 @onready var _sting: AudioStreamPlayer = $ScareSound
 @onready var _scare: Control = $Scare
+@onready var _image: TextureRect = $Scare/Image
 @onready var _shade: ColorRect = $Scare/Shade
 
 var _tension := 0.0
@@ -37,7 +40,8 @@ func _ready() -> void:
 	)
 	var players := [_static_noise, _ambience, _sting]
 	for index in players.size():
-		if not _web.ready(index):
+		# The browser cache outlives a shift, and each shift can supply its own scare.
+		if players[index] == _sting or not _web.ready(index):
 			var stream := players[index].stream as AudioStreamWAV
 			_web.prepare(index, Marshalls.raw_to_base64(stream.data), 2 if stream.stereo else 1, stream.mix_rate)
 	GamePrefs.audio_changed.connect(_apply_web_volume)
@@ -93,9 +97,15 @@ func stop() -> void:
 func play_scare() -> void:
 	stop()
 	_shade.color.a = 0.0
+	_image.scale = Vector2.ONE
 	_scare.show()
 	if not GamePrefs.reduced_motion:
-		_flash_during_scare(_sting.stream.get_length())
+		if scare_zoom > 1.0:
+			_image.pivot_offset = _image.size * 0.5
+			_sequence = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+			_sequence.tween_property(_image, "scale", Vector2.ONE * scare_zoom, LUNGE_SECONDS)
+		else:
+			_flash_during_scare(_sting.stream.get_length())
 	if _web:
 		_web.playScare(_web_scare_finished)
 	else:

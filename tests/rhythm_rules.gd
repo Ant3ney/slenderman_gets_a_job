@@ -33,6 +33,8 @@ func _ready() -> void:
 	_check_morning_rush_charts()
 	_check_morning_rush_assets()
 	_check_slender_must_fall()
+	preload("res://tests/tea_charts.gd").check(_expect)
+	_check_tea_shift()
 	_check_solo_and_choir()
 	_check_chart_during_cutaway()
 	_check_windows_and_chords()
@@ -138,9 +140,10 @@ func _check_slender_must_fall() -> void:
 	add_child(game)
 	var scene := game._sequence
 	var duration := game._clock.duration()
-	_expect(not game._transport.uses_stems() and duration > 243.82, "Play the master through the final sustain")
+	_expect(not game._transport.uses_stems() and absf(duration - 229.960) < 0.03,
+		"Play the replacement stereo master")
 	var previous_end := -INF
-	var lyrics := 0
+	var lyrics := PackedFloat64Array()
 	for cue in scene._sheet.cues:
 		var start: float = cue.verified_start_seconds
 		var end: float = cue.verified_end_seconds
@@ -148,9 +151,13 @@ func _check_slender_must_fall() -> void:
 		_expect(scene._sheet.at(start) == cue, "Resolve %s on its first frame" % cue.cue_id)
 		previous_end = end
 		if cue.line > 0:
-			lyrics += 1
-	_expect(lyrics == 102 and scene._sheet.at(0.0).shot_id == 4, "Start at the facade and cover all seventeen stanzas")
-	_check_fall_charts(duration, scene._sheet.at(35.24).verified_start_seconds)
+			lyrics.append(start)
+	_expect(lyrics.size() == 102 and scene._sheet.at(0.0).shot_id == 4,
+		"Start at the facade and cover all seventeen stanzas")
+	var first_lyric := 17.470
+	_expect(scene._sheet.at(first_lyric - 0.001).line == 0 and scene._sheet.at(first_lyric).lyric_anchor == "Lights fade",
+		"Enter on the first sung word of the replacement master")
+	_check_fall_charts(duration, first_lyric, lyrics)
 	_expect(game._chart != null and game._judge != null, "Load a scored chart for Slender Must Fall")
 	var stage = scene._stage
 	var shots := {}
@@ -164,30 +171,34 @@ func _check_slender_must_fall() -> void:
 	for reduced in [false, true]:
 		GamePrefs.reduced_motion = reduced
 		scene.show_song()
-		scene.sync(22.0)
-		game._render(22.0)
+		scene.sync(12.0)
+		game._render(12.0)
 		_expect(is_zero_approx(game._highway.modulate.a), "Leave the instrumental introduction clear")
 		_expect(stage._backdrop.resource_path.ends_with("/asleep.webp"), "Start with all four performers asleep")
-		scene.sync(32.0)
+		scene.sync(16.0)
 		_expect(stage._backdrop.resource_path.ends_with("/first_light.webp"), "Wake Freddy before the solo")
-		for time in [34.0, 35.24, 105.0, 151.71, 215.0, 244.0, 251.0]:
+		for time in [16.8, first_lyric, 85.81, 130.064, 206.0, 219.5, 228.07]:
 			scene.sync(time)
 			game._render(time)
 			_expect(is_equal_approx(game._highway.modulate.a, 1.0) and game._highway._renderer._slot_count > 0,
 				"Show the approach, voices and instrumental ending at %.2f" % time)
-		scene.sync(151.71)
+		scene.sync(130.064)
 		_expect(stage._backdrop.resource_path.ends_with("/await.webp"), "Keep the band dormant through the question")
-		scene.sync(151.72)
+		scene.sync(130.065)
 		_expect(scene._lyric.text == "His bread" and stage._backdrop.resource_path.ends_with("/answer.webp"),
 			"Wake Bonnie, Chica and Foxy on the first ensemble lyric")
-		scene.sync(168.52)
+		scene.sync(146.565)
 		_expect(stage._backdrop.resource_path.ends_with("/soma.webp"), "Point to the diver on the first And you")
-		scene.sync(169.97)
+		scene.sync(147.955)
 		_expect(stage._backdrop.resource_path.ends_with("/amnesia.webp"), "Point to the Brute on the second And you")
-		scene.sync(239.0)
+		scene.sync(206.0)
 		_expect(stage._backdrop.resource_path.ends_with("/crimson.webp") and stage._guests.size() == 3
 			and not stage._guests.has(null), "Hold the band and all three crowd layers through the title")
 		var tableau: Texture2D = stage._backdrop
+		scene.sync(218.034)
+		_expect(scene._lyric.text == "SLENDERMAN MUST FALL", "Hold the title through the sustained vocal")
+		scene.sync(218.035)
+		_expect(not scene._subtitles.visible and stage._backdrop == tableau, "Begin the release after the vocal")
 		scene.sync(duration)
 		_expect(not scene._subtitles.visible and scene._sheet.at(duration).shot_id == 31
 			and stage._backdrop == tableau, "Hold the stage to natural end")
@@ -195,7 +206,7 @@ func _check_slender_must_fall() -> void:
 	game.free()
 
 
-func _check_fall_charts(duration: float, first_lyric: float) -> void:
+func _check_fall_charts(duration: float, first_lyric: float, lyrics: PackedFloat64Array) -> void:
 	var loader := BeatmapLoader.new()
 	var previous_count := 0
 	for level in RhythmDifficulty.LEVELS:
@@ -207,18 +218,65 @@ func _check_fall_charts(duration: float, first_lyric: float) -> void:
 		_expect(chart.size() > previous_count, label + " increases note count")
 		previous_count = chart.size()
 		_expect(is_equal_approx(chart.times[0], first_lyric), label + " starts with Lights")
+		for time in lyrics:
+			var note_index := chart.times.bsearch(time - 0.0005)
+			_expect(note_index < chart.size() and absf(chart.times[note_index] - time) < 0.0005,
+				"%s charts the phrase at %.3f" % [label, time])
 		var covered_until := first_lyric
 		var gap := 0.0
 		for note in chart.size():
 			gap = maxf(gap, chart.times[note] - covered_until)
 			covered_until = maxf(covered_until, chart.ends[note])
 		_expect(gap < 1.85, label + " keeps a continuous rhythm through the final refrain")
-		_expect(is_equal_approx(chart.times[-1], 251.955), label + " reaches the last orchestral accent")
+		_expect(is_equal_approx(chart.times[-1], 228.070), label + " reaches the last orchestral accent")
 		if level == RhythmDifficulty.Level.SUPER_EASY:
 			_expect(chart.longest_hold == 0.0 and chart.lane_indices[0].is_empty() and chart.lane_indices[3].is_empty(),
 				"Super Easy uses single taps on the two center lanes")
 		else:
-			_expect(covered_until >= 254.0, label + " sustains the last chord through its decay")
+			_expect(is_equal_approx(covered_until, 229.680), label + " sustains the last chord through its decay")
+
+
+func _check_tea_shift() -> void:
+	var packed := preload("res://scenes/gameplay/take_it_easy.tscn")
+	var game := packed.instantiate() as RhythmGameController
+	add_child(game)
+	var sequence := game._sequence
+	game.reveal_finished()
+	sequence._next.pressed.emit()
+	_expect(sequence._voice.playing and not game._transport.is_playing(), "Keep dialogue before the song")
+	game.pause_gameplay()
+	_expect(sequence._voice.stream_paused and sequence._wait.paused, "Pause tea dialogue and reaction holds")
+	game.resume_gameplay()
+	sequence._skip.pressed.emit()
+	_expect(not sequence._voice.playing and game._transport.is_playing(), "Stop dialogue on Skip")
+	_expect(game._horror == null and not game.allow_collapse, "Allow the whole crew to take their break")
+	var stage = sequence._stage
+	for row: Array in TeaDialogue.OPENING + TeaDialogue.CLOSING:
+		_expect(ResourceLoader.exists(stage.ART % row[0]), "Load bakery dialogue art " + row[0])
+	for index in TeaCueSheet.LINES.size():
+		var line: Array = TeaCueSheet.LINES[index]
+		sequence.sync(line[0])
+		var shot := "m%02d" % (1 + floori(index / 3.0))
+		_expect(stage.shot == shot and stage._image != null, "Show the singer at " + shot)
+		_expect(sequence._speaker.text == line[2] and sequence._line.text == line[3], "Caption " + shot)
+		if line[2] != "Slenderman":
+			var singers := 2 if line[2] == "All men" else 1
+			_expect(stage._poses.MOUTHS.get(shot, []).size() == singers, "Animate only the singing bakers in " + shot)
+	for note in game._chart.size():
+		sequence.sync(game._chart.ends[note])
+		_expect(game._rhythm_visible and sequence._inset.visible, "Keep all tea notes and tails visible")
+	sequence._captions.button_pressed = false
+	_expect(not sequence._subtitles.visible, "Hide lyrics with CC")
+	sequence.sync(TeaCueSheet.LINES[-1][1])
+	_expect(stage.shot == "toast" and not sequence._inset.visible, "Raise the cups after the final lyric")
+	game._clock.seek(game._clock.duration())
+	_expect(game.result.misses == game._chart.size() and not game.lost, "Finish with no input")
+	_expect(stage.shot == "post01" and not game._highway.visible, "Pour tea after playback ends")
+	game.pause_gameplay()
+	game.restart_gameplay()
+	_expect(stage.shot == "pre01" and game._score.judged_notes() == 0, "Reset tea score and staging")
+	game.stop_gameplay()
+	game.free()
 
 
 func _check_solo_and_choir() -> void:

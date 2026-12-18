@@ -21,6 +21,7 @@
     let failure = "";
     let playback;
     let offset = 0;
+    let playbackRate = 1;
     let requested = false;
     let volume = 1;
     let trim = 1;
@@ -59,7 +60,7 @@
         if (!playback) {
             return offset;
         }
-        return Math.min(duration, offset + Math.max(0, outputTime() - playback.startAt));
+        return Math.min(duration, offset + Math.max(0, outputTime() - playback.startAt) * playbackRate);
     }
 
     function ramp(param, value, now, seconds) {
@@ -120,6 +121,7 @@
             const source = context.createBufferSource();
             const gate = context.createGain();
             source.buffer = buffer;
+            source.playbackRate.value = playbackRate;
             source.connect(gate);
             gate.connect(dry);
             gate.connect(shaper);
@@ -203,6 +205,11 @@
         ready: (key) => trackKey === key && (tracks.length > 0 || decoding),
         error: () => failure,
         finished: () => requested && tracks.length > 0 && position() >= duration,
+        playFrom(seconds, rate) {
+            offset = seconds;
+            playbackRate = rate;
+            this.play();
+        },
         play() {
             requested = true;
             unlock();

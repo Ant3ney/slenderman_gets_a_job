@@ -19,6 +19,8 @@ The [third number](../assets/art/tribunal/) uses the v2 low-poly style and Antho
 
 The [camera script](../scripts/gameplay/tribunal/staging.gd) keys each cut to a [shot and lyric](../scripts/gameplay/tribunal/cue_sheet.gd). Keep matching stage positions across `asleep` and `first_light`, then `await` and `answer`. Freddy wakes alone. The rest of the band joins on “His bread”.
 
+Pennywise watches Freddy from under a lowered brow. His answer and the company’s “Show teeth” cue reveal the full jaw. [Quiet close-up](../assets/art/tribunal/grin.webp) · [Teeth reveal](../assets/art/tribunal/teeth.webp)
+
 The finale uses three transparent foreground images over `chorus`, `oath` and `crimson`. Keep the center open below the singers for the note lanes.
 
 | Foreground | Performers |
@@ -26,6 +28,10 @@ The finale uses three transparent foreground images over `chorus`, `oath` and `c
 | [Left](../assets/art/tribunal/court_left.webp) | Three SOMA visitors and Pennywise |
 | [Center](../assets/art/tribunal/watchers.webp) | The wire figure and masked conductor |
 | [Right](../assets/art/tribunal/court_right.webp) | The Alien, Grunt, Brute and Bunker Beast |
+
+## Take It Easy, Do It Well
+
+The [bakery artwork](../assets/art/tea/) includes character sheets for Tomas and Ben, six opening scenes, forty sung stanzas, the toast after the last lyric and four closing scenes. The [generation record](art-style/take-it-easy-prompts.json) maps the WebP filenames to ImageGen source IDs and prompts. Frame singers above the highway and leave space at the lower corners for captions and Eli's live bench.
 
 ## Generation prompts
 

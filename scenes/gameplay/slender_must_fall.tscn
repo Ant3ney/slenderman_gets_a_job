@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/gameplay/tribunal/performance.gd" id="1"]
 [ext_resource type="PackedScene" path="res://scenes/components/song_transport.tscn" id="2"]
@@ -7,6 +7,7 @@
 [ext_resource type="AudioStream" path="res://assets/audio/dialogue/bakery_street.mp3" id="5"]
 [ext_resource type="Script" path="res://scripts/gameplay/rhythm_game_controller.gd" id="6"]
 [ext_resource type="Resource" path="res://resources/audio/slender_must_fall.tres" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/components/freddy_horror_feedback.tscn" id="8"]
 
 [node name="SlenderMustFall" type="Control"]
 layout_mode = 3
@@ -18,6 +19,7 @@ grow_vertical = 2
 script = ExtResource("6")
 recording = ExtResource("7")
 chart_path = "res://resources/charts/slender_must_fall_normal.chart.json"
+horror_effects = ExtResource("8")
 
 [node name="Sequence" type="Control" parent="."]
 layout_mode = 1

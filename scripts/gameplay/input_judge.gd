@@ -13,6 +13,10 @@ const RESUME_GRACE := 0.180
 const EPSILON := 0.000001
 
 var states := PackedByteArray()
+var perfect_window := PERFECT_WINDOW
+var good_window := GOOD_WINDOW
+var release_grace := RELEASE_GRACE
+var resume_grace := RESUME_GRACE
 
 var _chart: Beatmap
 var _expiry := 0
@@ -21,6 +25,19 @@ var _lane_cursor := PackedInt32Array([0, 0, 0, 0])
 var _holds := PackedInt32Array([-1, -1, -1, -1])
 var _head_ratings := PackedByteArray([0, 0, 0, 0])
 var _regrip_until := PackedFloat64Array([-1.0, -1.0, -1.0, -1.0])
+
+
+func configure_timing(speed: float, story: bool) -> void:
+	# Chart seconds slow down with rehearsal playback. Keep the window in real milliseconds.
+	perfect_window = (0.085 if story else PERFECT_WINDOW) * speed
+	good_window = (0.170 if story else GOOD_WINDOW) * speed
+	release_grace = RELEASE_GRACE * speed
+	resume_grace = RESUME_GRACE * speed
+
+
+func hold_end(lane: int, time: float) -> float:
+	var note := _holds[lane]
+	return _chart.ends[note] if note >= 0 else time
 
 
 func setup(chart: Beatmap, start_at := 0.0) -> void:
@@ -37,7 +54,7 @@ func setup(chart: Beatmap, start_at := 0.0) -> void:
 
 
 func advance(time: float) -> void:
-	while _expiry < _chart.size() and time - _chart.times[_expiry] > GOOD_WINDOW + EPSILON:
+	while _expiry < _chart.size() and time - _chart.times[_expiry] > good_window + EPSILON:
 		if states[_expiry] == NoteState.PENDING:
 			_settle(_expiry, ScoreManager.Judgment.MISS)
 		_expiry += 1
@@ -66,7 +83,7 @@ func press(lane: int, time: float) -> void:
 	var note := _nearest_note(lane, time)
 	if note < 0:
 		return
-	var rating := ScoreManager.Judgment.PERFECT if absf(time - _chart.times[note]) <= PERFECT_WINDOW + EPSILON else ScoreManager.Judgment.GOOD
+	var rating := ScoreManager.Judgment.PERFECT if absf(time - _chart.times[note]) <= perfect_window + EPSILON else ScoreManager.Judgment.GOOD
 	if _chart.ends[note] > _chart.times[note]:
 		states[note] = NoteState.HOLDING
 		_holds[lane] = note
@@ -90,7 +107,7 @@ func restore_held(time: float, held_mask: int) -> void:
 	_held_mask = held_mask
 	for lane in Beatmap.LANE_COUNT:
 		var needs_regrip := _holds[lane] >= 0 and (held_mask & (1 << lane)) == 0
-		_regrip_until[lane] = time + RESUME_GRACE if needs_regrip else -1.0
+		_regrip_until[lane] = time + resume_grace if needs_regrip else -1.0
 
 
 func finish(time: float) -> void:
@@ -112,11 +129,11 @@ func _nearest_note(lane: int, time: float) -> int:
 	_lane_cursor[lane] = cursor
 
 	var best := -1
-	var smallest := GOOD_WINDOW + EPSILON
+	var smallest := good_window + EPSILON
 	for offset in range(cursor, indices.size()):
 		var note: int = indices[offset]
 		var error := _chart.times[note] - time
-		if error > GOOD_WINDOW + EPSILON:
+		if error > good_window + EPSILON:
 			break
 		if states[note] != NoteState.PENDING:
 			continue
@@ -130,7 +147,7 @@ func _nearest_note(lane: int, time: float) -> int:
 
 func _release_hold(lane: int, time: float) -> void:
 	var note := _holds[lane]
-	if _chart.ends[note] - time <= RELEASE_GRACE + EPSILON:
+	if _chart.ends[note] - time <= release_grace + EPSILON:
 		_complete_hold(lane)
 	else:
 		_holds[lane] = -1

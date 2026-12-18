@@ -22,6 +22,8 @@ var _active := false
 var _paused := false
 var _held_position := 0.0
 var _mix := CLEAN_MIX
+var playback_rate := 1.0
+var start_offset := 0.0
 
 
 static func unlock_web_audio() -> void:
@@ -103,10 +105,12 @@ func start() -> void:
 		return
 	_active = true
 	if _web:
-		_web.play()
+		_web.playFrom(start_offset, playback_rate)
 		set_process(true)
 	else:
-		_play_native(0.0)
+		_player.pitch_scale = playback_rate
+		_instrumental.pitch_scale = playback_rate
+		_play_native(start_offset)
 
 
 func pause() -> void:

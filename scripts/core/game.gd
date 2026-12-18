@@ -9,6 +9,7 @@ const MORNING_RUSH_RECORDING := "res://resources/audio/morning_rush.tres"
 const NEXT_SHIFT: Dictionary[StringName, StringName] = {
 	&"first_shift": &"morning_rush",
 	&"morning_rush": &"slender_must_fall",
+	&"slender_must_fall": &"take_it_easy",
 }
 const SCREENS := {
 	&"headphones": preload("res://scenes/startup/headphones.tscn"),
@@ -21,6 +22,7 @@ const SCREENS := {
 	&"first_shift": BAKERY_GAMEPLAY,
 	&"morning_rush": BAKERY_GAMEPLAY,
 	&"slender_must_fall": preload("res://scenes/gameplay/slender_must_fall.tscn"),
+	&"take_it_easy": preload("res://scenes/gameplay/take_it_easy.tscn"),
 	&"results": preload("res://scenes/menus/results.tscn"),
 	&"exit": preload("res://scenes/menus/exit.tscn"),
 }
@@ -33,6 +35,8 @@ var _screen: StageScreen
 var _overlay: StageScreen
 var _switching := false
 var _practice := false
+var _movement := 0
+var _speed := 1.0
 var _teach_practice := false
 var _shift := &"first_shift"
 var _difficulty := RhythmDifficulty.Level.NORMAL
@@ -70,6 +74,11 @@ func _mount(packed: PackedScene, layer: Control) -> StageScreen:
 				instance.chart_path = RhythmDifficulty.MORNING_RUSH_CHARTS[_difficulty]
 			&"slender_must_fall":
 				instance.chart_path = RhythmDifficulty.SLENDER_MUST_FALL_CHARTS[_difficulty]
+			&"take_it_easy":
+				instance.chart_path = RhythmDifficulty.TAKE_IT_EASY_CHARTS[_difficulty]
+				if _practice:
+					instance.practice_movement = _movement
+					instance.playback_rate = _speed
 			&"first_shift":
 				if _difficulty != RhythmDifficulty.Level.NORMAL:
 					instance.chart_path = RhythmDifficulty.CHARTS[_difficulty]
@@ -78,6 +87,9 @@ func _mount(packed: PackedScene, layer: Control) -> StageScreen:
 			instance.shift_title = "The Morning Rush"
 		elif _shift == &"slender_must_fall":
 			instance.shift_title = "Slender Must Fall"
+		elif _shift == &"take_it_easy":
+			instance.shift_title = "Take It Easy, Do It Well"
+			instance.offer_rehearsal = true
 		instance.selected.connect(_select_difficulty)
 	elif instance is Playbill and instance.page == Playbill.Page.RESULTS:
 		instance.performance = _result
@@ -96,7 +108,13 @@ func _select_difficulty(level: RhythmDifficulty.Level) -> void:
 	if _switching:
 		return
 	_difficulty = level
-	_route(&"gameplay")
+	var menu := _screen as DifficultyMenu
+	if menu.rehearsing:
+		_movement = menu.movement
+		_speed = menu.speed
+		_route(&"rehearse")
+	else:
+		_route(&"gameplay")
 
 
 func _route(destination: StringName) -> void:
@@ -139,14 +157,14 @@ func _route(destination: StringName) -> void:
 				(_screen as RhythmGameController).stop_gameplay()
 			GamePrefs.flush()
 			get_tree().quit()
-		&"first_shift", &"morning_rush", &"slender_must_fall":
+		&"first_shift", &"morning_rush", &"slender_must_fall", &"take_it_easy":
 			_shift = destination
 			_switch(SCREENS[&"difficulty"])
-		&"gameplay", &"practice_play", &"replay", &"next_shift":
+		&"gameplay", &"practice_play", &"rehearse", &"replay", &"next_shift":
 			_teach_practice = destination == &"practice_play"
 			if destination != &"replay":
-				_practice = destination == &"practice_play"
-				if _practice:
+				_practice = _teach_practice or destination == &"rehearse"
+				if _teach_practice:
 					_shift = &"first_shift"
 					_difficulty = RhythmDifficulty.Level.NORMAL
 			_result = null

@@ -1,0 +1,30 @@
+{
+  "provider": "ElevenLabs",
+  "model_id": "eleven_text_to_sound_v2",
+  "flow_id": "l9DKnQNirJJfsDxD47Sn",
+  "takes_per_effect": 4,
+  "total_credits": 79.992,
+  "clips": [
+    {
+      "file": "bowl.mp3",
+      "generation_id": "UeBA5ndqM1FA5sawxD1w",
+      "duration_seconds": 0.72,
+      "loop": false,
+      "credits_for_takes": 4.9995
+    },
+    {
+      "file": "pour.mp3",
+      "generation_id": "iMPLsHicpEIk2Tbp9akz",
+      "duration_seconds": 2.72,
+      "loop": false,
+      "credits_for_takes": 18.3315
+    },
+    {
+      "file": "room.mp3",
+      "generation_id": "jTdp4Zx26IoB6S6QEBxI",
+      "duration_seconds": 8.48,
+      "loop": true,
+      "credits_for_takes": 56.661
+    }
+  ]
+}

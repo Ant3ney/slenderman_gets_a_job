@@ -9,6 +9,7 @@ Read this index first. Choose the routes that match your task and open related t
 | Work on the song, rhythm timing, or charts | [Rhythm and audio](rhythm-and-audio.md) | Find the active recording, song clock, chart format, and judgment rules. |
 | Change settings, remapping, or controller input | [Preferences and input](preferences-and-input.md) | Find the saved settings schema, input registration, and browser-specific behavior. |
 | Change artwork, staging, layouts, the theme, or visual accessibility | [Presentation](presentation.md) | Find the art guide, gameplay reference, HUD composition and Slender Must Fall staging. |
+| Identify the Slender Must Fall cast or prepare a shot | [Slender Must Fall character references](slender-must-fall-character-references.md) | Open Anthony’s source images and find the features that distinguish each character. |
 | Stage the bakery sequence or prepare shot artwork | [Bakery screenplay](bakery-screenplay.md) | Read the opening dialogue, song staging, coda, and 36 storyboard prompts. |
 | Look up the setting or story background | [Game design document](../docs/Slenderman_Gets_a_Job_Ultra_Game_Design_Document.md) | Find the bakery, characters, and broader game design. |
 | Export or diagnose the browser build | [Web export](web-export.md) | Find the export settings and the browser lifecycle checks that matter for this game. |

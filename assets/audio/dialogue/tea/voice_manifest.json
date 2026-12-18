@@ -1,0 +1,345 @@
+{
+  "provider": "ElevenLabs",
+  "model_id": "eleven_v4",
+  "flow_id": "l9DKnQNirJJfsDxD47Sn",
+  "takes_per_line": 2,
+  "total_credits": 2663.7336,
+  "settings": "Model defaults with the delivery tags below",
+  "format": "MP3, 44.1 kHz, mono, 128 kbps",
+  "voices": {
+    "Eli": {
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o"
+    },
+    "Slenderman": {
+      "voice": "Brian",
+      "voice_id": "nPczCjzI2devNBz1zQrb"
+    },
+    "Ben": {
+      "voice": "Liam",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ"
+    },
+    "Tomas": {
+      "voice": "Eric",
+      "voice_id": "cjVigY5qzO86Huf0OWal"
+    },
+    "Ruth": {
+      "voice": "Matilda",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX"
+    }
+  },
+  "clips": [
+    {
+      "file": "TE_PRE01_ELI_01.mp3",
+      "speaker": "Eli",
+      "generation_id": "dTxHV0e82OXTy1xdNYIT",
+      "delivery": ""
+    },
+    {
+      "file": "TE_PRE01_SLENDERMAN_01.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "Xq72x563hgBTiWQU07Nq",
+      "delivery": "[deep calm voice]"
+    },
+    {
+      "file": "TE_PRE01_ELI_02.mp3",
+      "speaker": "Eli",
+      "generation_id": "AsRlQPzsOA9BdHrS5Ou6",
+      "delivery": "[sheepishly]"
+    },
+    {
+      "file": "TE_PRE01_SLENDERMAN_02.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "COvUE82KwmGHMg6wRZ9x",
+      "delivery": "[deep calm voice]"
+    },
+    {
+      "file": "TE_PRE02_TOMAS_01.mp3",
+      "speaker": "Tomas",
+      "generation_id": "fY7FZya49mxl3QUzUaZ6",
+      "delivery": "[playfully]"
+    },
+    {
+      "file": "TE_PRE02_ELI_01.mp3",
+      "speaker": "Eli",
+      "generation_id": "GV78RQ2bLqeoe77pENWc",
+      "delivery": "[curious]"
+    },
+    {
+      "file": "TE_PRE02_BEN_01.mp3",
+      "speaker": "Ben",
+      "generation_id": "rxKJYeaOeMrvj8brgz91",
+      "delivery": "[warm raspy voice]"
+    },
+    {
+      "file": "TE_PRE02_SLENDERMAN_01.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "LJvdWGG3GB6KBzYvFMyt",
+      "delivery": "[deep calm voice]"
+    },
+    {
+      "file": "TE_PRE02_TOMAS_02.mp3",
+      "speaker": "Tomas",
+      "generation_id": "YCRQwpSy8n2et32OV0iD",
+      "delivery": "[playfully]"
+    },
+    {
+      "file": "TE_PRE02_BEN_02.mp3",
+      "speaker": "Ben",
+      "generation_id": "p9NstwqKJI3sOyvsyPhg",
+      "delivery": "[warm raspy voice]"
+    },
+    {
+      "file": "TE_PRE03_BEN_01.mp3",
+      "speaker": "Ben",
+      "generation_id": "3ZGmPfuk5SwR359SK2C3",
+      "delivery": "[warm raspy voice]"
+    },
+    {
+      "file": "TE_PRE03_SLENDERMAN_01.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "bqGOev22gahfMhBJgRR6",
+      "delivery": "[deep calm voice]"
+    },
+    {
+      "file": "TE_PRE03_TOMAS_01.mp3",
+      "speaker": "Tomas",
+      "generation_id": "cxawDLW3BHZHdrEP17Hf",
+      "delivery": "[dramatically]"
+    },
+    {
+      "file": "TE_PRE03_SLENDERMAN_02.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "nPm8DDvBiccN8TJLkEO4",
+      "delivery": "[deep calm voice]"
+    },
+    {
+      "file": "TE_PRE03_BEN_02.mp3",
+      "speaker": "Ben",
+      "generation_id": "WfzKzj0kWV5vEtrXdY44",
+      "delivery": "[warm raspy voice]"
+    },
+    {
+      "file": "TE_PRE03_ELI_01.mp3",
+      "speaker": "Eli",
+      "generation_id": "W3HnpcgMnilVmltYJV26",
+      "delivery": ""
+    },
+    {
+      "file": "TE_PRE03_TOMAS_02.mp3",
+      "speaker": "Tomas",
+      "generation_id": "t1YO9vlMRGrhwwHPhKwR",
+      "delivery": "[playfully]"
+    },
+    {
+      "file": "TE_PRE04_RUTH_01.mp3",
+      "speaker": "Ruth",
+      "generation_id": "zSc1cDkucUBBGiaBrPCP",
+      "delivery": "[warmly]"
+    },
+    {
+      "file": "TE_PRE04_BEN_01.mp3",
+      "speaker": "Ben",
+      "generation_id": "X9d4FeBYzo262Amfjj4C",
+      "delivery": "[warm raspy voice]"
+    },
+    {
+      "file": "TE_PRE04_SLENDERMAN_01.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "dRcBvwYzNkCbQ1yy41PJ",
+      "delivery": "[deep calm voice]"
+    },
+    {
+      "file": "TE_PRE04_TOMAS_01.mp3",
+      "speaker": "Tomas",
+      "generation_id": "3YJGCZqvD0tCN0gS9M7J",
+      "delivery": "[earnest]"
+    },
+    {
+      "file": "TE_PRE04_SLENDERMAN_02.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "kyGYXfgTnDfaCOTlc4pc",
+      "delivery": "[deep calm voice]"
+    },
+    {
+      "file": "TE_PRE04_ELI_01.mp3",
+      "speaker": "Eli",
+      "generation_id": "JBDIgTsbHKqBtGcyTuwo",
+      "delivery": "[curious]"
+    },
+    {
+      "file": "TE_PRE04_RUTH_02.mp3",
+      "speaker": "Ruth",
+      "generation_id": "ox0Wd0o69IWsKdzFLGeG",
+      "delivery": "[warmly]"
+    },
+    {
+      "file": "TE_PRE05_TOMAS_01.mp3",
+      "speaker": "Tomas",
+      "generation_id": "3Rx7Ytc2oChj5C32PjQZ",
+      "delivery": "[playfully]"
+    },
+    {
+      "file": "TE_PRE05_BEN_01.mp3",
+      "speaker": "Ben",
+      "generation_id": "iTecNPD96crDQeQOWyiS",
+      "delivery": "[warm raspy voice]"
+    },
+    {
+      "file": "TE_PRE05_SLENDERMAN_01.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "riLV2IYQJ6FUKZ7z8PCM",
+      "delivery": "[deep calm voice]"
+    },
+    {
+      "file": "TE_PRE05_TOMAS_02.mp3",
+      "speaker": "Tomas",
+      "generation_id": "1PI3a3R6Ib1EAYbjr7Yw",
+      "delivery": "[mock offended]"
+    },
+    {
+      "file": "TE_PRE05_ELI_01.mp3",
+      "speaker": "Eli",
+      "generation_id": "ytr4vnkdPnwX4I0nzMK1",
+      "delivery": "[curious]"
+    },
+    {
+      "file": "TE_PRE05_BEN_02.mp3",
+      "speaker": "Ben",
+      "generation_id": "fK4X9QULjn6ljf0ROWOy",
+      "delivery": "[warm raspy voice]"
+    },
+    {
+      "file": "TE_PRE06_SLENDERMAN_01.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "4BtmNPHRoDLZcywSZAWm",
+      "delivery": "[deep calm voice]"
+    },
+    {
+      "file": "TE_PRE06_TOMAS_01.mp3",
+      "speaker": "Tomas",
+      "generation_id": "zDQrZEXNluoSBdC2kmuO",
+      "delivery": "[mischievously]"
+    },
+    {
+      "file": "TE_PRE06_BEN_01.mp3",
+      "speaker": "Ben",
+      "generation_id": "EcrpwJcotgwnAjDF7k97",
+      "delivery": "[warm raspy voice]"
+    },
+    {
+      "file": "TE_PRE06_ELI_01.mp3",
+      "speaker": "Eli",
+      "generation_id": "rNhJrQNiLN2Pgc1F9Enw",
+      "delivery": ""
+    },
+    {
+      "file": "TE_POST01_BEN_01.mp3",
+      "speaker": "Ben",
+      "generation_id": "7gevKEouIOeX0A2t1KOM",
+      "delivery": "[warm raspy voice]"
+    },
+    {
+      "file": "TE_POST01_SLENDERMAN_01.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "XbqiKQLjccTF2IRZQv52",
+      "delivery": "[deep calm voice]"
+    },
+    {
+      "file": "TE_POST01_TOMAS_01.mp3",
+      "speaker": "Tomas",
+      "generation_id": "XQngPIaM0VNhwIh8PQrc",
+      "delivery": "[playfully]"
+    },
+    {
+      "file": "TE_POST01_SLENDERMAN_02.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "CGla9QnOZJp56i4tt3BV",
+      "delivery": "[deep calm voice]"
+    },
+    {
+      "file": "TE_POST02_ELI_01.mp3",
+      "speaker": "Eli",
+      "generation_id": "C5HNk1nWh0oIo0SS1aOg",
+      "delivery": "[curious]"
+    },
+    {
+      "file": "TE_POST02_BEN_01.mp3",
+      "speaker": "Ben",
+      "generation_id": "yt8OwRRjGZIR3Ssn3RLp",
+      "delivery": "[warm raspy voice]"
+    },
+    {
+      "file": "TE_POST02_TOMAS_01.mp3",
+      "speaker": "Tomas",
+      "generation_id": "Q3bWJ7lM7Nk2aequYy5L",
+      "delivery": "[playfully]"
+    },
+    {
+      "file": "TE_POST02_SLENDERMAN_01.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "8oi5DLvoDyHERjguiPM4",
+      "delivery": "[deep calm voice]"
+    },
+    {
+      "file": "TE_POST02_ELI_02.mp3",
+      "speaker": "Eli",
+      "generation_id": "bhRkJX1GrJBlo39vJZk5",
+      "delivery": "[warmly]"
+    },
+    {
+      "file": "TE_POST02_SLENDERMAN_02.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "fcEWjY0Yxf50zDc6NwXm",
+      "delivery": "[deep calm voice]"
+    },
+    {
+      "file": "TE_POST02_BEN_02.mp3",
+      "speaker": "Ben",
+      "generation_id": "0WxKxKcfUKAVYZKpddEu",
+      "delivery": "[warm raspy voice]"
+    },
+    {
+      "file": "TE_POST03_RUTH_01.mp3",
+      "speaker": "Ruth",
+      "generation_id": "Trf8H95AadDb9i7jRXp3",
+      "delivery": "[warmly]"
+    },
+    {
+      "file": "TE_POST03_TOMAS_01.mp3",
+      "speaker": "Tomas",
+      "generation_id": "c2o5f1RRmqWEhzD2Rpv1",
+      "delivery": "[amused]"
+    },
+    {
+      "file": "TE_POST03_RUTH_02.mp3",
+      "speaker": "Ruth",
+      "generation_id": "TuctqzuAaBVD8dmla2Lc",
+      "delivery": "[warmly]"
+    },
+    {
+      "file": "TE_POST03_SLENDERMAN_01.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "fH7ye3YllbKZRuTI0WUq",
+      "delivery": "[deep calm voice]"
+    },
+    {
+      "file": "TE_POST03_BEN_01.mp3",
+      "speaker": "Ben",
+      "generation_id": "xvkUZnkIucBUDAWRQQbT",
+      "delivery": "[warm raspy voice]"
+    },
+    {
+      "file": "TE_POST03_ELI_01.mp3",
+      "speaker": "Eli",
+      "generation_id": "DiRccJI73nNHJ4uQ7FuT",
+      "delivery": "[earnestly]"
+    },
+    {
+      "file": "TE_POST03_SLENDERMAN_02.mp3",
+      "speaker": "Slenderman",
+      "generation_id": "mkUAm87vkdLXi3x5rxUH",
+      "delivery": "[deep warm voice]"
+    }
+  ]
+}

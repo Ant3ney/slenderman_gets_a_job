@@ -41,12 +41,13 @@ func _practice() -> void:
 
 
 func _shifts() -> void:
-	_centered_title("Choose a Shift", 78)
-	primary = _shift_choice("Eli’s First Day", recording.title, &"first_shift", 220)
-	var rush := _shift_choice("The Morning Rush", "Knead and Shape", &"morning_rush", 320)
-	var finale := _shift_choice("Slender Must Fall", "", &"slender_must_fall", 420)
-	var back := action("Main Menu", Rect2(530, 562, 220, 53), &"main_menu")
-	BakeryUI.link_vertical([primary, rush, finale, back])
+	_centered_title("Choose a Shift", 42)
+	primary = _shift_choice("Eli’s First Day", recording.title, &"first_shift", 180)
+	var rush := _shift_choice("The Morning Rush", "Knead and Shape", &"morning_rush", 276)
+	var tribunal := _shift_choice("Slender Must Fall", "", &"slender_must_fall", 372)
+	var tea := _shift_choice("Take It Easy, Do It Well", "", &"take_it_easy", 468)
+	var back := action("Main Menu", Rect2(530, 597, 220, 53), &"main_menu")
+	BakeryUI.link_vertical([primary, rush, tribunal, tea, back])
 
 
 func _shift_choice(title: String, song: String, destination: StringName, y: int) -> Button:
@@ -60,11 +61,11 @@ func _shift_choice(title: String, song: String, destination: StringName, y: int)
 
 func _credits() -> void:
 	_centered_title("Credits", 52, 66)
-	_credit_row(166, "Game development", "Contributor credits pending")
-	_credit_row(221, "Game design", "Slenderman Gets a Job Ultra Game Design Document")
-	_credit_row(276, "Music", "%s · %s" % [recording.title, recording.credits])
-	_credit_row(331, "", "Knead and Shape · Supplied recording")
-	_credit_row(386, "", "Slender Must Fall · Supplied recording")
+	_credit_row(166, "Game design", "Slenderman Gets a Job Ultra Game Design Document")
+	_credit_row(221, "Music", "%s · %s" % [recording.title, recording.credits])
+	_credit_row(276, "", "Knead and Shape · Supplied recording")
+	_credit_row(331, "", "Slender Must Fall · Supplied recording")
+	_credit_row(386, "", "Take It Easy, Do It Well · Supplied recording")
 	_credit_row(441, "Visual assets", "Bakery, headphone, and scare artwork by OpenAI ImageGen")
 	_credit_row(496, "Sound effects", "Scary ambience and radio static by ElevenLabs (elevenlabs.io)")
 	_credit_row(551, "Special thanks", "The Godot Engine community")

@@ -1,6 +1,7 @@
 extends Control
 
 const Sheet := preload("res://scripts/gameplay/tribunal/cue_sheet.gd")
+const LipSync := preload("res://scripts/gameplay/tribunal/lip_sync.gd")
 const ART := "res://assets/art/tribunal/%s.webp"
 const BAKERY := "res://assets/art/screenplay/%s.webp"
 const MEMORIES := ["r15", "s06", "s15", "s22"]
@@ -90,15 +91,19 @@ var _shots := {
 
 var _starts := PackedFloat64Array()
 var _cuts: Array[Shot] = []
+var _sheet: Sheet
 var _end: float
 var _index := -1
 var _backdrop: Texture2D
 var _guests: Array[Texture2D] = []
 var _progress: float
 var _reduced: bool
+var _singers := 0
+var _mouth_opening := 0.0
 
 
 func setup(sheet: Sheet) -> void:
+	_sheet = sheet
 	# Decode the transparent layers before play so the first chorus needs only one upload.
 	for group in FOREGROUND:
 		_guests.append(load(ART % group))
@@ -108,7 +113,7 @@ func setup(sheet: Sheet) -> void:
 			_cuts.append(_shots[cue.cue_id])
 		if cue.shot_id == 8:
 			# The only mid-instrumental cut is the first light on Freddy.
-			_starts.append(30.22)
+			_starts.append(Sheet.LEAD_WAKES_SECONDS)
 			_cuts.append(Shot.new("first_light", 2.52, 1.58, 0.38, 0.18))
 	_end = sheet.cues.back().shot_end
 
@@ -123,6 +128,10 @@ func present(seconds: float, reduced: bool) -> void:
 	var end := _starts[index + 1] if index + 1 < _starts.size() else _end
 	_reduced = reduced
 	_progress = smoothstep(_starts[index], end, seconds)
+	if not reduced:
+		var cue := _sheet.at(seconds)
+		_singers = LipSync.singers_for(cue.speaker)
+		_mouth_opening = LipSync.opening_for(cue.cue_id, seconds)
 	queue_redraw()
 
 
@@ -142,7 +151,7 @@ func _draw() -> void:
 		light = Color(0.71, 0.75, 0.85).lerp(Color.WHITE, smoothstep(0.0, 0.16, _progress))
 	elif _index == _cuts.size() - 1 and not _reduced:
 		light = Color.WHITE.lerp(Color(0.46, 0.38, 0.45), _progress)
-	draw_texture_rect(_backdrop, Rect2((1.0 - zoom) * size * anchor, zoom * size), false, light)
+	_draw_art(shot.art, _backdrop, Rect2((1.0 - zoom) * size * anchor, zoom * size), light)
 	if shot.art in ENSEMBLE:
 		_draw_front_row(zoom, light)
 
@@ -152,10 +161,16 @@ func _draw_front_row(zoom: float, light: Color) -> void:
 	var center_width := size.x * 0.58 * zoom
 	var center_height := center_width / _guests[0].get_size().aspect()
 	var center := Vector2(size.x * 0.445 - center_width / 2.0, size.y - center_height)
-	draw_texture_rect(_guests[0], Rect2(center, Vector2(center_width, center_height)), false, light)
+	_draw_art(FOREGROUND[0], _guests[0], Rect2(center, Vector2(center_width, center_height)), light)
 	var left := Vector2(size.x * 0.46 * zoom, 0.0)
 	left.y = left.x / _guests[1].get_size().aspect()
 	var right := Vector2(size.x * 0.43 * zoom, 0.0)
 	right.y = right.x / _guests[2].get_size().aspect()
-	draw_texture_rect(_guests[1], Rect2(size * Vector2(0.44, 1.0) - left, left), false, light)
-	draw_texture_rect(_guests[2], Rect2(size.x * 0.57, size.y * 1.06 - right.y, right.x, right.y), false, light)
+	_draw_art(FOREGROUND[1], _guests[1], Rect2(size * Vector2(0.44, 1.0) - left, left), light)
+	_draw_art(FOREGROUND[2], _guests[2], Rect2(size.x * 0.57, size.y * 1.06 - right.y, right.x, right.y), light)
+
+
+func _draw_art(art: String, texture: Texture2D, frame: Rect2, light: Color) -> void:
+	draw_texture_rect(texture, frame, false, light)
+	if not _reduced:
+		LipSync.draw_mouths(self, art, texture, frame, light, _singers, _mouth_opening)

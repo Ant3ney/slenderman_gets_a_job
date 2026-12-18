@@ -1,6 +1,6 @@
 # Slenderman Gets a Job
 
-A four-lane Godot rhythm game set at Morrow Street Bakery. Meet the crew on Eli Turner's first day, then return for market day in The Morning Rush. Play Press, Fold, Slide, and Check through all three numbers. In the third, Slender Must Fall, the camera leaves the bakery for an abandoned party restaurant.
+A four-lane Godot rhythm game set at Morrow Street Bakery. Meet the crew on Eli Turner's first day, then return for market day in The Morning Rush. Slender Must Fall takes the third shift to an abandoned party restaurant. For the fourth, return to the bench for Take It Easy, Do It Well.
 
 ## Launch
 
@@ -55,7 +55,15 @@ Use the [itch.io thumbnail](assets/branding/web/slenderman-gets-a-job-itch-cover
 
 Choose **Play → Slender Must Fall** and pick a difficulty, or choose **Next Shift** after The Morning Rush to keep your difficulty. **Skip** jumps from the tea break to the instrumental intro. **CC** toggles the lyrics and speaker names.
 
-The first note reaches the line on “Lights” at 35.24 seconds. Keep playing through the rests between singers and the orchestral ending. Super Easy ends with a tap on the last chord. On the other four difficulties, hold the chord as it fades. The [cue sheet](scripts/gameplay/tribunal/cue_sheet.gd) and [charts](resources/charts/) follow the same [stereo recording](resources/audio/slender_must_fall.tres).
+The first note reaches the line on “Lights” at 17.47 seconds. Keep playing through the rests between singers and the orchestral ending. Super Easy ends with a tap on the last chord. On the other four difficulties, hold the chord as it fades. The [cue sheet](scripts/gameplay/tribunal/cue_sheet.gd) and [charts](resources/charts/) follow the same [stereo recording](resources/audio/slender_must_fall.tres).
+
+## Take It Easy, Do It Well
+
+Choose **Play → Take It Easy, Do It Well** or **Next Shift** after Slender Must Fall. **Next** advances one spoken line or reaction. **Skip** jumps to the song or from the tea break to Results. **CC** toggles the sung lyrics and speaker names.
+
+Play your first note about three seconds into the instrumental. Press and fold the dough, slide the trays and check the tags. Eli's hands respond in the lower right. After three misses, the next lane lights up to help you get back in time. The crew finishes the order and sits down for tea at every score.
+
+On the difficulty screen, choose **Practice**, cycle the movement and speed buttons, then pick a difficulty. Practice runs from that section through the end at 75%, 90%, or full speed. **Restart** and **Replay Song** keep your choices. Super Easy and Easy allow 85 ms for Perfect and 170 ms for Good on this shift.
 
 ## Music mix
 
@@ -63,7 +71,7 @@ The first two songs play from separate vocal and instrumental stems. By default,
 
 After the first vocal fade starts, misses count half as much toward deterioration for the first 40 seconds of the song. They return to full weight over the next eight seconds. At full weight, advancing another stage takes four net misses.
 
-Slender Must Fall uses one stereo track. Misses build static and ambience while the full mix plays. On all three shifts, reaching musical collapse stops the song and triggers the scare before **Shift Failed**. The **Sound effects** slider controls the ambience, static, and scare cue. Turn on **Reduced motion** to see the scare as a still frame.
+Slender Must Fall uses one stereo track. Misses build static and ambience while the full mix plays. On the first three shifts, reaching musical collapse stops the song and triggers the scare before **Shift Failed**. The **Sound effects** slider controls the ambience, static, and scare cue. Turn on **Reduced motion** to see the scare as a still frame.
 
 Open [RhythmGame](scenes/gameplay/rhythm_game.tscn) in Godot and expand **Music Settings** in the Inspector to adjust gain, distortion, fade times, judgment thresholds, and cooldowns. Normal and reduced gain values are relative to the imported tracks, with a shared output trim for peak headroom.
 

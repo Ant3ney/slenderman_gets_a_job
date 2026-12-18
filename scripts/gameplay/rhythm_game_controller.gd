@@ -10,11 +10,16 @@ const FIRST_TOUCH_SOURCE := -3
 @export var recording: ShiftRecording = preload("res://resources/audio/bakery_shift.tres")
 @export_file("*.json") var chart_path := "res://resources/charts/slenderman_standard_draft.chart.json"
 @export var music_settings := AdaptiveMusicSettings.new()
+@export var allow_collapse := true
+@export var horror_effects: PackedScene = HORROR_EFFECTS
 
 @onready var _transport: SongTransport = $SongTransport
 @onready var _sequence: ShiftSequence = $Sequence
 
 var practice := false
+var practice_movement := 0
+var playback_rate := 1.0
+var scoring_start := 0.0
 var teach_practice := false
 var morning_rush := false
 var result: ScoreManager
@@ -44,6 +49,7 @@ var _leaving := false
 
 func _ready() -> void:
 	_transport.set_recording(recording)
+	_transport.playback_rate = playback_rate
 	_transport.finished.connect(_song_finished)
 	_transport.playback_failed.connect(_playback_failed)
 	_clock = SongClock.new(_transport)
@@ -63,9 +69,10 @@ func _ready() -> void:
 	_hud.setup(recording.title if recording else "Bakery Shift", _clock.duration(), practice, _score)
 	_hud.pause_requested.connect(func() -> void: requested.emit(&"pause"))
 	_setup_music_debug()
-	_horror = HORROR_EFFECTS.instantiate() as HorrorFeedback
-	BakeryUI.place(self, _horror, BakeryUI.STAGE)
-	_horror.scare_finished.connect(_finish_loss)
+	if allow_collapse:
+		_horror = horror_effects.instantiate() as HorrorFeedback
+		BakeryUI.place(self, _horror, BakeryUI.STAGE)
+		_horror.scare_finished.connect(_finish_loss)
 	if not _transport.available():
 		_hud.show_notice("Recording unavailable.")
 	elif _chart == null:
@@ -132,17 +139,21 @@ func _start_once() -> void:
 	_started = true
 	_fade_rhythm = not GamePrefs.reduced_motion and _transport.available()
 	_sequence.show_song()
-	_sequence.sync(0.0)
+	var start := _transport.start_offset
+	_sequence.sync(start)
 	_sync_held()
 	lost = false
-	_horror.reset()
-	_horror.set_paused(false)
+	if _horror:
+		_horror.reset()
+		_horror.set_paused(false)
 	_music.reset()
 	_transport.set_stem_mix(_music.mix)
 	_clock.start()
 	if _judge:
-		_judge.restore_held(_judgment_time(0.0), _held_mask)
-	_render(0.0)
+		if scoring_start > 0.0:
+			_judge.setup(_chart, scoring_start)
+		_judge.restore_held(_judgment_time(start), _held_mask)
+	_render(start)
 	_highway.show()
 	_hud.show()
 
@@ -151,7 +162,8 @@ func pause_gameplay() -> void:
 	if paused or _leaving or lost:
 		return
 	_clock.pause()
-	_horror.set_paused(true)
+	if _horror:
+		_horror.set_paused(true)
 	paused = true
 	_sequence.set_paused(true)
 	_hud.set_paused(true)
@@ -177,7 +189,8 @@ func resume_gameplay() -> void:
 	if _judge:
 		_judge.restore_held(_judgment_time(_clock.sample()), _held_mask)
 	_clock.resume()
-	_horror.set_paused(false)
+	if _horror:
+		_horror.set_paused(false)
 
 
 func restart_gameplay() -> void:
@@ -189,7 +202,8 @@ func restart_gameplay() -> void:
 		_lesson.restart()
 		return
 	_clock.stop()
-	_horror.reset()
+	if _horror:
+		_horror.reset()
 	_reset_chart()
 	if _music_debug:
 		_music_debug.show_error("")
@@ -200,7 +214,7 @@ func restart_gameplay() -> void:
 	_prepare_shift()
 	_sequence.set_paused(false)
 	_begin_shift()
-	_render(0.0)
+	_render(_transport.start_offset)
 
 
 func _reset_chart(start_at := 0.0) -> void:
@@ -219,7 +233,8 @@ func stop_gameplay() -> void:
 	if _lesson:
 		_lesson.stop()
 	_clock.stop()
-	_horror.stop()
+	if _horror:
+		_horror.stop()
 	_sequence.stop()
 	_reset_held()
 
@@ -230,12 +245,13 @@ func _process(delta: float) -> void:
 	var time := _clock.sample()
 	if _judge:
 		_judge.advance(_judgment_time(time))
-	_music.advance(time)
-	_transport.set_stem_mix(_music.mix)
-	_horror.update_mix(_music.stage, delta)
-	if _music.stage == AdaptiveMusic.Stage.COLLAPSE and not _music.overridden and is_zero_approx(_music.mix.y):
-		_begin_loss()
-		return
+	if _horror:
+		_music.advance(time)
+		_transport.set_stem_mix(_music.mix)
+		_horror.update_mix(_music.stage, delta)
+		if _music.stage == AdaptiveMusic.Stage.COLLAPSE and not _music.overridden and is_zero_approx(_music.mix.y):
+			_begin_loss()
+			return
 	_sequence.sync(time)
 	_render(time)
 
@@ -247,7 +263,7 @@ func _render(time: float) -> void:
 	_hud.modulate.a = alpha
 	_hud.set_readout_alpha(rhythm_alpha)
 	_hud.frame(time, _clock.duration())
-	_highway.render(time, time + GamePrefs.visual_offset_ms * 0.001, _held_mask)
+	_highway.render(time, time + GamePrefs.visual_offset_ms * 0.001 * playback_rate, _held_mask)
 	if _music_debug and _music_debug.visible:
 		_music_debug.frame(_music, _transport)
 
@@ -265,12 +281,12 @@ func _rhythm_alpha(time: float) -> float:
 
 
 func _judgment_time(time: float) -> float:
-	return time - GamePrefs.input_offset_ms * 0.001
+	return time - GamePrefs.input_offset_ms * 0.001 * playback_rate
 
 
 func _note_settled(_note: int, rating: ScoreManager.Judgment) -> void:
 	_score.record(rating)
-	if _transport.is_playing():
+	if allow_collapse and _transport.is_playing():
 		_music.record(rating, _clock.sample())
 
 
@@ -284,7 +300,8 @@ func _song_finished() -> void:
 	if _leaving or lost or _song_ended:
 		return
 	_song_ended = true
-	_horror.stop()
+	if _horror:
+		_horror.stop()
 	if _judge:
 		_judge.finish(_clock.duration())
 		result = _score
@@ -314,7 +331,8 @@ func _finish_loss() -> void:
 
 
 func _playback_failed(message: String) -> void:
-	_horror.stop()
+	if _horror:
+		_horror.stop()
 	_fade_rhythm = false
 	_hud.show_notice(message)
 	if _music_debug:
