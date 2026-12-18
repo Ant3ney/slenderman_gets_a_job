@@ -15,6 +15,8 @@ const LUNGE_SECONDS := 0.16
 @export_range(0.0, 1.0, 0.01) var ambience_volume := 0.65
 @export_range(1.0, 2.5, 0.01) var scare_zoom := 1.0
 
+@export var scare_stage: GDScript
+
 @onready var _static_noise: AudioStreamPlayer = $Static
 @onready var _ambience: AudioStreamPlayer = $Ambience
 @onready var _sting: AudioStreamPlayer = $ScareSound
@@ -22,6 +24,9 @@ const LUNGE_SECONDS := 0.16
 @onready var _image: TextureRect = $Scare/Image
 @onready var _shade: ColorRect = $Scare/Shade
 
+var _stage: Node3D
+var _screen: SubViewport
+var _shown_at := 0
 var _tension := 0.0
 var _sequence: Tween
 var _web: JavaScriptObject
@@ -29,6 +34,7 @@ var _web_scare_finished: JavaScriptObject
 
 
 func _ready() -> void:
+	set_process(false)
 	_sting.finished.connect(_fade_scare)
 	if not OS.has_feature("web"):
 		return
@@ -83,6 +89,7 @@ func reset() -> void:
 
 
 func stop() -> void:
+	set_process(false)
 	_tension = 0.0
 	if _web:
 		_web.stop()
@@ -97,19 +104,38 @@ func stop() -> void:
 func play_scare() -> void:
 	stop()
 	_shade.color.a = 0.0
-	_image.scale = Vector2.ONE
+	if not _screen:
+		_screen = SubViewport.new()
+		_screen.size = Vector2i(BakeryUI.STAGE.size)
+		_screen.own_world_3d = true
+		add_child(_screen)
+		_stage = scare_stage.new()
+		_screen.add_child(_stage)
+		_image.texture = _screen.get_texture()
 	_scare.show()
+	_shown_at = Time.get_ticks_msec()
+	_frame(0.0)
 	if not GamePrefs.reduced_motion:
-		if scare_zoom > 1.0:
-			_image.pivot_offset = _image.size * 0.5
-			_sequence = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-			_sequence.tween_property(_image, "scale", Vector2.ONE * scare_zoom, LUNGE_SECONDS)
-		else:
+		set_process(true)
+		if scare_zoom == 1.0:
 			_flash_during_scare(_sting.stream.get_length())
 	if _web:
 		_web.playScare(_web_scare_finished)
 	else:
 		_sting.play()
+
+
+func _process(_delta: float) -> void:
+	var seconds := (Time.get_ticks_msec() - _shown_at) * 0.001
+	if _sting.playing:
+		seconds = _sting.get_playback_position() + AudioServer.get_time_since_last_mix()
+	_frame(seconds)
+
+
+func _frame(seconds: float) -> void:
+	var attack := 1.0 - pow(1.0 - clampf(seconds / LUNGE_SECONDS, 0, 1), 3.0)
+	_stage.frame(seconds, lerpf(1.0, scare_zoom, attack))
+	_screen.render_target_update_mode = SubViewport.UPDATE_ONCE
 
 
 func _flash_during_scare(duration: float) -> void:
@@ -128,6 +154,7 @@ func _flash_during_scare(duration: float) -> void:
 
 
 func _fade_scare() -> void:
+	set_process(false)
 	if not _scare.visible:
 		return
 	if _sequence:

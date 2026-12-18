@@ -9,12 +9,10 @@ const LINE_GAP := 0.22
 const ORDER_Y := 265.0
 const MARKET_ORDER_BOUNDS := Rect2(996, 524, 253, 114)
 const COMPANY_ORDER_Y := 438.0
-const COMPANY_ORDER_SHOTS := ["s24", "s24a", "s25", "s25a", "s27", "s27a"]
+const COMPANY_ORDER_SHOTS := ["s18", "s24", "s24a", "s25", "s25a", "s27", "s27a"]
 
 @onready var _director: CinematicDirector = $CinematicDirector
 var _morning_rush := false
-var _bench: Texture2D
-var _bench_inset: Panel
 var _order: Panel
 var _order_status: Label
 var _captions: Panel
@@ -30,6 +28,21 @@ var _shot := ""
 var _line_index := 0
 var _ready_to_open := false
 var _paused := false
+var _shot_elapsed := 0.0
+var _speech_elapsed := 0.0
+var _speaker_name := ""
+var _speech_duration := 0.0
+
+
+func _process(delta: float) -> void:
+	if _paused or _scene == Scene.SONG or _shot.is_empty():
+		return
+	if _scene == Scene.EXTERIOR and not _ready_to_open:
+		return
+	_shot_elapsed += delta
+	_speech_elapsed += delta
+	var speaking := _speaker_name if _speech_elapsed < _speech_duration else ""
+	_director.dialogue(_shot_elapsed, speaking, _line_index, _speech_elapsed, _speech_duration)
 
 
 func setup(game: RhythmGameController) -> void:
@@ -37,14 +50,8 @@ func setup(game: RhythmGameController) -> void:
 	_morning_rush = game.morning_rush
 	var cues := MorningRushScreenplay.song_cues() if _morning_rush else BakeryScreenplay.song_cues()
 	_director.stage(game.backdrop, cues, _morning_rush)
-	_bench = _load_art("r00" if _morning_rush else "s04")
-	if _bench == null:
-		_bench = game.backdrop
 	_director.cue_reached.connect(_on_cue)
 	_director.timeline_reset.connect(_clear_order)
-	_bench_inset = BakeryUI.plaque(self, Rect2(927, 332, 320, 185))
-	BakeryUI.art(_bench_inset, _bench, Rect2(4, 4, 312, 177))
-	_bench_inset.hide()
 	var order_bounds := MARKET_ORDER_BOUNDS if _morning_rush else Rect2(31, ORDER_Y, 253, 114)
 	_order = BakeryUI.plaque(self, order_bounds)
 	var order_title := "Market day orders" if _morning_rush else "Order for the hall · 12"
@@ -122,6 +129,7 @@ func sync(seconds: float) -> void:
 
 
 func reset() -> void:
+	_shot = ""
 	_director.reset()
 
 
@@ -159,6 +167,8 @@ func stop() -> void:
 	_voice.stop()
 	_effects.stop()
 	_ready_to_open = false
+	_line_index = 0
+	_shot = ""
 	_captions.hide()
 	_skip.hide()
 	_clear_order()
@@ -198,6 +208,8 @@ func _advance_dialogue() -> void:
 			opening_finished.emit()
 		elif _line_index == lines.size():
 			_line_index += 1
+			_speech_elapsed = 0.0
+			_speech_duration = 0.0
 			if not _morning_rush:
 				_play_effect("bakery_doorbell", -6.0)
 			_wait.start(0.8)
@@ -209,15 +221,19 @@ func _advance_dialogue() -> void:
 	var line: Array = lines[_line_index]
 	_line_index += 1
 	_show_shot(line[0])
+	_speaker_name = line[2]
+	_speech_elapsed = 0.0
 	_set_caption(line[2], line[3])
 	if line.size() > 4:
 		_play_effect(line[4], -10.0)
 	var clip := _load_audio(line[1]) if not String(line[1]).is_empty() else null
 	if clip:
+		_speech_duration = clip.get_length()
 		_voice.stream = clip
 		_voice.play()
 	else:
-		_wait.start(maxf(1.75, _line.text.length() / 20.0))
+		_speech_duration = maxf(1.75, _line.text.length() / 20.0)
+		_wait.start(_speech_duration)
 
 
 func _set_caption(speaker: String, copy: String) -> void:
@@ -231,7 +247,7 @@ func _on_cue(cue: CinematicCue) -> void:
 		&"rhythm_visibility":
 			rhythm_visibility_changed.emit(cue.payload["visible"], cue.seconds)
 		&"bakery_shot":
-			_show_shot(cue.payload["id"])
+			_show_shot(cue.payload["id"], cue.seconds)
 			if cue.payload.has("slow_until"):
 				_director.show_slow_motion(cue)
 		&"eli_flow":
@@ -245,20 +261,15 @@ func _clear_order() -> void:
 	_order.hide()
 
 
-func _show_shot(shot: String) -> void:
+func _show_shot(shot: String, at := 0.0) -> void:
 	if shot == _shot:
 		return
 	_shot = shot
-	var texture := _bench if shot == "s04" else _load_art(shot)
-	_director.show_artwork(texture if texture else _bench)
-	_bench_inset.visible = texture != null and shot in BakeryScreenplay.MEMORIES
+	_shot_elapsed = 0.0
+	_speech_duration = 0.0
+	_director.show_shot(shot, at)
 	if not _morning_rush:
 		_order.position.y = COMPANY_ORDER_Y if shot in COMPANY_ORDER_SHOTS else ORDER_Y
-
-
-func _load_art(shot: String) -> Texture2D:
-	var path := ART % shot
-	return load(path) as Texture2D if ResourceLoader.exists(path) else null
 
 
 func _load_audio(cue: String) -> AudioStreamMP3:

@@ -63,7 +63,7 @@ const SHOTS := {
 	231.58: "s28a",
 	235.12: "s29",
 }
-const MEMORIES := ["s06", "s07", "s08", "s09", "s10", "s11", "s12", "s13"]
+const MEMORIES := ["s06", "s07", "s08", "s09", "s10", "s11", "s12"]
 const ORDER := {
 	ARRIVAL: "Tray  6 + 6 = 12\nLedger  12 · Unverified",
 	147.2: "One roll was discarded.\nLedger  12 · Unverified",

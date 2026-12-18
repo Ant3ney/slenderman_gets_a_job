@@ -29,6 +29,8 @@ var _phase := Phase.OPENING
 var _lines: Array
 var _index := -1
 var _elapsed := 0.0
+var _duration := 1.0
+var _cue := 0
 var _shot_time := 0.0
 var _onsets := PackedFloat64Array()
 var _first_note := 0.0
@@ -116,9 +118,8 @@ func _prepare_dialogue(phase: Phase) -> void:
 	_phase = phase
 	_lines = Dialogue.OPENING if phase == Phase.OPENING else Dialogue.CLOSING
 	_index = -1
-	_stage.show_shot(_lines[0][0])
 	_shot_time = 0.0
-	_stage.frame_dialogue("", 0.0, 0.0)
+	_stage.frame_dialogue(_lines[0][0], "", 0, 0.0, 0.0, false)
 	_skip.tooltip_text = "Skip opening" if phase == Phase.OPENING else "Skip closing dialogue"
 	entry.show()
 	_next.show()
@@ -170,8 +171,9 @@ func _advance() -> void:
 		return
 	var row: Array = _lines[_index]
 	_elapsed = 0.0
-	if _stage.shot != row[0]:
-		_stage.show_shot(row[0])
+	_cue += 1
+	if _index == 0 or _stage.shot != row[0]:
+		_cue = 0
 		_shot_time = 0.0
 	_caption(row[1], row[2])
 	if row[3] == "":
@@ -182,12 +184,15 @@ func _advance() -> void:
 		_voice.play()
 	else:
 		_wait.start(maxf(1.6, _line.text.length() / 16.0))
+	_duration = _voice.stream.get_length() if _voice.playing else _wait.wait_time
+	_stage.frame_dialogue(row[0], row[1], _cue, _shot_time, 0.0, _voice.playing)
 
 
 func _process(delta: float) -> void:
 	_elapsed += delta
 	_shot_time += delta
-	_stage.frame_dialogue(_speaker.text, _shot_time, _elapsed)
+	_stage.frame_dialogue(_stage.shot, _speaker.text, _cue, _shot_time,
+		clampf(_elapsed / _duration, 0.0, 1.0), _voice.playing)
 
 
 func _end_dialogue() -> void:

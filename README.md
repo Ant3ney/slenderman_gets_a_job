@@ -95,7 +95,7 @@ Check chart timing against the replacement audio before exporting. The [song clo
 
 ## Art and branding
 
-The title, menu, bench, and secondary screen images are original illustrations made for this project. Replace an image at its existing path or assign a new **Backdrop** texture in its scene. Keep the title artwork open on the left and put the bakers’ hands above the gameplay HUD. Assign a studio image to **Studio Logo** in [LogoIntro](scenes/startup/logo_intro.tscn) to replace the temporary Anthony’s Games wordmark. The headphone image is set on [HeadphoneRecommendation](scenes/startup/headphones.tscn).
+The title, menus and secondary screens use original illustrations. All five shifts run in live 3D. The [shot images and screenplay](ai_context/presentation.md) set the composition, props and lighting for each scene. To change a performance, edit the corresponding staging script and check the result with the note lanes visible. Keep the title artwork open on the left and put the bakers’ hands above the gameplay HUD. Assign a studio image to **Studio Logo** in [LogoIntro](scenes/startup/logo_intro.tscn) to replace the temporary Anthony’s Games wordmark. The headphone image is set on [HeadphoneRecommendation](scenes/startup/headphones.tscn).
 
 [Art inventory and generation prompts](docs/art-direction.md) records the source and role of each image. [The shared theme](resources/themes/bakery.tres) styles the menus and HUD. Font licenses are included in [assets/fonts/](assets/fonts/).
 
@@ -105,9 +105,9 @@ Choose **Play**, pick a shift, then select a difficulty. Normal is recommended a
 
 Every note has a timestamp in seconds and a zero-based lane from 0 through 3. Notes use `type` of `tap` or `hold`. Holds also include a positive `duration` in seconds. Give notes distinct IDs and give simultaneous notes on different lanes the same timestamp. The optional `beat_markers` array contains timestamps for visible guides. The [loader](scripts/gameplay/beatmap_loader.gd) checks the chart's time bounds and overlapping notes within each lane.
 
-The [bakery sequence](scripts/gameplay/bakery_sequence.gd) plays the voiced opening and coda with captions. The bench tap starts the song and fades in the note highway. Use **Skip** beside **Pause** to jump from the opening to the song or from the coda to Results. The [cinematic director](scripts/gameplay/cinematic_director.gd) uses the song clock to advance the [artwork and order ledger cues](scripts/gameplay/bakery_screenplay.gd). Notes and sustains remain playable through the dropped-roll scene. The [screenplay](ai_context/bakery-screenplay.md) includes the dialogue, storyboard, and shot prompts.
+The [bakery sequence](scripts/gameplay/bakery_sequence.gd) plays the voiced opening and coda with captions. The bench tap starts the song and fades in the note highway. Use **Skip** beside **Pause** to jump from the opening to the song or from the coda to Results. The [cinematic director](scripts/gameplay/cinematic_director.gd) uses the song clock to advance the [camera and order ledger cues](scripts/gameplay/bakery_screenplay.gd). Notes and sustains remain playable through the dropped-roll scene. The [screenplay](ai_context/bakery-screenplay.md) includes the dialogue, storyboard, and shot prompts.
 
-The Morning Rush begins with a [voiced Tuesday cold open](scripts/gameplay/morning_rush_opening.gd). Catch up with the crew, discover the unexpected market crowd, and watch Slenderman coach Eli through the work before the song starts. The [song timeline](scripts/gameplay/morning_rush_screenplay.gd) handles market-day artwork, pending orders, and unscored choir and finale passages.
+The Morning Rush begins with a [voiced Tuesday cold open](scripts/gameplay/morning_rush_opening.gd). Catch up with the crew, discover the unexpected market crowd, and watch Slenderman coach Eli through the work before the song starts. The [song timeline](scripts/gameplay/morning_rush_screenplay.gd) handles market-day shots, pending orders, and unscored choir and finale passages.
 
 Run the rhythm rules checks from the project folder after changing the chart, timing, or scoring.
 

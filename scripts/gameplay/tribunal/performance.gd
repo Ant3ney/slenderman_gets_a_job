@@ -72,19 +72,26 @@ func reveal_opening() -> void:
 		return
 	_skip.disabled = false
 	_opening_end_ms = Time.get_ticks_msec() - roundi(OPENING * 1000)
+	_tea.volume_db = -9.0
 	_tea.play()
 	set_process(true)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	var previous := _time
-	# The engine caps frame delta on slow devices, while the ambience keeps playing.
-	_time = (Time.get_ticks_msec() - _opening_end_ms) / 1000.0
-	if _time >= 0.0:
+	# Live audio follows real time. MovieWriter instead mixes a fixed sample count per frame.
+	var movie := not Engine.get_write_movie_path().is_empty()
+	if movie:
+		_time += delta
+	else:
+		_time = (Time.get_ticks_msec() - _opening_end_ms) / 1000.0
+	if _time >= (-delta * 0.5 if movie else 0.0):
+		_time = 0.0
 		opening_finished.emit()
 		return
 	if previous < -7.0 and _time >= -7.0:
 		_street.play(_time + 7.0)
+	_tea.volume_db = -9.0 - 46.0 * smoothstep(-9.0, -4.0, _time)
 	_street.volume_linear = 0.28 * smoothstep(-7.0, -5.0, _time) * smoothstep(0.0, 3.8, -_time)
 	_present()
 

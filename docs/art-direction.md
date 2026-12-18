@@ -11,7 +11,7 @@ The illustrations were made with the built-in OpenAI ImageGen tool for this proj
 | [Prep bench](../assets/art/backgrounds/bakery-shift.webp) | Gameplay preview | Slenderman and Eli work side by side at a floured oak bench with an old iron oven behind them. | 90,912 bytes |
 | [Playbill paper](../assets/art/backgrounds/bakery-paper.webp) | Secondary screens | Decorative dark blue paper with wheat printed near its outer edges. | 24,030 bytes |
 | [Radio headset](../assets/art/ui/headphones.webp) | Headphone recommendation | A vintage wired headset with brass-trimmed ear cups and a short coiled cord. | 36,302 bytes |
-| [Slenderman scare](../assets/art/backgrounds/slenderman-scare.webp) | Musical collapse | The faceted baker leans into the camera in the sunrise bakery. | 81,568 bytes |
+| [Slenderman scare](../assets/art/backgrounds/slenderman-scare.webp) | Musical collapse reference | The faceted baker leans into the camera in the sunrise bakery. | 81,568 bytes |
 
 ## Slender Must Fall
 
@@ -21,7 +21,7 @@ The [camera script](../scripts/gameplay/tribunal/staging.gd) keys each cut to a 
 
 Pennywise watches Freddy from under a lowered brow. His answer and the company’s “Show teeth” cue reveal the full jaw. [Quiet close-up](../assets/art/tribunal/grin.webp) · [Teeth reveal](../assets/art/tribunal/teeth.webp)
 
-The finale uses three transparent foreground images over `chorus`, `oath` and `crimson`. Keep the center open below the singers for the note lanes.
+Use these three foreground images to identify the ten visitors for `chorus`, `oath` and `crimson`. The [3D company](../scripts/gameplay/tribunal/company.gd) sets their positions and moves them into formation around the four musicians. Keep the center open below the singers for the note lanes.
 
 | Foreground | Performers |
 | --- | --- |

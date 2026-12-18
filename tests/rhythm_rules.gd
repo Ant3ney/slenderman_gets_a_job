@@ -166,7 +166,12 @@ func _check_slender_must_fall() -> void:
 		scene.sync(start)
 		var cue = scene._sheet.at(start)
 		shots[cue.shot_id] = true
-		_expect(stage._backdrop != null, "Load the artwork for %s" % cue.cue_id)
+		var directory := "screenplay" if stage.shot in ["s06", "s15", "s22", "r15"] else "tribunal"
+		_expect(ResourceLoader.exists("res://assets/art/%s/%s.webp" % [directory, stage.shot]),
+			"Keep the reference board for %s" % cue.cue_id)
+		_expect(stage._screen.get_camera_3d() == stage.camera and stage.camera.transform.is_finite()
+			and (stage._prelude.visible or stage._forest.visible or stage.cast.visible),
+			"Compose the live scene for %s" % cue.cue_id)
 	_expect(shots.size() == 31, "Cover every shot from the tea break to the release")
 	var motion := GamePrefs.reduced_motion
 	for reduced in [false, true]:
@@ -175,34 +180,49 @@ func _check_slender_must_fall() -> void:
 		scene.sync(12.0)
 		game._render(12.0)
 		_expect(is_zero_approx(game._highway.modulate.a), "Leave the instrumental introduction clear")
-		_expect(stage._backdrop.resource_path.ends_with("/asleep.webp"), "Start with all four performers asleep")
+		_expect(stage.shot == "asleep", "Start with all four performers asleep")
 		scene.sync(16.0)
-		_expect(stage._backdrop.resource_path.ends_with("/first_light.webp"), "Wake Freddy before the solo")
+		_expect(stage.shot == "first_light", "Wake Freddy before the solo")
 		for time in [16.8, first_lyric, 85.81, 130.064, 206.0, 219.5, 228.07]:
 			scene.sync(time)
 			game._render(time)
 			_expect(is_equal_approx(game._highway.modulate.a, 1.0) and game._highway._renderer._slot_count > 0,
 				"Show the approach, voices and instrumental ending at %.2f" % time)
+		scene.sync(109.252)
+		var clown = stage.cast.guests[0]
+		var solo_pose: Transform3D = clown.jaw.transform
+		var framing: Transform3D = stage.camera.transform
+		_expect(clown._fire.visible, "Light the clown's throat during the teeth reveal")
 		scene.sync(130.064)
-		_expect(stage._backdrop.resource_path.ends_with("/await.webp"), "Keep the band dormant through the question")
+		_expect(not stage.cast.wings[0].eyes.visible, "Keep the wings dark until their entrance")
+		_expect(stage.shot == "await", "Keep the band dormant through the question")
 		scene.sync(130.065)
-		_expect(scene._lyric.text == "His bread" and stage._backdrop.resource_path.ends_with("/answer.webp"),
+		_expect(stage.cast.wings[0].eyes.visible, "Power up the wings on the answer")
+		_expect(scene._lyric.text == "His bread" and stage.shot == "answer",
 			"Wake Bonnie, Chica and Foxy on the first ensemble lyric")
 		scene.sync(146.565)
-		_expect(stage._backdrop.resource_path.ends_with("/soma.webp"), "Point to the diver on the first And you")
+		_expect(stage.shot == "soma", "Point to the diver on the first And you")
 		scene.sync(147.955)
-		_expect(stage._backdrop.resource_path.ends_with("/amnesia.webp"), "Point to the Brute on the second And you")
+		_expect(stage.shot == "amnesia", "Point to the Brute on the second And you")
 		scene.sync(206.0)
-		_expect(stage._backdrop.resource_path.ends_with("/crimson.webp") and stage._guests.size() == 3
-			and not stage._guests.has(null), "Hold the band and all three crowd layers through the title")
-		var tableau: Texture2D = stage._backdrop
+		_expect(stage.shot == "crimson" and stage.band.visible and stage.company.visible
+			and stage.band.get_child_count() == 4 and stage.company.get_child_count() == 10,
+			"Hold all fourteen performers through the title")
+		var tableau: String = stage.shot
+		var final_camera: Transform3D = stage.camera.transform
+		var held_head: Transform3D = clown.head.global_transform
 		scene.sync(218.034)
+		_expect(final_camera.is_equal_approx(stage.camera.transform)
+			and held_head.is_equal_approx(clown.head.global_transform), "Hold the title without a camera or stance jump")
 		_expect(scene._lyric.text == "SLENDERMAN MUST FALL", "Hold the title through the sustained vocal")
 		scene.sync(218.035)
-		_expect(not scene._subtitles.visible and stage._backdrop == tableau, "Begin the release after the vocal")
+		_expect(not scene._subtitles.visible and stage.shot == tableau, "Begin the release after the vocal")
 		scene.sync(duration)
 		_expect(not scene._subtitles.visible and scene._sheet.at(duration).shot_id == 31
-			and stage._backdrop == tableau, "Hold the stage to natural end")
+			and stage.shot == tableau, "Hold the stage to natural end")
+		scene.sync(109.252)
+		_expect(framing.is_equal_approx(stage.camera.transform) and solo_pose.is_equal_approx(clown.jaw.transform),
+			"Restore the same framing and moving jaw after a backward seek")
 	GamePrefs.reduced_motion = motion
 	game.free()
 
@@ -252,17 +272,26 @@ func _check_tea_shift() -> void:
 	_expect(not sequence._voice.playing and game._transport.is_playing(), "Stop dialogue on Skip")
 	_expect(game._horror == null and not game.allow_collapse, "Allow the whole crew to take their break")
 	var stage = sequence._stage
-	for row: Array in TeaDialogue.OPENING + TeaDialogue.CLOSING:
-		_expect(ResourceLoader.exists(stage.ART % row[0]), "Load bakery dialogue art " + row[0])
+	for lines: Array in [TeaDialogue.OPENING, TeaDialogue.CLOSING]:
+		var cue := 0
+		for i in lines.size():
+			var row: Array = lines[i]
+			cue = 0 if i == 0 or lines[i - 1][0] != row[0] else cue + 1
+			stage.frame_dialogue(row[0], row[1], cue, 1.08, 0.5, not row[1].is_empty())
+			_expect(ResourceLoader.exists(stage.ART % row[0]) and stage.shot == row[0]
+				and stage.shop.camera.transform.is_finite(), "Compose bakery dialogue " + row[0])
 	for index in TeaCueSheet.LINES.size():
 		var line: Array = TeaCueSheet.LINES[index]
 		sequence.sync(line[0])
 		var shot := "m%02d" % (1 + floori(index / 3.0))
-		_expect(stage.shot == shot and stage._image != null, "Show the singer at " + shot)
+		_expect(stage.shot == shot and stage._screen.get_camera_3d() == stage.shop.camera, "Show the singer at " + shot)
 		_expect(sequence._speaker.text == line[2] and sequence._line.text == line[3], "Caption " + shot)
-		if line[2] != "Slenderman":
-			var singers := 2 if line[2] == "All men" else 1
-			_expect(stage._poses.MOUTHS.get(shot, []).size() == singers, "Animate only the singing bakers in " + shot)
+		var name_on_cue := "slender" if line[2] == "Slenderman" else str(line[2]).to_lower()
+		var singers := ["tomas", "slender", "ben"] if line[2] == "All men" else [name_on_cue]
+		_expect(stage.singers == singers, "Cue the correct singers in " + shot)
+		for baker in singers:
+			_expect(stage.shop.actors.has(baker) and stage.shop.actors[baker].is_visible_in_tree(),
+				"Keep %s in the 3D scene for %s" % [baker, shot])
 	for note in game._chart.size():
 		sequence.sync(game._chart.ends[note])
 		_expect(game._rhythm_visible and sequence._inset.visible, "Keep all tea notes and tails visible")
@@ -289,6 +318,7 @@ func _check_solo_and_choir() -> void:
 	game.chart_path = RhythmDifficulty.MORNING_RUSH_CHARTS[RhythmDifficulty.Level.NORMAL]
 	add_child(game)
 	var director := (game._sequence as BakerySequence)._director
+	_check_bakery_stage(director, MorningRushScreenplay.OPENING, MorningRushScreenplay.CODA)
 	var shot := director._eli_flow
 	var start := MorningRushScreenplay.GUITAR_SOLO + MorningRushScreenplay.MP3_LEAD
 	var finish := MorningRushScreenplay.QUIET_CHOIR + MorningRushScreenplay.MP3_LEAD
@@ -339,6 +369,19 @@ func _check_solo_and_choir() -> void:
 	game.free()
 
 
+func _check_bakery_stage(director: CinematicDirector, opening: Array, coda: Array) -> void:
+	_expect(director._artwork.texture is ViewportTexture and director._viewport.get_camera_3d() == director.shop.camera,
+		"Project a live bakery camera in the shot layer")
+	for lines in [opening, coda]:
+		for i in lines.size():
+			var row: Array = lines[i]
+			director.show_shot(row[0], 0.0)
+			director.dialogue(1.05, row[2], i + 1, 0.78, 1.56)
+			_expect(director.shop.camera.transform.is_finite() and director._action.shot == row[0]
+				and ResourceLoader.exists(BakerySequence.ART % row[0]), "Frame the dialogue for " + row[0])
+	director.reset()
+
+
 func _check_chart_during_cutaway() -> void:
 	var game := preload("res://scenes/gameplay/rhythm_game.tscn").instantiate() as RhythmGameController
 	add_child(game)
@@ -348,6 +391,22 @@ func _check_chart_during_cutaway() -> void:
 		and game._chart.ends == authored.ends and game._chart.lanes == authored.lanes,
 		"Keep every authored note and sustain in the chart played by the gameplay scene"
 	)
+	var director := (game._sequence as BakerySequence)._director
+	_check_bakery_stage(director, BakeryScreenplay.OPENING, BakeryScreenplay.CODA)
+	for time: float in BakeryScreenplay.SHOTS:
+		if time >= BakeryScreenplay.ACCIDENT_START:
+			break
+		game._sequence.sync(time)
+		var id: String = BakeryScreenplay.SHOTS[time]
+		_expect(director._shot == id and director._inset.visible == (id in BakeryScreenplay.MEMORIES),
+			"Use a second camera only for memories in " + id)
+		if director._inset.visible:
+			_expect(director._bench.camera.current and director._bench.actors["eli"].visible, "Keep baking in " + id)
+		if id == "s04":
+			var hand := director.shop.actors["slender"].right.position
+			game._sequence.sync(time + 0.29)
+			_expect(not hand.is_equal_approx(director.shop.actors["slender"].right.position),
+				"Move Slenderman's fingers toward the dough as the song advances")
 	var cutaway_midpoint := (BakeryScreenplay.ACCIDENT_START + BakeryScreenplay.ACCIDENT_END) * 0.5
 	game._sequence.sync(cutaway_midpoint)
 	game._render(cutaway_midpoint)

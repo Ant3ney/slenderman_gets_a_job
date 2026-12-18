@@ -35,30 +35,10 @@ const SHOTS := {
 	COMPANY_POSE: "r14b",
 }
 const CHOIR_SHOTS: Array[Dictionary] = [
-	{
-		"time": QUIET_CHOIR, "id": "r12-knead",
-		"camera": Vector4(0.53, 0.62, 0.020, 0.010),
-		"effort_a": Vector4(0.30, 0.74, 0.006, 0.038),
-		"effort_b": Vector4(0.69, 0.74, -0.022, 0.029),
-	},
-	{
-		"time": 205.32, "id": "r12-relay",
-		"camera": Vector4(0.56, 0.55, 0.029, -0.018),
-		"effort_a": Vector4(0.46, 0.72, 0.021, -0.021),
-		"effort_b": Vector4(0.73, 0.64, 0.021, -0.021),
-	},
-	{
-		"time": 210.12, "id": "r12-counter",
-		"camera": Vector4(0.57, 0.55, 0.028, -0.006),
-		"effort_a": Vector4(0.52, 0.66, 0.032, -0.024),
-		"effort_b": Vector4(0.64, 0.72, 0.027, -0.018),
-	},
-	{
-		"time": 215.68, "id": "r12-turning-point",
-		"camera": Vector4(0.50, 0.58, 0.022, -0.015),
-		"effort_a": Vector4(0.21, 0.79, 0.033, -0.010),
-		"effort_b": Vector4(0.60, 0.63, 0.030, -0.024),
-	},
+	{"time": QUIET_CHOIR, "id": "r12-knead"},
+	{"time": 205.32, "id": "r12-relay"},
+	{"time": 210.12, "id": "r12-counter"},
+	{"time": 215.68, "id": "r12-turning-point"},
 ]
 const ORDER := {
 	0.0: "First orders in\nCooled rolls ready",
@@ -83,9 +63,6 @@ static func song_cues() -> Array[CinematicCue]:
 		cues.append(_cue(shot["time"], &"bakery_shot", {
 			"id": shot["id"],
 			"slow_until": next_time + MP3_LEAD,
-			"camera": shot["camera"],
-			"effort_a": shot["effort_a"],
-			"effort_b": shot["effort_b"],
 		}))
 	for seconds: float in ORDER:
 		cues.append(_cue(seconds, &"bakery_order", {"status": ORDER[seconds]}))

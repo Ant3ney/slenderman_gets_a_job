@@ -1,28 +1,29 @@
 extends Node2D
 
 const Sheet := preload("res://scripts/gameplay/tea/cue_sheet.gd")
+const Shop := preload("res://scripts/gameplay/bakery/bakery.gd")
+const Properties := preload("res://scripts/gameplay/tea/properties.gd")
 const Poses := preload("res://scripts/gameplay/tea/poses.gd")
+const Scenes := preload("res://scripts/gameplay/tea/scenes.gd")
 const ART := "res://assets/art/tea/%s.webp"
-const DIALOGUE_FOCUS := {
-	"pre01": {"Slenderman": 0.18, "Eli": 0.68},
-	"pre02": {"Slenderman": 0.02, "Eli": 0.30, "Tomas": 0.66, "Ben": 1.0},
-	"pre03": {"Slenderman": 0.28, "Eli": 1.0, "Tomas": 0.0, "Ben": 0.76},
-	"pre04": {"Ruth": 0.0, "Slenderman": 0.12, "Tomas": 0.53, "Ben": 0.78, "Eli": 1.0},
-	"pre05": {"Slenderman": 0.43, "Eli": 1.0, "Tomas": 0.07, "Ben": 0.86},
-	"pre06": {"Slenderman": 1.0, "Eli": 0.64, "Tomas": 0.0, "Ben": 0.35},
-	"post01": {"Slenderman": 0.75, "Tomas": 0.28, "Ben": 0.03},
-	"post02": {"Slenderman": 0.76, "Eli": 1.0, "Tomas": 0.28, "Ben": 0.04},
-	"post03": {"Ruth": 0.48, "Slenderman": 0.73, "Eli": 1.0, "Tomas": 0.22, "Ben": 0.0},
-}
 
 var shot := ""
-var _image: Texture2D
-var _next: Texture2D
-var _poses := Poses.new()
+var singers: Array[String] = []
+var shop := Shop.new()
+var _props := Properties.new()
+var _poses := Poses.new(shop, _props)
+var _scenes := Scenes.new(shop, _props)
+var _screen: SubViewport
+var _sun := OmniLight3D.new()
 
 
 func _ready() -> void:
-	add_child(_poses)
+	_screen = shop.screen(self)
+	shop.add_child(_props)
+	_sun.light_color = Color("#ffcf87")
+	_sun.position = Vector3(-1.85, 3.4, 2)
+	_sun.omni_range = 6.0
+	shop.add_child(_sun)
 
 
 static func order_at(line: int) -> String:
@@ -46,68 +47,54 @@ static func order_at(line: int) -> String:
 	return "6 trays sent · Bench clean" if stanza >= 38 else "6 trays sent · Clean up"
 
 
-func show_shot(key: String) -> void:
-	if shot == key:
-		return
+func _start_frame() -> void:
+	shop.reset()
+	if shop.actors.has("slender"):
+		shop.actors["slender"].right.show()
+	shop.dressing.hide()
+	shop.sun.light_energy *= 0.80
+	shop.fill.light_energy *= 0.85
+	_props.clear()
+	singers.clear()
+	_sun.light_energy = 0.0
+	_screen.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+func frame_dialogue(key: String, speaker: String, cue: int, time: float,
+		fraction: float, speaking: bool) -> void:
+	_start_frame()
 	shot = key
-	var path := ART % key
-	_image = _next if _next and _next.resource_path == path else load(path) as Texture2D
-	_next = null
-	queue_redraw()
-
-
-func frame_dialogue(speaker: String, scene_time: float, elapsed: float) -> void:
-	_poses.hide()
-	if GamePrefs.reduced_motion:
-		_frame(1.0, 0.5)
-		return
-	if shot == "post04":
-		_frame(lerpf(1.24, 1.0, smoothstep(0.0, 5.8, scene_time)), 0.5)
-		return
-	var actors: Dictionary = DIALOGUE_FOCUS.get(shot, {})
-	if actors.has(speaker):
-		_frame(1.32 + 0.035 * smoothstep(0.0, 3.0, elapsed), actors[speaker])
-	else:
-		_frame(1.0 + 0.055 * smoothstep(0, 5, scene_time), 0.5)
+	if key.begins_with("post"):
+		_sun.light_energy = 0.62
+	_scenes.frame(key, speaker, cue, time, fraction, speaking)
 
 
 func frame_song(seconds: float, line: int, singing: bool) -> void:
+	_start_frame()
 	if seconds >= Sheet.LINES[-1][1]:
-		show_shot("toast")
-		_poses.hide()
-		_frame(1.0, 0.5)
+		shot = "toast"
+		_sun.light_energy = 0.96
+		_poses.toast(seconds - Sheet.LINES[-1][1])
 		return
 	if line < 0:
-		_poses.hide()
-		show_shot("pre06")
-		_frame(1.0 + 0.09 * smoothstep(0.0, Sheet.LINES[0][0], seconds), 0.12)
+		shot = "pre06"
+		_scenes.frame(shot, "", 5, seconds, 1.0, false)
 		return
-	var first := line - line % 3
 	@warning_ignore("integer_division")
-	var stanza := first / 3 + 1
-	show_shot("m%02d" % stanza)
-	_poses.show()
-	_poses.perform(shot, seconds, line, singing)
-	var start: float = Sheet.LINES[first][0]
-	var end: float = Sheet.LINES[first + 2][1]
-	var push := smoothstep(start, end, seconds)
-	if stanza % 10 == 0:
-		_frame(1.055 - 0.055 * push, 0.5)
-	elif stanza in [1, 5, 8, 16, 18, 23, 33, 34]:
-		_frame(1.0 + 0.075 * smoothstep(Sheet.LINES[first + 1][0], end, seconds), 0.5)
+	var stanza := 1 + line / 3
+	shot = "m%02d" % stanza
+	var vocalist: String = Sheet.LINES[line][2]
+	if vocalist == "All men":
+		singers.assign(["tomas", "slender", "ben"])
 	else:
-		_frame(1.0 + 0.04 * push, 0.5)
-	if not _next and stanza < 40 and seconds > end - 1.0:
-		_next = load(ART % ("m%02d" % (stanza + 1))) as Texture2D
-
-
-func _frame(zoom: float, x: float) -> void:
-	if GamePrefs.reduced_motion:
-		zoom = 1.0
-	scale = Vector2.ONE * zoom
-	position = Vector2(x, 0.29) * BakeryUI.STAGE.size * (1.0 - zoom)
-
-
-func _draw() -> void:
-	if _image:
-		draw_texture_rect(_image, BakeryUI.STAGE, false)
+		singers.append("slender" if vocalist == "Slenderman" else vocalist.to_lower())
+	if stanza >= 30:
+		_sun.light_energy = 0.96 if stanza == 40 else 0.45
+	var voice := 0.0
+	if singing:
+		for timing: Array in Sheet.WORDS[line]:
+			if seconds >= timing[0] and seconds < timing[1]:
+				var u := inverse_lerp(timing[0], timing[1], seconds)
+				voice = 0.74 if GamePrefs.reduced_motion else sin(PI * pow(u, 0.69))
+				break
+	_poses.song(stanza, singers[0], seconds, line, voice)
