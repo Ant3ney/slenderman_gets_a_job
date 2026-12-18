@@ -1,6 +1,6 @@
 # Slenderman Gets a Job
 
-A four-lane Godot rhythm game set at Morrow Street Bakery. Meet the crew on Eli Turner's first day, then return for market day in The Morning Rush. Slender Must Fall takes the third shift to an abandoned party restaurant. For the fourth, return to the bench for Take It Easy, Do It Well.
+A four-lane Godot rhythm game set at Morrow Street Bakery. Meet the crew on Eli Turner's first day, then return for market day in The Morning Rush. Slender Must Fall takes the third shift to an abandoned party restaurant. For the fourth, return to the bench for Take It Easy, Do It Well. In The Weight of a Name, Eli joins Slenderman for a quiet break outside the bakery.
 
 ## Launch
 
@@ -64,6 +64,16 @@ Choose **Play → Take It Easy, Do It Well** or **Next Shift** after Slender Mus
 Play your first note about three seconds into the instrumental. Press and fold the dough, slide the trays and check the tags. Eli's hands respond in the lower right. After three misses, the next lane lights up to help you get back in time. The crew finishes the order and sits down for tea at every score.
 
 On the difficulty screen, choose **Practice**, cycle the movement and speed buttons, then pick a difficulty. Practice runs from that section through the end at 75%, 90%, or full speed. **Restart** and **Replay Song** keep your choices. Super Easy and Easy allow 85 ms for Perfect and 170 ms for Good on this shift.
+
+## The Weight of a Name
+
+Choose **Play → The Weight of a Name** and pick a difficulty. **Next Shift** after a full run of Take It Easy, Do It Well keeps your difficulty.
+
+The first note lands 3.425 seconds into the [aria](resources/audio/weight_of_a_name.tres). Super Easy uses the two middle lanes. Easy adds the outer lanes. Both use single taps with 85 ms for Perfect and 170 ms for Good. Normal adds holds and chords. Hard follows more of the orchestral runs. On Super Hard, keep holding the long notes while you play the other lanes.
+
+The conversation advances on its own. **Next** advances one line or action. **Skip** takes you from the opening to the song or from the coda to Results. Use **CC** or **C** during the song to toggle lyrics. The full recording and closing conversation play at any score.
+
+The first forest recording starts 34 seconds into the song. Keep playing the lanes as the camera runs through the woods. The people holding the flashlights pick up the drawings automatically. **Reduced motion** keeps each shot still through the chase, the fire and the sunrise.
 
 ## Music mix
 

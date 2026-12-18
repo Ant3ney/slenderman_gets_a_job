@@ -41,13 +41,14 @@ func _practice() -> void:
 
 
 func _shifts() -> void:
-	_centered_title("Choose a Shift", 42)
-	primary = _shift_choice("Eli’s First Day", recording.title, &"first_shift", 180)
-	var rush := _shift_choice("The Morning Rush", "Knead and Shape", &"morning_rush", 276)
-	var tribunal := _shift_choice("Slender Must Fall", "", &"slender_must_fall", 372)
-	var tea := _shift_choice("Take It Easy, Do It Well", "", &"take_it_easy", 468)
-	var back := action("Main Menu", Rect2(530, 597, 220, 53), &"main_menu")
-	BakeryUI.link_vertical([primary, rush, tribunal, tea, back])
+	_centered_title("Choose a Shift", 17)
+	primary = _shift_choice("Eli’s First Day", recording.title, &"first_shift", 144)
+	var rush := _shift_choice("The Morning Rush", "Knead and Shape", &"morning_rush", 231)
+	var tribunal := _shift_choice("Slender Must Fall", "", &"slender_must_fall", 318)
+	var tea := _shift_choice("Take It Easy, Do It Well", "", &"take_it_easy", 405)
+	var passage := _shift_choice("The Weight of a Name", "", &"weight_of_a_name", 492)
+	var back := action("Main Menu", Rect2(530, 609, 220, 53), &"main_menu")
+	BakeryUI.link_vertical([primary, rush, tribunal, tea, passage, back])
 
 
 func _shift_choice(title: String, song: String, destination: StringName, y: int) -> Button:
@@ -60,20 +61,21 @@ func _shift_choice(title: String, song: String, destination: StringName, y: int)
 
 
 func _credits() -> void:
-	_centered_title("Credits", 52, 66)
-	_credit_row(166, "Game design", "Slenderman Gets a Job Ultra Game Design Document")
-	_credit_row(221, "Music", "%s · %s" % [recording.title, recording.credits])
-	_credit_row(276, "", "Knead and Shape · Supplied recording")
-	_credit_row(331, "", "Slender Must Fall · Supplied recording")
-	_credit_row(386, "", "Take It Easy, Do It Well · Supplied recording")
-	_credit_row(441, "Visual assets", "Bakery, headphone, and scare artwork by OpenAI ImageGen")
-	_credit_row(496, "Sound effects", "Scary ambience and radio static by ElevenLabs (elevenlabs.io)")
-	_credit_row(551, "Special thanks", "The Godot Engine community")
+	_centered_title("Credits", 12, 66)
+	_credit_row(123, "Game design", "Slenderman Gets a Job Ultra Game Design Document")
+	_credit_row(178, "Music", "%s · %s" % [recording.title, recording.credits])
+	_credit_row(233, "", "Knead and Shape · Supplied recording")
+	_credit_row(288, "", "Slender Must Fall · Supplied recording")
+	_credit_row(343, "", "Take It Easy, Do It Well · Supplied recording")
+	_credit_row(398, "", "The Weight of a Name · Supplied recording")
+	_credit_row(453, "Visual assets", "Bakery, headphone, and scare artwork by OpenAI ImageGen")
+	_credit_row(508, "Sound effects", "Scary ambience and radio static by ElevenLabs (elevenlabs.io)")
+	_credit_row(563, "Special thanks", "The Godot Engine community")
 	BakeryUI.label(
 		self, "Cinzel Decorative, Cormorant Garamond, and Source Sans 3 · SIL Open Font License",
-		Rect2(154, 605, 972, 32), 18, &"Quiet", true
+		Rect2(154, 617, 972, 32), 18, &"Quiet", true
 	)
-	primary = action("Main Menu", Rect2(537, 644, 206, 50), &"main_menu")
+	primary = action("Main Menu", Rect2(537, 656, 206, 50), &"main_menu")
 
 
 func _credit_row(y: int, role: String, name_or_note: String) -> void:

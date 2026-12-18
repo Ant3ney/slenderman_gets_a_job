@@ -1,0 +1,172 @@
+{
+  "provider": "ElevenLabs",
+  "model_id": "eleven_v4",
+  "flow_id": "FM0FuX1KTGF9JekWej1E",
+  "takes_per_line": 2,
+  "total_credits": 1454.8545,
+  "format": "MP3, 44.1 kHz, mono, 128 kbps",
+  "voices": {
+    "Eli": {
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o"
+    },
+    "Slenderman": {
+      "voice": "Brian",
+      "voice_id": "nPczCjzI2devNBz1zQrb"
+    }
+  },
+  "clips": [
+    {
+      "file": "00_eli.mp3",
+      "generation_id": "OsomMliTAk2vixWFoHcG"
+    },
+    {
+      "file": "01_slenderman.mp3",
+      "generation_id": "JrxtDUK9MBAx9ZzsETEJ"
+    },
+    {
+      "file": "02_eli.mp3",
+      "generation_id": "nhp057gwI6VLIwlDPlPe"
+    },
+    {
+      "file": "03_slenderman.mp3",
+      "generation_id": "nxT6grOJxu0L1OnsecmV"
+    },
+    {
+      "file": "04_eli.mp3",
+      "generation_id": "7R6Wg49dK5TPm52aAYxy"
+    },
+    {
+      "file": "05_slenderman.mp3",
+      "generation_id": "o3B34GIE6jnfFjo4RfNF"
+    },
+    {
+      "file": "06_eli.mp3",
+      "generation_id": "3keILemqbRjc2dtmgOvo"
+    },
+    {
+      "file": "07_slenderman.mp3",
+      "generation_id": "3nh0CBSpzBOIHxHoElr8"
+    },
+    {
+      "file": "08_eli.mp3",
+      "generation_id": "xvEq3zWmBr3TGcab4EvF"
+    },
+    {
+      "file": "09_slenderman.mp3",
+      "generation_id": "OG9DDjBFkzLcKKRMShWD"
+    },
+    {
+      "file": "10_eli.mp3",
+      "generation_id": "mTTwCinIZ09IRpMUNhGn"
+    },
+    {
+      "file": "11_eli.mp3",
+      "generation_id": "o1m7FccbJKgSlLDHB7PH"
+    },
+    {
+      "file": "12_slenderman.mp3",
+      "generation_id": "Ka9o92xT6keXlExFDN3p"
+    },
+    {
+      "file": "13_slenderman.mp3",
+      "generation_id": "weZDhT4ygt1oT57PNk9I"
+    },
+    {
+      "file": "14_eli.mp3",
+      "generation_id": "RFn3zIdo0J1kgTgqIDxh"
+    },
+    {
+      "file": "15_slenderman.mp3",
+      "generation_id": "dEaopuX764YsHxFurRkN"
+    },
+    {
+      "file": "16_slenderman.mp3",
+      "generation_id": "8ZnM1dj4kHjZSDCioCFQ"
+    },
+    {
+      "file": "17_eli.mp3",
+      "generation_id": "HynyQ4gAssxKdhKVtVSC"
+    },
+    {
+      "file": "18_slenderman.mp3",
+      "generation_id": "cCGQTAkAkr72PoD0VUSH"
+    },
+    {
+      "file": "19_slenderman.mp3",
+      "generation_id": "rBAEgPtLdOnvAPybLREe"
+    },
+    {
+      "file": "20_eli.mp3",
+      "generation_id": "GKl0w526AoCheG5mAhUz"
+    },
+    {
+      "file": "21_slenderman.mp3",
+      "generation_id": "oE4FSV0iZ5fxiSDSN82Y"
+    },
+    {
+      "file": "22_slenderman.mp3",
+      "generation_id": "z9Up9vGxshzoGOqkNVNO"
+    },
+    {
+      "file": "23_eli.mp3",
+      "generation_id": "sZwVppIqYeXhOPqII8X8"
+    },
+    {
+      "file": "24_slenderman.mp3",
+      "generation_id": "14SNW4ejdEYMZWSTcSA4"
+    },
+    {
+      "file": "25_eli.mp3",
+      "generation_id": "rOnJkga4NSW6sefHNv2H"
+    },
+    {
+      "file": "26_slenderman.mp3",
+      "generation_id": "M8HRjY38ucJ1PiICwBWd"
+    },
+    {
+      "file": "27_slenderman.mp3",
+      "generation_id": "VjucM6vXUEyr1oRmiteF"
+    },
+    {
+      "file": "28_eli.mp3",
+      "generation_id": "hdP4bpi8oIBIVVWKjk8L"
+    },
+    {
+      "file": "29_slenderman.mp3",
+      "generation_id": "lc8Kw8tgrLqir4b0FGHo"
+    },
+    {
+      "file": "30_eli.mp3",
+      "generation_id": "UPNrto1QWYOi778Zfd3R"
+    },
+    {
+      "file": "31_slenderman.mp3",
+      "generation_id": "6DCxSR8EEwRxdzi5zFbm"
+    },
+    {
+      "file": "32_eli.mp3",
+      "generation_id": "WsPg11TU4VmDLSjx60F2"
+    },
+    {
+      "file": "33_slenderman.mp3",
+      "generation_id": "OatBsLyBgNHdZpXmv5w8"
+    },
+    {
+      "file": "34_slenderman.mp3",
+      "generation_id": "klUGW1j4qI3inXnFaCNj"
+    },
+    {
+      "file": "35_eli.mp3",
+      "generation_id": "zHSSNUGJ83CgvyW8v9eY"
+    },
+    {
+      "file": "36_eli.mp3",
+      "generation_id": "cc0eUpDaHfSBTsvqskMc"
+    },
+    {
+      "file": "37_slenderman.mp3",
+      "generation_id": "huI7DpHcOJdadqR9pxfF"
+    }
+  ]
+}

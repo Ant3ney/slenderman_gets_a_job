@@ -35,6 +35,7 @@ func _ready() -> void:
 	_check_slender_must_fall()
 	preload("res://tests/tea_charts.gd").check(_expect)
 	_check_tea_shift()
+	preload("res://tests/passage.gd").check(self, _expect)
 	_check_solo_and_choir()
 	_check_chart_during_cutaway()
 	_check_windows_and_chords()

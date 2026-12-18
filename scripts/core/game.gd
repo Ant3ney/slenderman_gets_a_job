@@ -10,6 +10,7 @@ const NEXT_SHIFT: Dictionary[StringName, StringName] = {
 	&"first_shift": &"morning_rush",
 	&"morning_rush": &"slender_must_fall",
 	&"slender_must_fall": &"take_it_easy",
+	&"take_it_easy": &"weight_of_a_name",
 }
 const SCREENS := {
 	&"headphones": preload("res://scenes/startup/headphones.tscn"),
@@ -23,6 +24,7 @@ const SCREENS := {
 	&"morning_rush": BAKERY_GAMEPLAY,
 	&"slender_must_fall": preload("res://scenes/gameplay/slender_must_fall.tscn"),
 	&"take_it_easy": preload("res://scenes/gameplay/take_it_easy.tscn"),
+	&"weight_of_a_name": preload("res://scenes/gameplay/weight_of_a_name.tscn"),
 	&"results": preload("res://scenes/menus/results.tscn"),
 	&"exit": preload("res://scenes/menus/exit.tscn"),
 }
@@ -79,6 +81,8 @@ func _mount(packed: PackedScene, layer: Control) -> StageScreen:
 				if _practice:
 					instance.practice_movement = _movement
 					instance.playback_rate = _speed
+			&"weight_of_a_name":
+				instance.chart_path = RhythmDifficulty.WEIGHT_OF_A_NAME_CHARTS[_difficulty]
 			&"first_shift":
 				if _difficulty != RhythmDifficulty.Level.NORMAL:
 					instance.chart_path = RhythmDifficulty.CHARTS[_difficulty]
@@ -90,6 +94,8 @@ func _mount(packed: PackedScene, layer: Control) -> StageScreen:
 		elif _shift == &"take_it_easy":
 			instance.shift_title = "Take It Easy, Do It Well"
 			instance.offer_rehearsal = true
+		elif _shift == &"weight_of_a_name":
+			instance.shift_title = "The Weight of a Name"
 		instance.selected.connect(_select_difficulty)
 	elif instance is Playbill and instance.page == Playbill.Page.RESULTS:
 		instance.performance = _result
@@ -157,7 +163,7 @@ func _route(destination: StringName) -> void:
 				(_screen as RhythmGameController).stop_gameplay()
 			GamePrefs.flush()
 			get_tree().quit()
-		&"first_shift", &"morning_rush", &"slender_must_fall", &"take_it_easy":
+		&"first_shift", &"morning_rush", &"slender_must_fall", &"take_it_easy", &"weight_of_a_name":
 			_shift = destination
 			_switch(SCREENS[&"difficulty"])
 		&"gameplay", &"practice_play", &"rehearse", &"replay", &"next_shift":
