@@ -21,8 +21,12 @@ func _ready() -> void:
 			continue
 		_tree(grove, Vector3(x, 0, z), _rng.randf_range(3.6, 10.8))
 		grove.oval(Vector3(x, -0.03, z), Vector3(1.28, 0.29, 0.99), SNOW, 6)
-	_tree(grove, Vector3(-2.27, 0, -0.53), 8.5)
-	_tree(grove, Vector3(2.84, 0, 1.29), 8.6)
+	_birch(grove, Vector3(-2.42, 0, -0.62), 1.26)
+	_birch(grove, Vector3(2.98, 0, 0.29), 1.4)
+	for i in 14:
+		var edge := -1.0 if i % 2 else 1.0
+		_birch(grove, Vector3(edge * (2.38 + sin(i * 8.0)) + 0.23 * i, 0, -2.7 - i),
+			0.71 + 0.24 * sin(i))
 	for i in 24:
 		var x := sin(i * 0.31) * 0.33 + 0.21 * i
 		for side: float in [-1.0, 1.0]:
@@ -31,21 +35,41 @@ func _ready() -> void:
 	grove.lathe(Vector3(-1.67, 0, -0.27), [
 		Vector3(0, 0.52, 0.58), Vector3(0.56, 0.44, 0.45)], 8, BARK, Kit.WOOD)
 	for i in 9:
-		_house(grove, Vector3(2.8 + 3.35 * (i - 4), 0, -12.5 - 1.27 * absf(i - 4)))
+		_house(grove, Vector3(2.8 + 3.35 * (i - 4), -0.19, -17.5 - 1.27 * absf(i - 4)))
+	for i in 9:
+		var post := Vector3(1.59 + 0.22 * i, 0.45, -1.94 - 1.38 * i)
+		grove.box(post, Vector3(0.116, 0.91, 0.118), BARK, Kit.WOOD)
+		grove.oval(post + Vector3.UP * 0.46, Vector3(0.13, 0.054, 0.12), SNOW, 5)
+		for y in [-0.17, 0.24]:
+			grove.box(post + Vector3(0.11, y, -0.69), Vector3(0.085, 0.094, 1.42),
+				BARK, Kit.WOOD, Vector3(0, -0.158, 0))
 	for i in 32:
 		var x := 3.75 * (i - 16)
 		grove.lathe(Vector3(x, -1, -25 - _rng.randf_range(0, 6)), [
-			Vector3(0, 7, 6), Vector3(_rng.randf_range(5, 12), 0.22, 0.11)],
+			Vector3(0, 7, 6), Vector3(_rng.randf_range(3, 7), 0.22, 0.11)],
 			6, Color("#736d89"), Kit.STONE)
 	grove.build(self)
 	var shutter := Kit.new()
 	shutter.box(Vector3(-0.53, 0, 0), Vector3(1.04, 1.12, 0.081), BARK, Kit.WOOD)
-	_shutter = shutter.build(self, Vector3(3.31, 1.48, -12.33))
+	_shutter = shutter.build(self, Vector3(3.31, 1.29, -17.33))
 	var flakes := Kit.new()
 	for i in 180:
 		flakes.oval(Vector3(_rng.randf_range(-8, 8), _rng.randf_range(0, 12),
 			_rng.randf_range(-11, 2.5)), Vector3.ONE * _rng.randf_range(0.007, 0.022), SNOW, 4)
 	_flakes = flakes.build(self)
+
+
+func _birch(grove: Kit, foot: Vector3, size: float) -> void:
+	var bark := Color("#443747")
+	grove.lathe(foot, [Vector3(0, 0.17, 0.163) * size, Vector3(4.63, 0.03, 0.035) * size], 6, bark)
+	for j in 6:
+		var side := 1.0 if j % 2 else -1.0
+		var height := (1.61 + 0.39 * j) * size
+		var branch := foot + Vector3.UP * height
+		grove.lathe(branch, [Vector3(0, 0.084, 0.087) * size, Vector3(1.37, 0.018, 0.02) * size],
+			5, bark, Kit.PLAIN, Vector3(0.23 * sin(j), 0, side * 0.94))
+		grove.box(branch + Vector3(-0.64 * side, 0.78, 0) * size,
+			Vector3(0.044, 0.68, 0.045) * size, bark, Kit.PLAIN, Vector3(0.1, 0, side * 0.28))
 
 
 func _tree(grove: Kit, foot: Vector3, height: float) -> void:
@@ -75,5 +99,5 @@ func _house(grove: Kit, at: Vector3) -> void:
 
 func frame(shot: String, t: float) -> void:
 	_shutter.rotation.y = -1.8 * (1.0 - smoothstep(3.6, 5.0, t)) if shot == "s06" else 0.0
-	_flakes.visible = shot == "s08"
+	_flakes.visible = shot != "s06"
 	_flakes.position = Vector3(0.53 * sin(1.4 * t), -0.6 * t, 0)

@@ -1,0 +1,108 @@
+{
+  "master": {
+    "file": "res://assets/audio/music/night.mp3",
+    "source": "mortif_01 (1).mp3",
+    "sha256": "5467e7561820ecce3cb498b5e42f1e7091e446af20c9d02919b9997bee73bd5e",
+    "timing": "res://scripts/gameplay/night/cue_sheet.gd"
+  },
+  "provider": "ElevenLabs",
+  "model_id": "eleven_v4",
+  "flow_id": "4WUZAUHOStCrKjIrEGPA",
+  "voices": {
+    "Freddy": {
+      "voice": "Joe",
+      "voice_id": "RsWhJadjwfxA0DsrtYJe"
+    },
+    "Accuser": {
+      "voice": "Chris",
+      "voice_id": "iP95p4xoKVk53GoZ742B"
+    }
+  },
+  "dialogue": [
+    {
+      "q": -4,
+      "name": "Freddy",
+      "file": "pre04_freddy.mp3",
+      "generation": "sbS1keEpMJom5d1zHyED",
+      "prompt": "[softly, politely] Forgive me, sir."
+    },
+    {
+      "q": -5,
+      "name": "Freddy",
+      "file": "pre05_freddy.mp3",
+      "generation": "A6JntTU25iXALwmfLHP9",
+      "prompt": "[gently] I hope I'm not troubling you."
+    },
+    {
+      "q": -6,
+      "name": "Accuser",
+      "file": "pre06_accuser.mp3",
+      "generation": "CEDSHAu1lf9r4Tw7P8ky",
+      "prompt": "[wearily] I'd rather be alone."
+    },
+    {
+      "q": -7,
+      "name": "Freddy",
+      "file": "pre07_freddy.mp3",
+      "generation": "ZvbcxGKzIYCzFIYkFBP6",
+      "prompt": "[softly] Of course. I only wished to express my sympathy."
+    },
+    {
+      "q": -8,
+      "name": "Accuser",
+      "file": "pre08_accuser.mp3",
+      "generation": "3cFkAYNOrAM1NlmMn42x",
+      "prompt": "[wary] Sympathy?"
+    },
+    {
+      "q": -9,
+      "name": "Freddy",
+      "file": "pre09_freddy.mp3",
+      "generation": "aGq8AB3udUgR59djP58c",
+      "prompt": "[quietly] For what you've suffered."
+    },
+    {
+      "q": -11,
+      "name": "Accuser",
+      "file": "pre11_accuser.mp3",
+      "generation": "cpepjnXuu9hLyEHm5UYm",
+      "prompt": "[suspicious] You know him?"
+    },
+    {
+      "q": -12,
+      "name": "Freddy",
+      "file": "pre12_freddy.mp3",
+      "generation": "LihK2uyrJd2qD8RQVXRq",
+      "prompt": "[quietly, assured] Quite well."
+    },
+    {
+      "q": 16,
+      "name": "Accuser",
+      "file": "post16_accuser.mp3",
+      "generation": "OopQI3gS3tGevvnQ1NYA",
+      "prompt": "[shaken, under his breath] What have I done?"
+    },
+    {
+      "q": 18,
+      "name": "Accuser",
+      "file": "post18_accuser.mp3",
+      "generation": "lk43VUjhmCGmPnfmZKLz",
+      "prompt": "[ashamed, quietly] I knew it was wrong."
+    }
+  ],
+  "effects": [
+    {
+      "file": "wind.mp3",
+      "model_id": "eleven_text_to_sound_v2",
+      "prompt": "Quiet exterior at night in a small old town. Soft intermittent breeze rustling short dry grass in a sheltered brick passage. Faint distant cricket chirps far away. Continuous low airy stereo room tone, intimate and subtle, seamless. No music, voices, traffic or footsteps.",
+      "generation": "dcEqXECfHvVnSvrbad3R"
+    },
+    {
+      "file": "step.mp3",
+      "model_id": "eleven_text_to_sound_v2",
+      "prompt": "One single ordinary worn leather shoe stepping gently down on a grassy dirt path. A soft low thump with a little dry rustle of grass on the attack, under half a second. Isolated close dry film foley on silence, no echo, no extra steps.",
+      "generation": "L0wayUAX8AFXCMmt1XnA"
+    }
+  ],
+  "credits_including_alternates": 434.2899
+}

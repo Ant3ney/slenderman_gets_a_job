@@ -3,6 +3,7 @@ extends RefCounted
 # Each entry is a shot with its lyric onsets and releases in decoded master seconds.
 # Negative times are the separately timed bakery opening. The last shot runs to EOF.
 const LEAD_WAKES_SECONDS := 15.520
+const FINAL_CHORD := 228.070
 
 const SHOTS := [
 	{
@@ -294,7 +295,7 @@ const SHOTS := [
 	{
 		"shot_id": 30, "section": "Finale 3", "speaker": "Freddy and company",
 		"camera_preset": "Final tableau", "cast_states": "Full company", "lighting_preset": "Crimson",
-		"visual_event": "Lock on the title", "notes": "Hold through the sustained final word.",
+		"visual_event": "Lock the camera on the title", "notes": "Kick on the held word and return to the title pose.",
 		"lines": [
 			[4, 203.245, 203.770, "NO BEAST"],
 			[5, 204.570, 205.725, "SHALL BOW"],
@@ -303,8 +304,8 @@ const SHOTS := [
 	},
 	{
 		"shot_id": 31, "section": "Release", "start": 218.035, "speaker": "",
-		"camera_preset": "Retreat", "cast_states": "Company holds", "lighting_preset": "Embers",
-		"visual_event": "Leave the threat unresolved", "notes": "Transport finished controls the exit.",
+		"camera_preset": "Retreat", "cast_states": "Company encore", "lighting_preset": "Gold to embers",
+		"visual_event": "Land on the final chord", "notes": "Transport finished controls the exit.",
 	},
 ]
 

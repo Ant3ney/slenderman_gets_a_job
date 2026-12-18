@@ -11,6 +11,8 @@ const STONE := Color("#724e48")
 const LIGHT := Color("#ffe2ac")
 
 var stock: Node3D
+var right_wall: Node3D
+var sack: Node3D
 var _flames: Array[Node3D] = []
 var _embers := OmniLight3D.new()
 var _random := RandomNumberGenerator.new()
@@ -73,7 +75,8 @@ func _table(bench: Node3D, dressing: Node3D) -> void:
 		Vector3(0.093, 0.271, 0.216)], 12, BRASS, Kit.STONE)
 	scale_kit.build(dressing, Vector3(-2.119, 0.91, 0.693))
 	Goods.make(dressing, "bowl").position = Vector3(-1.654, 0.91, 0.757)
-	Goods.make(dressing, "sack").position = Vector3(2.231, 0.91, 0.479)
+	sack = Goods.make(dressing, "sack")
+	sack.position = Vector3(2.231, 0.91, 0.479)
 	Goods.make(dressing, "towel").position = Vector3(1.929, 0.91, 1.02)
 
 
@@ -82,17 +85,20 @@ func _shell(k: Kit) -> void:
 		k.box(Vector3(0, -0.076, -3.89 + 0.381 * i), Vector3(11.39, 0.15, 0.378),
 			WOOD.darkened(_random.randf() * 0.28), Kit.WOOD)
 	k.box(Vector3(0, 2.7, -4.021), Vector3(11.6, 5.4, 0.222), PLASTER, Kit.STONE)
-	k.box(Vector3(5.72, 2.7, 0), Vector3(0.194, 5.4, 8.7), PLASTER, Kit.STONE)
+	var side := Kit.new()
+	side.box(Vector3(5.72, 2.7, 0), Vector3(0.194, 5.4, 8.7), PLASTER, Kit.STONE)
 	for x in [-5.49, -4.52, -2.67, 1.528, 4.599, 5.49]:
 		k.box(Vector3(x, 2.43, -3.84), Vector3(0.186, 4.86, 0.231), BEAM, Kit.WOOD)
 	for y in [0.16, 0.82, 3.639, 4.34]:
 		k.box(Vector3(0, y, -3.834), Vector3(11.25, 0.159, 0.195), BEAM, Kit.WOOD)
 	for x in [-5.49, 5.49]:
+		var frame := side if x > 0 else k
 		for z in [-3.278, -1.494, 0.825, 3.03]:
-			k.box(Vector3(x, 2.336, z), Vector3(0.217, 4.671, 0.191), BEAM, Kit.WOOD)
-			k.box(Vector3(x * 0.898, 3.92, z), Vector3(0.188, 1.674, 0.164),
+			frame.box(Vector3(x, 2.336, z), Vector3(0.217, 4.671, 0.191), BEAM, Kit.WOOD)
+			frame.box(Vector3(x * 0.898, 3.92, z), Vector3(0.188, 1.674, 0.164),
 				BEAM, Kit.WOOD, Vector3(0, 0, signf(x) * 0.784))
 			k.box(Vector3(0, 4.463, z), Vector3(11.4, 0.211, 0.205), BEAM, Kit.WOOD)
+	right_wall = side.build(self)
 	for y in [0.88, 3.58]:
 		k.box(Vector3(-3.845, y, -3.473), Vector3(3.485, 0.18, 0.386), BEAM, Kit.WOOD)
 	for i in 6:

@@ -6,6 +6,7 @@ signal pause_requested
 const FEEDBACK_TIME := 0.62
 
 var compact_readouts := false
+var duet := false
 
 var _scores: ScoreManager
 var _readouts := Control.new()
@@ -43,10 +44,12 @@ func setup(title: String, duration: float, practice: bool, scores: ScoreManager)
 	BakeryUI.place(self, _pause, Rect2(1127, 31, 119, 52))
 	_pause.pressed.connect(func() -> void: pause_requested.emit())
 
-	_feedback = BakeryUI.label(_readouts, "", Rect2(48, 570, 220, 62), 58, &"Heading", true)
+	_feedback = BakeryUI.label(_readouts, "", Rect2(48, 570, 220, 62), 38 if duet else 58, &"Heading", true)
 	_feedback.add_theme_constant_override(&"outline_size", 5)
 	_feedback.add_theme_color_override(&"font_outline_color", Color("#0a141ae8"))
 	_notice = BakeryUI.label(self, "", Rect2(820, 94, 424, 72), 20, &"Quiet")
+	if duet:
+		_notice.position.x = 727
 	_notice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_notice.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 
@@ -97,8 +100,22 @@ func frame(time: float, duration: float) -> void:
 		_feedback.modulate.a = clampf((_feedback_until - time) * 7.0, 0.0, 1.0)
 
 
+func clear_feedback() -> void:
+	_feedback_until = 0.0
+	_feedback.hide()
+
+
+func count_in(remaining: int) -> void:
+	_feedback.text = str(remaining)
+	_feedback.add_theme_color_override(&"font_color", BakeryUI.IVORY)
+	_feedback.modulate.a = 1.0
+	_feedback.show()
+
+
 func judgment(rating: ScoreManager.Judgment, time: float) -> void:
 	_feedback.text = "Perfect" if rating == ScoreManager.Judgment.PERFECT else "Good"
+	if duet:
+		_feedback.text = ["On Beat", "Close", "Miss"][rating]
 	var color := Color("#ffe1a0") if rating == ScoreManager.Judgment.PERFECT else BakeryUI.IVORY
 	_feedback.add_theme_color_override(&"font_color", color)
 	_feedback_until = time + FEEDBACK_TIME
@@ -121,8 +138,7 @@ func set_paused(paused: bool) -> void:
 
 func reset() -> void:
 	_last_second = -1
-	_feedback_until = 0.0
-	_feedback.hide()
+	clear_feedback()
 
 
 func _update_score() -> void:

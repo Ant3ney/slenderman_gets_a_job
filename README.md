@@ -1,6 +1,6 @@
 # Slenderman Gets a Job
 
-A four-lane Godot rhythm game set at Morrow Street Bakery. Meet the crew on Eli Turner's first day, then return for market day in The Morning Rush. Slender Must Fall takes the third shift to an abandoned party restaurant. For the fourth, return to the bench for Take It Easy, Do It Well. In The Weight of a Name, Eli joins Slenderman for a quiet break outside the bakery.
+A four-lane Godot rhythm game set at Morrow Street Bakery. Meet the crew on Eli Turner's first day, then return for market day in The Morning Rush. Slender Must Fall takes the third shift to an abandoned party restaurant. For the fourth, return to the bench for Take It Easy, Do It Well. In The Weight of a Name, Eli joins Slenderman for a quiet break outside the bakery. In The Confrontation, a customer recognizes Slenderman at the counter. Let the Night Unfold follows him outside into the passage. In Freddy’s Creed, Freddy leads the monsters in a waltz through town. In We March Until It’s Done, the officer and his men arrive to get the townspeople home.
 
 ## Launch
 
@@ -75,6 +75,56 @@ The conversation advances on its own. **Next** advances one line or action. **Sk
 
 The first forest recording starts 34 seconds into the song. Keep playing the lanes as the camera runs through the woods. The people holding the flashlights pick up the drawings automatically. **Reduced motion** keeps each shot still through the chase, the fire and the sunrise.
 
+## The Confrontation
+
+Choose **Play → The Confrontation** or **Next Shift** after The Weight of a Name. Check the last batch with **K**, then slide the rabbit roll to Ruth with **J**. After the bell, steady the tray with **D**, slide it onto the ledge with **J**, then check the counter with **K**. The prompts follow your bindings. **Assist** appears after six seconds if you need it.
+
+Follow the Accuser on the left pair of lanes and Slenderman on the right. Super Easy uses one key per voice. Easy uses all four lanes. Normal adds paired taps, Hard adds faster runs, and Super Hard combines rapid exchanges and two-hand chords. Your timing affects your score. The apology and closing scene play at any score. Look toward the door with **Check** or wait four seconds, then choose **Continue**.
+
+Choose **Practice** on the difficulty screen to start at Recognition, Testimony, Provocation or Apology. Try the last exchange at 75%, 90% or full speed. **Reduced motion** steadies the camera. **Reduced effects** softens the storm.
+
+Run the [duet checks](tests/confrontation.gd) from the project folder.
+
+    godot --headless --path . res://tests/confrontation.tscn
+
+## Let the Night Unfold
+
+Choose **Play → Let the Night Unfold** or **Next Shift** after The Confrontation. Press **J** to walk to the lantern, **K** to turn toward Freddy and **J** to leave at the end. You can also tap the prompt, confirm with a controller or wait. The prompts follow your bindings.
+
+Watch the three dots for the first two bars. Freddy sings first on **J** and **K**. The Accuser answers on **D** and **F**. Super Easy uses one key per singer. Easy adds offbeats. From Normal up, the other hand joins in on orchestral accents. Play both notes together when they line up. Hard and Super Hard add short sixteenth-note runs as the crowd closes in.
+
+**C** or **CC** toggles the lyrics. All five difficulties play the full recording. Timing changes your score while the monsters follow the music.
+
+Choose **Practice** for Passage, The warning, Refusal, One word or Confession at 75%, 90% or full speed. **Reduced motion** steadies the camera and quiets the crowd. **Reduced effects** removes focus blur and the moving light on the monsters.
+
+Run the [alley checks](tests/night.gd) from the project folder.
+
+    godot --headless --path . res://tests/night.tscn
+
+## Freddy’s Creed
+
+Choose **Play → Freddy’s Creed** or **Next Shift** after Let the Night Unfold. The opening ends with a reminder of your lane bindings. Press Ready or wait for the music. The first tap comes with Freddy’s whisper about 12 seconds in.
+
+Use **D F J K**, your remapped keys, the controller or the touch lanes. Tap both notes together when they line up. **C** or **CC** toggles lyrics. All five difficulties include both halves of the 6:10 recording. Your timing changes your score. The company finishes the number even if you miss every note.
+
+**Practice** offers eight starts at 75%, 90% or full speed. Pick Reprise for the second half or One name for the final two verses. **Reduced motion** steadies the camera. **Reduced effects** removes the gold flare and dims the flames.
+
+Run the [town checks](tests/creed.gd) from the project folder.
+
+    godot --headless --path . res://tests/creed.tscn
+
+## We March Until It’s Done
+
+Choose **Play → We March Until It’s Done** or **Next Shift** after Freddy’s Creed. The drums give you the first taps before the officer sings. Follow the calls and replies with **D F J K**, your remapped keys, a controller or the touch lanes. Hold long notes to the end of their tails. Press **C** or tap **CC** to toggle lyrics.
+
+All five difficulties cover the entire 4:42 song. Your timing changes your score. The rescue and the morning scene play even if you miss every note.
+
+In **Practice**, choose **Arrival**, **Clearing town**, **The officer** or **Dawn** at 75%, 90% or full speed. Arrival starts with the drums. The later sections give you three seconds of music before scoring begins. Pause and resume for a count-in.
+
+Run the [march checks](tests/march.gd) from the project folder.
+
+    godot --headless --path . res://tests/march.tscn
+
 ## Music mix
 
 The first two songs play from separate vocal and instrumental stems. By default, the mix stays clean through three net misses. The fourth starts lowering the vocal. Further misses add distortion and bring up the static and eerie ambience. Hits offset misses and restore the mix.
@@ -95,7 +145,7 @@ Check chart timing against the replacement audio before exporting. The [song clo
 
 ## Art and branding
 
-The title, menus and secondary screens use original illustrations. All five shifts run in live 3D. The [shot images and screenplay](ai_context/presentation.md) set the composition, props and lighting for each scene. To change a performance, edit the corresponding staging script and check the result with the note lanes visible. Keep the title artwork open on the left and put the bakers’ hands above the gameplay HUD. Assign a studio image to **Studio Logo** in [LogoIntro](scenes/startup/logo_intro.tscn) to replace the temporary Anthony’s Games wordmark. The headphone image is set on [HeadphoneRecommendation](scenes/startup/headphones.tscn).
+The title, menus and secondary screens use original illustrations. All nine shifts run in live 3D. The [shot images and screenplay](ai_context/presentation.md) set the composition, props and lighting for each scene. To change a performance, edit the corresponding staging script and check the result with the note lanes visible. Keep the title artwork open on the left and put the bakers’ hands above the gameplay HUD. Assign a studio image to **Studio Logo** in [LogoIntro](scenes/startup/logo_intro.tscn) to replace the temporary Anthony’s Games wordmark. The headphone image is set on [HeadphoneRecommendation](scenes/startup/headphones.tscn).
 
 [Art inventory and generation prompts](docs/art-direction.md) records the source and role of each image. [The shared theme](resources/themes/bakery.tres) styles the menus and HUD. Font licenses are included in [assets/fonts/](assets/fonts/).
 

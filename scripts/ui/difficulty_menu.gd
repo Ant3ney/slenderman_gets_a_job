@@ -3,6 +3,8 @@ extends StageScreen
 
 signal selected(level: RhythmDifficulty.Level)
 
+const CreedTimeline := preload("res://scripts/gameplay/creed/timeline.gd")
+
 const DESCRIPTIONS: Dictionary[RhythmDifficulty.Level, String] = {
 	RhythmDifficulty.Level.SUPER_EASY: "Two keys, single notes",
 	RhythmDifficulty.Level.EASY: "More space between notes",
@@ -19,8 +21,44 @@ const TEA_DESCRIPTIONS: Dictionary[RhythmDifficulty.Level, String] = {
 	RhythmDifficulty.Level.SUPER_HARD: "Fast alternations and slide holds",
 }
 
+const DUET_DESCRIPTIONS: Dictionary[RhythmDifficulty.Level, String] = {
+	RhythmDifficulty.Level.SUPER_EASY: "One pulse key per voice",
+	RhythmDifficulty.Level.EASY: "Story · Trade phrases across four lanes",
+	RhythmDifficulty.Level.NORMAL: "Standard · Offbeats and paired taps",
+	RhythmDifficulty.Level.HARD: "Showtime · Fast runs and chords",
+	RhythmDifficulty.Level.SUPER_HARD: "Rapid runs and two-hand chords",
+}
+
+const NIGHT_DESCRIPTIONS: Dictionary[RhythmDifficulty.Level, String] = {
+	RhythmDifficulty.Level.SUPER_EASY: "One pulse key per voice",
+	RhythmDifficulty.Level.EASY: "Story · Melody and offbeats",
+	RhythmDifficulty.Level.NORMAL: "Standard · Offbeats and chords",
+	RhythmDifficulty.Level.HARD: "Showtime · Fast runs and chords",
+	RhythmDifficulty.Level.SUPER_HARD: "Sixteenth-note runs and chords",
+}
+
+const CREED_DESCRIPTIONS: Dictionary[RhythmDifficulty.Level, String] = {
+	RhythmDifficulty.Level.SUPER_EASY: "Two lanes, single taps",
+	RhythmDifficulty.Level.EASY: "Story · Follow each phrase",
+	RhythmDifficulty.Level.NORMAL: "Standard · Follow the waltz",
+	RhythmDifficulty.Level.HARD: "Showtime · Play the full melody",
+	RhythmDifficulty.Level.SUPER_HARD: "Fast runs and chords",
+}
+
+const MARCH_DESCRIPTIONS: Dictionary[RhythmDifficulty.Level, String] = {
+	RhythmDifficulty.Level.SUPER_EASY: "Single taps on the march",
+	RhythmDifficulty.Level.EASY: "Story · Follow each call and reply",
+	RhythmDifficulty.Level.NORMAL: "Standard · Keep the drum pulse",
+	RhythmDifficulty.Level.HARD: "Showtime · Offbeats and pairs",
+	RhythmDifficulty.Level.SUPER_HARD: "Dense runs and chords",
+}
+
 var shift_title := "Eli’s First Day"
 var offer_rehearsal := false
+var duet := false
+var night := false
+var creed := false
+var march := false
 var rehearsing := false
 var movement := 0
 var speed := 1.0
@@ -44,10 +82,18 @@ func _ready() -> void:
 
 
 func _add_rehearsal(choices: Array[Control], heading: Label) -> void:
-	const MOVEMENTS := ["Playful", "Mischievous", "Quiet", "Triumphant"]
+	var movements := ["Recognition", "Testimony", "Provocation", "Apology"] if duet else [
+		"Playful", "Mischievous", "Quiet", "Triumphant"
+	]
+	if night:
+		movements = ["Passage", "The warning", "Refusal", "One word", "Confession"]
+	if creed:
+		movements = CreedTimeline.SECTIONS.keys()
+	if march:
+		movements = ["Arrival", "Clearing town", "The officer", "Dawn"]
 	const SPEEDS := [1.0, 0.75, 0.9]
 	var toggle := BakeryUI.button("Practice")
-	var section := BakeryUI.button(MOVEMENTS[0])
+	var section := BakeryUI.button(movements[0])
 	var tempo := BakeryUI.button("100% speed")
 	BakeryUI.place(self, toggle, Rect2(234, 597, 162, 52))
 	BakeryUI.place(self, section, Rect2(409, 597, 214, 52))
@@ -65,8 +111,8 @@ func _add_rehearsal(choices: Array[Control], heading: Label) -> void:
 		back.focus_neighbor_left = back.get_path_to(tempo if rehearsing else toggle)
 	)
 	section.pressed.connect(func() -> void:
-		movement = (movement + 1) % MOVEMENTS.size()
-		section.text = MOVEMENTS[movement]
+		movement = (movement + 1) % movements.size()
+		section.text = movements[movement]
 	)
 	tempo.pressed.connect(func() -> void:
 		speed = SPEEDS[(SPEEDS.find(speed) + 1) % SPEEDS.size()]
@@ -86,6 +132,14 @@ func _choice(level: RhythmDifficulty.Level, y: int) -> Button:
 		control.add_theme_font_override(&"font", get_theme_font(&"font", &"MenuChoice"))
 		primary = control
 	var descriptions := TEA_DESCRIPTIONS if offer_rehearsal else DESCRIPTIONS
+	if march:
+		descriptions = MARCH_DESCRIPTIONS
+	elif creed:
+		descriptions = CREED_DESCRIPTIONS
+	elif night:
+		descriptions = NIGHT_DESCRIPTIONS
+	elif duet:
+		descriptions = DUET_DESCRIPTIONS
 	BakeryUI.label(control, descriptions[level], Rect2(299, 0, 490, 66), 26, &"Label" if recommended else &"Quiet")
 	return control
 

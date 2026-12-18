@@ -174,18 +174,18 @@ func _lesson() -> void:
 
 func _pickup() -> void:
 	_play("tomas", -1.57, 0, "count", 11, 9, 8)
-	var ben = _play("ben", -0.59, 0, "stir", 6, 7, 8)
-	_play("eli", 0.57, 0, "tray", -8, -7, 15)
-	_play("slender", 1.62, 0, "knead", -7, -7, 16)
+	var ben = _play("ben", 1.56, 0, "stir", -9, -11, 8)
+	_play("eli", 2.46, -0.12, "tray", -27, -7, 15)
+	_play("slender", 0, 0, "knead", -7, -7, 16)
 	shop.prop("book", "ledger", Vector3(-1.33, TOP, 0.76), Vector3(0, 9, 0))
 	props.put("scale", Vector3(-2.11, TOP, 0.5))
-	shop.prop("dough", "dough", Vector3(1.56, TOP, 0.51))
-	props.put("empty", Vector3(0.57, TOP, 0.58))
-	shop.prop("mix", "bowl", Vector3(-0.54, TOP, 0.5))
+	shop.prop("dough", "dough", Vector3(0, TOP, 0.51))
+	props.put("empty", Vector3(2.33, TOP, 0.58))
+	shop.prop("mix", "bowl", Vector3(1.46, TOP, 0.5))
 	var tap := Vector3(-0.09, 1.14 + absf(sin(_t * 4.2)) * 0.09, 0.49)
 	ben.hands(tap, Vector3(0.18, 1.1, 0.46))
 	props.put("spoon", ben.transform * tap + Vector3(0.065, 0, 0.036)).rotation.z = -0.18
-	shop.prop("towel", "towel", Vector3(0.12, TOP, 1.06))
+	shop.prop("towel", "towel", Vector3(0.88, TOP, 1.06))
 	_wide()
 
 
@@ -237,7 +237,7 @@ func _rest(key: String) -> void:
 			actor.hands(hand if side < 0 else rest, hand if side > 0 else rest)
 		if who == "eli" and key in ["post02", "post03"]:
 			actor.hands(Vector3(-0.14, 1.18, 0.23), Vector3(0.11, 0.86, 0.39))
-		props.put("cup_" + who, at, 0 if seat.x > 0 else PI)
+		props.tea("cup_" + who, at, 0 if seat.x > 0 else PI, _t)
 	if pouring:
 		_pour()
 	else:

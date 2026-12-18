@@ -3,6 +3,7 @@ extends Node3D
 const Kit := preload("res://scripts/gameplay/tribunal/kit.gd")
 const Costume := preload("res://scripts/gameplay/tribunal/costume.gd")
 const Masks := preload("res://scripts/gameplay/tribunal/masks.gd")
+const Dance := preload("res://scripts/gameplay/tribunal/dance.gd")
 
 
 class Limb:
@@ -30,6 +31,7 @@ class Limb:
 
 
 var role: String
+var dance := Dance.new()
 var chest := Node3D.new()
 var head := Node3D.new()
 var eyes := Node3D.new()
@@ -91,11 +93,22 @@ func _init(identity: String) -> void:
 func pose(at: Vector3, yaw: float, lean: float, turn: float, nod: float, tilt: float,
 		mouth: float, left: Vector3, right: Vector3, lift: float, step := Vector2.ZERO,
 		crouch := 0.0, powered := true, blaze := false) -> void:
-	position = at
+	position = at + Vector3.UP * dance.jump
+	crouch += dance.bend
 	rotation.y = deg_to_rad(yaw)
 	chest.position = Vector3(0, 1.028 - crouch + absf(step.x) * 0.038, 0)
 	chest.rotation = Vector3(deg_to_rad(lean), 0, deg_to_rad(tilt * 0.25))
 	head.rotation_degrees = Vector3(nod - lean, turn, tilt)
+	if dance.weight > 0.0:
+		var offset := Basis.from_euler(Vector3(0, dance.twist, dance.roll))
+		chest.position += dance.hips * dance.weight
+		chest.rotation += Vector3(0, dance.twist, dance.roll) * dance.weight
+		head.rotation_degrees += Vector3(dance.nod, -rad_to_deg(dance.twist) * 0.55, dance.tilt) * dance.weight
+		if _guitar:
+			lift = lerpf(lift, dance.strum, dance.weight)
+		else:
+			left = left.lerp(chest.position + offset * (dance.left - Vector3.UP), dance.weight)
+			right = right.lerp(chest.position + offset * (dance.right - Vector3.UP), dance.weight)
 	eyes.visible = powered
 	var gap := 0.0
 	if role in ["grunt", "bunker", "fox", "alien"]:
@@ -119,7 +132,7 @@ func pose(at: Vector3, yaw: float, lean: float, turn: float, nod: float, tilt: f
 	else:
 		jaw.rotation.x = gap + mouth * 0.572
 	if _guitar:
-		_guitar.rotation.z = 0.47 + lift * 0.249
+		_guitar.rotation = Vector3(0, chest.rotation.y, 0.47 + lift * 0.249)
 		_guitar.position = chest.transform * Vector3(-0.267, 0.168, 0.465)
 		left = _guitar.transform * Vector3(0.03, 0.049 * cos(lift * 5.0), 0.101)
 		right = _guitar.transform * Vector3(0.645 + lift * 0.097, 0.04, 0.067)
@@ -128,7 +141,10 @@ func pose(at: Vector3, yaw: float, lean: float, turn: float, nod: float, tilt: f
 		var hip := chest.position + Vector3(s * 0.191, 0, 0)
 		var foot := Vector3(s * (0.267 + crouch * 0.36), 0.121 + maxf(0, step.y * s) * 0.167,
 			s * (0.059 + step.x * 0.281))
+		if dance.weight > 0.0:
+			foot = dance.foot_target(s, foot)
 		legs[i].bend(hip, foot, Vector3(s * 0.264, 0, 1))
+		legs[i].end.rotation.x = -maxf(0, dance.kick * s) * dance.weight * 0.56
 		legs[i].end.rotation.y = 0.22 * s
 		var shoulder := chest.transform * Vector3(0.456 * s, 0.665, 0)
 		var hand := left if i == 0 else right

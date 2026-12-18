@@ -31,7 +31,37 @@ func _init(workplace: Shop) -> void:
 	shop.props["hanging"] = linen.build(shop)
 
 
+func _held_pose(seconds: float) -> float:
+	match shot:
+		"s03": return 3.7
+		"s06": return 5.7 if seconds > 4.8 else 2.0
+		"s07": return 4.2
+		"s08": return 4.1
+		"s09": return 2.76 if seconds > 2.4 else 0.9
+		"s10": return 3.45
+		"s11": return 0.57
+		"s14": return 0.43 if seconds < 1.6 else 3.27
+		"s16": return 2.91 if seconds < 3.8 else 5.56
+		"s19":
+			if seconds < 1.78: return 1.1
+			return 2.12 if seconds < 4.65 else 6.2
+		"s20": return 7.8
+		"s21": return 1.0 if seconds < 3.2 else 4.1
+		"s22": return 3.92 if seconds < 6.84 else 7.8
+		"s26":
+			if seconds < 4.78: return 3.82
+			if seconds < 6.3: return 5.4
+			return 8.36 if seconds < 11.3 else 11.9
+		"s27a": return 1.93
+		"s28a": return 0.69
+	return 2.12
+
+
 func _inside(seconds: float) -> void:
+	if shot in ["s04", "s05"]:
+		lens.follow(Camera.LESSON, BakeryScreenplay.SHOTS.find_key(shot) + t)
+	elif shot in BakeryScreenplay.SHOTS.values() and shot not in BakeryScreenplay.MEMORIES:
+		lens.follow(Camera.FIRST_DAY, BakeryScreenplay.SHOTS.find_key(shot) + t)
 	if shot in COMPANY:
 		_company()
 		return
@@ -72,7 +102,12 @@ func _reveal() -> void:
 		target.lerp(Vector3(0, 1.39, 0), settle), 32 + settle * 4.0)
 	var tap := smoothstep(0.73, 0.92, progress) if line == 8 else 0.0
 	var lead := _pose("slender", -0.71, 0.02, "knead" if t < 1.5 else "talk",
-		12, 28 * lift, 5 + 17 * lift, 0.56)
+		12, 28 * lift, 5 + 10 * lift, 0.56)
+	if t >= 1.5:
+		var courtesy := smoothstep(1.46, 2.26, t) * (1.0 - 0.58 * smoothstep(4.0, 6.0, t))
+		_players["slender"].lean(23 * courtesy, 8 * courtesy, -14 * courtesy)
+		_hand(lead, Vector3(-0.89, 1.04, 0.51), false)
+		_hand(lead, Vector3(-0.35, 1.13, 0.58).lerp(Vector3(0.2, 1.46, 0.37), courtesy), true)
 	var reaction := "surprise" if line == 5 else "listen"
 	_pose("eli", 0.76, 0.02, "talk" if speaker == "eli" and line != 5 else reaction,
 		-19, -19, 8 - lift * 31)
@@ -83,7 +118,6 @@ func _reveal() -> void:
 
 
 func _lesson() -> void:
-	_wide(34 if shot == "s13" else 32)
 	if shot == "s13":
 		_crew("ruth")
 		_pose("ruth", -2.84, -1.2, "sweep", 15, 11, 4)
@@ -97,10 +131,15 @@ func _lesson() -> void:
 		shop.prop("mishap", "sack", sack, Vector3(0, 0, -66 * lift))
 		var eli := _pose("eli", 0.72, 0.02, "pour" if t < 2.68 else "surprise", -11, -17, 9)
 		var lead := _pose("slender", -0.68, 0.02, "point", 10, 9, 13)
+		_players["slender"].lean(8 * stop, 16 * lift, -14 * lift)
+		_hand(lead, Vector3(-0.9, 1.04, 0.55), false)
+		var wipe := smoothstep(3.5, 4.05, t) - smoothstep(4.7, 5.26, t)
+		var cheek := eli.head.to_global(Vector3(0.14, 0.13, 0.24))
+		_hand(eli, Vector3(1.07, 1.13 + 0.51 * lift, 0.32).lerp(cheek, wipe), true)
 		_hand(eli, sack + Vector3(0.144, 0.21, 0), false)
 		_hand(lead, Vector3(-0.41, 1.21, 0.47).lerp(sack + Vector3(-0.104, 0.16, 0), stop), true)
 		_dough("pupil", 0.83)
-		_puff(Vector3(0.74, 1.18, 0.53), (t - 2.35) / 1.11)
+		_puff(Vector3(0.74, 1.18, 0.53), (t - 2.35) / 1.11, 1.8)
 		return
 	var lag := 0.13 if shot == "s17" else 0.6
 	var actions := ["knead", "fold", "roll", "knead"]
@@ -122,21 +161,25 @@ func _woodland() -> void:
 	shop.sun.light_color = Color("#becdef")
 	shop.sun.light_energy = 0.6
 	shop.fill.light_color = Color("#8189c7")
+	lens.follow(Camera.WINTER, BakeryScreenplay.SHOTS.find_key(shot) + t)
 	match shot:
 		"s06":
-			_pose("past", -0.9, -0.21, "rest", 31, 19, 3 + 15 * smoothstep(4, 8, t))
-			shop.aim(Vector3(-0.41, 1.67, 5.63), Vector3(0.23, 1.39, -0.51), 37)
+			var sink := smoothstep(4, 8, t)
+			var step := smoothstep(7.8, 10.0, t)
+			_pose("past", -0.91 - 0.65 * step, -0.14, "rest", 51 - 35 * step, 31 - 25 * sink, 3 + 17 * sink)
 		"s07":
 			var regret := smoothstep(0.25, 3.71, t)
 			shop.actor("past").seated = regret
-			_pose("past", -1.56, -0.14, "bow", 16, 6, 24 * regret, 0.42 * regret)
-			shop.aim(Vector3(0.22, 1.28, 5.79 - 0.91 * smoothstep(0, 9.6, t)),
-				Vector3(-0.3, 1.11, 0), 36)
+			var past := _pose("past", -1.56, -0.14, "bow", 16, 6, 19 + 12 * regret, 0.76 * regret)
+			past.hands(Vector3(-0.25, 0.99 - 0.54 * regret, 0.21 + 0.62 * regret),
+				Vector3(0.26, 0.99 - 0.51 * regret, 0.17 + 0.58 * regret))
 		"s08":
-			var step := smoothstep(0.51, 1.87, t)
-			_pose("past", -0.87 + 0.22 * t, -0.72 * t * step, "walk",
-				68 + 97 * smoothstep(0, 1.41, t), 2, 8, step)
-			shop.aim(Vector3(-0.62, 1.83, 5.38 - 0.17 * t), Vector3(0.34, 1.39, -3.4), 34)
+			var rise := smoothstep(0.0, 1.1, t)
+			var step := smoothstep(1.0, 1.87, t)
+			shop.actor("past").seated = 1.0 - rise
+			var past := _pose("past", -1.56 + 0.31 * t * step, -0.14 - 0.72 * (t - 1.0) * step,
+				"walk", 16 + 149 * smoothstep(0.6, 1.96, t), 2, 24 - 21 * rise, step)
+			past.chest.rotation.x += 0.45 * (1.0 - rise)
 
 
 func _first_job() -> void:
@@ -155,7 +198,9 @@ func _first_job() -> void:
 	shop.sun.light_color = Color("#b7bde6")
 	shop.sun.light_energy = 0.69
 	var first := shot == "s10"
-	shop.aim(Vector3(0, 1.65, 5.24 if first else 6.21), Vector3(0, 1.21, 0), 37)
+	var sweep_in := 0.0 if first else smoothstep(0.0, 3.21, t)
+	shop.aim(Vector3(-0.22 + 1.21 * sweep_in, 1.74 - 0.65 * sweep_in, 4.98 + 0.81 * sweep_in),
+		Vector3(-0.27 * sweep_in, 1.32 - sweep_in * 0.11, 0), 36 + 2 * sweep_in, -0.05 * sweep_in)
 	if first:
 		var offer := smoothstep(0.7, 4.51, t)
 		var at := Vector3(0.31 - 0.59 * offer, 0.34 + 0.055 * sin(offer * PI), 0.4)
@@ -166,13 +211,13 @@ func _first_job() -> void:
 		if offer < 0.96:
 			_hand(ruth, at + Vector3.UP * 0.61, false)
 		return
-	var sweep := sin(t * TAU / 2.28)
+	var sweep := sin(t * TAU / 2.28) * (1.38 - 0.69 * smoothstep(3.76, 5.1, t))
 	var put := smoothstep(7.14, 9.25, t)
-	var start := Vector3(sweep * 0.64, 0.005, 0.72)
+	var start := Vector3(-0.69 + sweep * 0.63, 0.005, 0.72)
 	var foot := start.lerp(Vector3(2.78, 0, -1.98), put)
 	var broom := shop.prop("first_broom", "broom", foot, Vector3(-12, 0, -16 * sweep * (1 - put)))
-	var senior := _pose("past", 0.28 * sweep + put * 2.32, -2.33 * put, "bow",
-		13 * sweep, 3, 14, 0.91 * (1 - put))
+	var senior := _pose("past", -0.65 + 0.28 * sweep + put * 2.97, -2.33 * put, "bow",
+		13 * sweep, 3, 14, (1.13 + 0.15 * absf(sweep)) * (1 - put))
 	senior.hands(senior.to_local(broom.to_global(Vector3.UP * 0.86)),
 		senior.to_local(broom.to_global(Vector3.UP * 1.17)))
 	_puff(foot, fmod(t, 1.14) * 1.42 * (1 - put))
@@ -186,14 +231,11 @@ func _company() -> void:
 	var work := shot in ["s14", "s14a", "s27"]
 	var time := t if shot != "s28a" else minf(t, 0.69)
 	t = time
+	beat = t / 0.59
 	var accent := smoothstep(0, 0.53, time)
 	var pose := "cheer" if finale else "present"
 	var energy := 1.06 if finale else 0.76
-	var side := -0.66 if shot in ["s14a", "s24a"] else 0.0
-	_wide(38 if shot == "s28a" else 35, side, 1.48 if finale else 2.03)
 	shop.sun.light_energy += (0.49 if finale else 0.21) * accent
-	if shot == "s27a":
-		shop.aim(Vector3(1.47, 1.84, 5.91), Vector3(0.26, 1.28, 0.14), 36)
 	for i in CREW.size():
 		var act := pose
 		if work:
@@ -205,15 +247,21 @@ func _company() -> void:
 			turn = 21 - 43 * smoothstep(1.4, 2.5, t)
 		if shot == "s28":
 			turn = 24 * signf(0.79 - STATIONS[i]) * smoothstep(0.72, 1.11, t)
-		var shift := 0.077 * sin(t * 5.23)
+		var shift := 0.115 * sin(PI * beat * 0.5 - i * 0.18)
 		if shot in ["s27", "s27a"]:
-			shift += [-0.21, -0.08, -0.48, -1.52, 0.52][i]
+			shift += [-0.03, -0.16, -0.08, 0.46, 0.2][i]
 		var actor := _station(i, act, turn, -8 * accent + 4 * sin(t * 5.23), energy,
 			shift, -1.72 + (i * 0.146 if shot == "s25" else 0.0))
 		if work and i == 4:
 			shop.prop("fold", "towel", actor.right.global_position)
 	var lead := _pose("slender", -0.79, 0.02, "knead" if work and not finale else pose,
 		5, 15 if face_eli else 0, -4 + 4 * sin(t * 5.23), energy)
+	if shot == "s14":
+		var call := smoothstep(0.0, 0.43, t) - smoothstep(1.75, 2.57, t)
+		_players["slender"].lean(-18 * call, 9 * call, -6 * call)
+		lead.head.rotation.z += 0.25 * call
+		_hand(lead, lead.left.global_position.lerp(Vector3(-1.42, 1.85, 0.36), call), false)
+		_hand(lead, lead.right.global_position.lerp(Vector3(0.13, 2.56, 0.17), call), true)
 	if finale:
 		_finale()
 	elif second:
@@ -230,7 +278,7 @@ func _company() -> void:
 		_hand(eli, at + Vector3.RIGHT * 0.44, false)
 	else:
 		var act := "check" if shot == "s15a" else "knead"
-		if shot == "s14" and t < 0.64:
+		if shot == "s14" and t < 1.26:
 			act = "surprise"
 		_pose("eli", 0.79, 0.02, act, -3, 22 * sin(t * 3.7), 5)
 		_dough("master", -0.79)
@@ -269,7 +317,6 @@ func _order(seconds: float) -> void:
 			at.y += 0.36 * (1.0 - place)
 			_hand(lead, at + Vector3.UP * 0.083, false)
 		shop.prop("tea_roll", "roll", at, Vector3.ZERO, 1.08)
-	shop.aim(Vector3(0.34, 2.41, 4.42), Vector3(0, 1.17, 0.21), 42)
 	match shot:
 		"s18":
 			_rolls(12)
@@ -285,7 +332,6 @@ func _order(seconds: float) -> void:
 			var full := shot == "s26"
 			var pack := clampf((t - 5.61) * 2.13, 0, 12) if full else 0.0
 			_rolls(12 if full else 11, pack)
-			shop.aim(Vector3(0.12, 3.01, 1.69), Vector3(0.08, 0.95, 0.73), 34)
 			var i := mini(floori(t * (2.52 if full else 1.27)), 11 if full else 10)
 			var at := _slot(i) + Vector3.UP * 0.18
 			if not full:
@@ -312,16 +358,18 @@ func _order(seconds: float) -> void:
 			_rolls(11)
 			var give := smoothstep(0.62, 3.51, t)
 			var place := smoothstep(4.82, 6.84, t)
-			if GamePrefs.reduced_motion and seconds >= 6.84:
-				give = 1.0
-				place = 1.0
-			var plate := TEA.lerp(Vector3(0, 1.22, 0.44), give)
+			var accept := smoothstep(3.26, 4.49, t)
+			var pause := smoothstep(1.85, 2.53, t) - smoothstep(2.57, 3.21, t)
+			var plate := TEA.lerp(Vector3(0, 1.22, 0.58), give).lerp(TEA, smoothstep(5.21, 7.5, t))
 			shop.prop("plate", "saucer", plate)
-			var roll := (plate + Vector3.UP * 0.044).lerp(_slot(11), place)
+			var roll := TEA.lerp(Vector3(0, 1.22, 0.58), give)
+			roll = (roll + Vector3.UP * 0.044).lerp(_slot(11), place)
 			roll.y += sin(PI * place) * 0.17
 			shop.prop("tea_roll", "roll", roll, Vector3.ZERO, 1.08)
-			_hand(lead, plate - Vector3.RIGHT * 0.166, true)
-			_hand(eli, roll + Vector3(0.08, 0.081, 0.0), false)
+			_players["slender"].lean(12 * give, 11 * give, -9 * give)
+			_grip(lead, plate, 0.16, 0.02)
+			_hand(eli, Vector3(0.48 - 0.16 * pause, 1.18 + 0.13 * pause, 0.38).lerp(
+				roll + Vector3(0.08, 0.081, 0.0), accept), false)
 		"s23":
 			_rolls(12)
 			_pose("slender", -0.8, 0.02, "present" if t < 6.84 else "pack", 14, 4, 23)
@@ -342,13 +390,14 @@ func _drop(seconds: float, lead: Worker, eli: Worker) -> void:
 		shop.prop("dropped", "roll", roll, Vector3(0, 145 * descend, 360 * descend), 1.08)
 	shop.prop("discard", "", PAIL)
 	_hand(eli, Vector3(0.56 + snap * 0.277, 1.017 + 0.23 * snap, 0.74), false)
-	if t >= 2.35 and t < 5.08:
-		lead.seated = 0.76
-		lead = _pose("slender", -1.16, 1.43, "bow", 37 - 110 * discard, 0, 13, 1.34 - 0.52 * lift)
+	if t >= 1.15 and t < 5.41:
+		var reach := smoothstep(1.15, 2.84, t) - smoothstep(4.65, 5.41, t)
+		lead.seated = 0.76 * reach
+		lead = _pose("slender", -0.79 - 0.37 * reach, 0.02 + 1.41 * reach,
+			"bow", 37 - 110 * discard, 0, 13, (1.34 - 0.52 * lift) * reach)
+		roll = lead.right.global_position.lerp(roll, smoothstep(2.35, 2.97, t) - smoothstep(4.64, 5, t))
 		_hand(lead, roll + Vector3.UP * 0.097, true)
-	if t < 5.08:
-		shop.aim(Vector3(0.53, 1.51, 4.98), Vector3(0.073, 0.56, 1.17), 32)
-	else:
+	if t >= 5.08:
 		_pose("eli", 0.68, 0.02, "surprise", -24, -17, 14)
 
 
@@ -401,7 +450,6 @@ func _tomorrow() -> void:
 	_pose("eli", 0.79, 0.02, "listen", -15, -12, -17)
 	shop.prop("plate", "saucer", TEA)
 	shop.prop("fold", "towel", Vector3(0.95, BENCH, 0.6))
-	_wide(32)
 
 
 func _coda() -> void:

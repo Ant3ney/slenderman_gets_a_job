@@ -17,8 +17,13 @@ var sfx := 0.65
 var muted := false
 var fullscreen := false
 var reduced_motion := false
+var reduced_effects := false
 var high_contrast := false
 var intro_seen := false
+var confrontation_complete := false
+var night_complete := false
+var creed_complete := false
+var march_complete := false
 var input_offset_ms := 0
 var visual_offset_ms := 0
 
@@ -65,6 +70,11 @@ func _read_preferences() -> void:
 	muted = bool(_config.get_value("audio", "muted", muted))
 	fullscreen = bool(_config.get_value("display", "fullscreen", fullscreen))
 	reduced_motion = bool(_config.get_value("display", "reduced_motion", reduced_motion))
+	reduced_effects = bool(_config.get_value("display", "reduced_effects", reduced_effects))
+	confrontation_complete = bool(_config.get_value("progress", "confrontation", false))
+	night_complete = bool(_config.get_value("progress", "night", false))
+	creed_complete = bool(_config.get_value("progress", "creed", false))
+	march_complete = bool(_config.get_value("progress", "march", false))
 	high_contrast = bool(_config.get_value("display", "high_contrast", high_contrast))
 	intro_seen = bool(_config.get_value("startup", "intro_seen", intro_seen))
 	input_offset_ms = _read_timing_offset("input_ms")
@@ -128,6 +138,28 @@ func set_reduced_motion(value: bool) -> void:
 	reduced_motion = value
 	accessibility_changed.emit()
 	_queue_save()
+
+
+func set_reduced_effects(value: bool) -> void:
+	reduced_effects = value
+	accessibility_changed.emit()
+	_queue_save()
+
+
+func complete_duet(shift: StringName) -> void:
+	match shift:
+		&"confrontation":
+			confrontation_complete = true
+		&"night":
+			night_complete = true
+		&"creed":
+			creed_complete = true
+		&"march":
+			march_complete = true
+		_:
+			return
+	_changed = true
+	flush()
 
 
 func set_high_contrast(value: bool) -> void:
@@ -227,6 +259,11 @@ func flush() -> void:
 	_config.set_value("audio", "muted", muted)
 	_config.set_value("display", "fullscreen", fullscreen)
 	_config.set_value("display", "reduced_motion", reduced_motion)
+	_config.set_value("display", "reduced_effects", reduced_effects)
+	_config.set_value("progress", "confrontation", confrontation_complete)
+	_config.set_value("progress", "night", night_complete)
+	_config.set_value("progress", "creed", creed_complete)
+	_config.set_value("progress", "march", march_complete)
 	_config.set_value("display", "high_contrast", high_contrast)
 	_config.set_value("startup", "intro_seen", intro_seen)
 	_config.set_value("timing", "input_ms", input_offset_ms)

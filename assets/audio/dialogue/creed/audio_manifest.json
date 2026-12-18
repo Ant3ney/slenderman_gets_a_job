@@ -1,0 +1,79 @@
+{
+  "master": {
+    "file": "res://assets/audio/music/creed.mp3",
+    "source": "Freddys-Creed-Dark-Fairytale (2).mp3",
+    "sha256": "964693ae8be1f89b5242624c6d80b964b7b2c74dc4a97d67f85e6efc4ea1ae3d",
+    "duration_seconds": 370.2,
+    "timing": "res://scripts/gameplay/creed/cue_sheet.gd",
+    "chart_revision": "creed-full-1"
+  },
+  "provider": "ElevenLabs",
+  "model_id": "eleven_v4",
+  "flow_id": "V8ljuhH2z5wbVaH3V6pu",
+  "voices": {
+    "Freddy": {
+      "name": "Joe - Deep Villain",
+      "voice_id": "RsWhJadjwfxA0DsrtYJe"
+    },
+    "Monster": {
+      "name": "Ancient Monster - Evil and Scary",
+      "voice_id": "wXvR48IpOq9HACltTmt7"
+    }
+  },
+  "dialogue": [
+    {
+      "q": 1,
+      "name": "Freddy",
+      "generation": "Vw4mCTkTqWw2e8Rwqhg2",
+      "prompt": "[softly, with warmth] My friends.",
+      "file": "pre01_freddy.mp3"
+    },
+    {
+      "q": 2,
+      "name": "Freddy",
+      "generation": "kl9DTk4Tm9eKMOOX12nJ",
+      "prompt": "[quietly] Listen to that silence.",
+      "file": "pre02_freddy.mp3"
+    },
+    {
+      "q": 3,
+      "name": "Monster",
+      "generation": "wt8CV0eWphtxNkE6etrG",
+      "prompt": "[in a low whisper] They sleep.",
+      "file": "pre03_monster.mp3"
+    },
+    {
+      "q": 4,
+      "name": "Freddy",
+      "generation": "cbGSoEnPZZ8R4BQWOZpw",
+      "prompt": "[slow, disdainful] They have forgotten what a monster is.",
+      "file": "pre04_freddy.mp3"
+    },
+    {
+      "q": 5,
+      "name": "Freddy",
+      "generation": "4mRow6Pvl0nXm5uOA2tR",
+      "prompt": "[with quiet delight] Let us remind them.",
+      "file": "pre05_freddy.mp3"
+    },
+    {
+      "q": 8,
+      "name": "Monster",
+      "generation": "V5jfQco42MxitmX0v427",
+      "prompt": "[curious] And what shall they remember?",
+      "file": "post08_monster.mp3"
+    },
+    {
+      "q": 9,
+      "name": "Freddy",
+      "generation": "YHT8I3T1Ym7g9l6a6ZVo",
+      "prompt": "[coldly] Not us.",
+      "file": "post09_freddy.mp3"
+    }
+  ],
+  "effects": [
+    "res://assets/audio/dialogue/night/wind.mp3",
+    "res://assets/audio/dialogue/night/step.mp3"
+  ],
+  "credits_including_alternates": 247.97520000000003
+}

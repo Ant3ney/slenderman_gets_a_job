@@ -35,6 +35,7 @@ var _judge: InputJudge
 var _pool := PackedInt32Array()
 var _slot_count := 0
 var _time := 0.0
+var travel_rate := 1.0
 var _high_contrast := false
 var _trail := PackedVector2Array([Vector2.ZERO, Vector2.ZERO, Vector2.ZERO, Vector2.ZERO])
 var _prompt_font: Font
@@ -80,7 +81,7 @@ func frame(time: float, high_contrast: bool) -> void:
 	if _chart:
 		# Slots belong to the chart and are recycled as the visible time range shifts.
 		var first := _chart.times.bsearch(time - BEHIND - _chart.longest_hold)
-		var last := _chart.times.bsearch(time + APPROACH, false)
+		var last := _chart.times.bsearch(time + APPROACH / travel_rate, false)
 		for note in range(first, last):
 			var state := _judge.states[note]
 			if _chart.ends[note] < time - BEHIND or state == InputJudge.NoteState.HIT or state == InputJudge.NoteState.SKIPPED:
@@ -97,6 +98,10 @@ func _draw() -> void:
 		var lane := _chart.lanes[note]
 		var distance := _chart.times[note] - _time
 		var end := _chart.ends[note] - _time
+		if distance > 0:
+			distance *= travel_rate
+		if end > 0:
+			end *= travel_rate
 		var state := _judge.states[note]
 		var held := state == InputJudge.NoteState.HOLDING
 		var missed := state == InputJudge.NoteState.MISSED

@@ -9,6 +9,7 @@ enum Page { PRACTICE, CREDITS, RESULTS, EXIT, SHIFTS }
 var performance: ScoreManager
 var practice_result := false
 var failed_result := false
+var duet_result := false
 var next_shift_available := false
 var difficulty := RhythmDifficulty.Level.NORMAL
 
@@ -41,22 +42,30 @@ func _practice() -> void:
 
 
 func _shifts() -> void:
-	_centered_title("Choose a Shift", 17)
-	primary = _shift_choice("Eli’s First Day", recording.title, &"first_shift", 144)
-	var rush := _shift_choice("The Morning Rush", "Knead and Shape", &"morning_rush", 231)
-	var tribunal := _shift_choice("Slender Must Fall", "", &"slender_must_fall", 318)
-	var tea := _shift_choice("Take It Easy, Do It Well", "", &"take_it_easy", 405)
-	var passage := _shift_choice("The Weight of a Name", "", &"weight_of_a_name", 492)
-	var back := action("Main Menu", Rect2(530, 609, 220, 53), &"main_menu")
-	BakeryUI.link_vertical([primary, rush, tribunal, tea, passage, back])
+	_centered_title("Choose a Shift", 6, 66)
+	primary = _shift_choice("Eli’s First Day", recording.title, &"first_shift", 0)
+	var rush := _shift_choice("The Morning Rush", "Knead and Shape", &"morning_rush", 1)
+	var tribunal := _shift_choice("Slender Must Fall", "", &"slender_must_fall", 2)
+	var tea := _shift_choice("Take It Easy, Do It Well", "", &"take_it_easy", 3)
+	var passage := _shift_choice("The Weight of a Name", "", &"weight_of_a_name", 4)
+	var status := "Completed" if GamePrefs.confrontation_complete else ""
+	var duet := _shift_choice("The Confrontation", status, &"confrontation", 5)
+	status = "Completed" if GamePrefs.night_complete else ""
+	var night := _shift_choice("Let the Night Unfold", status, &"night", 6)
+	status = "Completed" if GamePrefs.creed_complete else ""
+	var creed := _shift_choice("Freddy’s Creed", status, &"creed", 7)
+	status = "Completed" if GamePrefs.march_complete else ""
+	var march := _shift_choice("We March Until It’s Done", status, &"march", 8)
+	var back := action("Main Menu", Rect2(530, 638, 220, 53), &"main_menu")
+	BakeryUI.link_vertical([primary, rush, tribunal, tea, passage, duet, night, creed, march, back])
 
 
-func _shift_choice(title: String, song: String, destination: StringName, y: int) -> Button:
-	var choice := action(title, Rect2(234, y, 812, 80), destination, &"MenuChoice")
+func _shift_choice(title: String, song: String, destination: StringName, row: int) -> Button:
+	var choice := action(title, Rect2(234, 122 + row * 56, 812, 51), destination, &"MenuChoice")
 	choice.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	choice.add_theme_font_size_override(&"font_size", 38)
+	choice.add_theme_font_size_override(&"font_size", 33)
 	if not song.is_empty():
-		BakeryUI.label(choice, song, Rect2(526, 0, 268, 80), 27, &"Quiet")
+		BakeryUI.label(choice, song, Rect2(526, 0, 268, 51), 27, &"Quiet")
 	return choice
 
 
@@ -64,12 +73,12 @@ func _credits() -> void:
 	_centered_title("Credits", 12, 66)
 	_credit_row(123, "Game design", "Slenderman Gets a Job Ultra Game Design Document")
 	_credit_row(178, "Music", "%s · %s" % [recording.title, recording.credits])
-	_credit_row(233, "", "Knead and Shape · Supplied recording")
-	_credit_row(288, "", "Slender Must Fall · Supplied recording")
-	_credit_row(343, "", "Take It Easy, Do It Well · Supplied recording")
-	_credit_row(398, "", "The Weight of a Name · Supplied recording")
+	_credit_row(233, "", "Knead and Shape and Slender Must Fall · Supplied recordings")
+	_credit_row(288, "", "Take It Easy, Do It Well and The Weight of a Name · Supplied recordings")
+	_credit_row(343, "", "The Confrontation and Let the Night Unfold · Supplied recordings")
+	_credit_row(398, "", "Freddy’s Creed and We March Until It’s Done · Supplied recordings")
 	_credit_row(453, "Visual assets", "Bakery, headphone, and scare artwork by OpenAI ImageGen")
-	_credit_row(508, "Sound effects", "Scary ambience and radio static by ElevenLabs (elevenlabs.io)")
+	_credit_row(508, "Audio", "Dialogue, ambience and effects by ElevenLabs (elevenlabs.io)")
 	_credit_row(563, "Special thanks", "The Godot Engine community")
 	BakeryUI.label(
 		self, "Cinzel Decorative, Cormorant Garamond, and Source Sans 3 · SIL Open Font License",
@@ -85,7 +94,10 @@ func _credit_row(y: int, role: String, name_or_note: String) -> void:
 
 
 func _results() -> void:
-	_centered_title("SHIFT FAILED" if failed_result else "SHIFT COMPLETE", 59, 79)
+	if duet_result:
+		_centered_title("Timing", 59, 70)
+	else:
+		_centered_title("SHIFT FAILED" if failed_result else "SHIFT COMPLETE", 59, 79)
 	var mode := "Practice" if practice_result else RhythmDifficulty.TITLES[difficulty]
 	var subtitle := "%s · %s" % [recording.title, mode]
 	BakeryUI.label(self, subtitle, Rect2(260, 188, 760, 59), 40, &"Accent", true)
@@ -94,8 +106,8 @@ func _results() -> void:
 		_result_value("Accuracy", "%.1f%%" % (performance.accuracy() * 100.0), 640)
 		_result_value("Highest Combo", str(performance.highest_combo), 898)
 		BakeryUI.rule(self, Vector2(640, 395), 720)
-		_result_count("Perfect", performance.perfect, 382)
-		_result_count("Good", performance.good, 640)
+		_result_count("On Beat" if duet_result else "Perfect", performance.perfect, 382)
+		_result_count("Close" if duet_result else "Good", performance.good, 640)
 		_result_count("Miss", performance.misses, 898)
 	else:
 		BakeryUI.label(self, "No chart results for this shift.", Rect2(210, 341, 860, 52), 27, &"Label", true)

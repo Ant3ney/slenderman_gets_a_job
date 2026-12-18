@@ -29,7 +29,8 @@ var _inset: Panel
 var _insert_view: SubViewport
 
 
-func stage(_backdrop: Texture2D, additional_cues: Array[CinematicCue] = [], rush := false) -> void:
+func stage(_backdrop: Texture2D, additional_cues: Array[CinematicCue] = [],
+		rush := false, chart: Beatmap = null) -> void:
 	_ordered.assign(cues.filter(_is_valid_cue))
 	_ordered.append_array(additional_cues.filter(_is_valid_cue))
 	_ordered.sort_custom(_is_earlier)
@@ -39,7 +40,7 @@ func stage(_backdrop: Texture2D, additional_cues: Array[CinematicCue] = [], rush
 	_viewport = shop.screen(self)
 	_artwork = get_child(-1)
 	if rush:
-		_action = Rush.new(shop)
+		_action = Rush.new(shop, chart)
 		_slow_motion.shader = SLOW_MOTION
 		_eli_flow = EliFlowShot.new()
 		add_child(_eli_flow)
@@ -101,7 +102,8 @@ func sync(seconds: float) -> void:
 		return
 	_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 	if _eli_flow and _eli_flow.visible:
-		_eli_flow.sync(song_time, shop)
+		_eli_flow.sync(song_time, shop, _action.soloist())
+		_action.lights.light("solo", 0, 0, false)
 		return
 	var t := maxf(0, song_time - _start)
 	if _slow_end > _start:

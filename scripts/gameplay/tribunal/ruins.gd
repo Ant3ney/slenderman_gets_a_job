@@ -42,21 +42,22 @@ func frame(camera: Camera3D, shot: String, t: float, u: float) -> void:
 	_street.visible = shot in ["pizza", "street"]
 	_party.visible = shot == "dining"
 	_service.visible = shot == "monitors"
-	_env.ambient_light_energy = 0.47 if _street.visible else 0.293
-	_env.background_color = Color("#efaf9d") if _street.visible else BLACK
+	var dusk := u if shot == "street" else 1.0
+	_env.ambient_light_energy = lerpf(0.47, 0.135, dusk) if _street.visible else 0.093
+	_env.background_color = Color("#efaf9d").lerp(Color("#36305b"), dusk) if _street.visible else BLACK
 	_sun.rotation_degrees = Vector3(-27, -58, 0)
 	_sun.light_color = Color("#ffb47b") if _street.visible else Color("#8cbcfb")
-	_sun.light_energy = 0.88 if _street.visible else 0.51
+	_sun.light_energy = 0.21
 	_bulb.light_energy = 0.0
 	match shot:
 		"street":
-			var eye := Vector3(-11.008 + 13.42 * u, 1.368, 5.737 + 4.243 * u)
-			var aim := Vector3(-18.096 + 16.39 * u, 1.86 + u * 0.69, 0.51)
-			_sun.light_energy = lerpf(1.08, 0.641, u)
-			_view(camera, eye, aim, 46.0 - u * 12)
+			var eye := Vector3(-11.008, 1.368, 5.737).lerp(Vector3(0.39, 1.071, 10.26), u)
+			var aim := Vector3(-18.096, 1.86, 0.51).lerp(Vector3(0.0, 2.64, 0), u)
+			_sun.light_energy = lerpf(1.08, 0.28, u)
+			_view(camera, eye, aim, 46.0 - u * 13)
 		"pizza":
-			_bulb.light_energy = 1.15 * exp(-pow((u - 0.334) * 19.0, 2))
-			_sun.light_energy = 0.62
+			_bulb.light_energy = 0.37 + 1.84 * exp(-pow((u - 0.334) * 19.0, 2))
+			_sun.light_energy = lerpf(0.28, 0.11, u)
 			_view(camera, Vector3(0.39 - u * 0.247, 1.071 + u * 0.428, 10.26 - 9.83 * pow(u, 1.87)),
 				Vector3(0.0, 2.64 - 1.166 * pow(u, 1.87), 0), 33.0 + 4.9 * u)
 		"dining":
@@ -65,7 +66,7 @@ func frame(camera: Camera3D, shot: String, t: float, u: float) -> void:
 			_view(camera, Vector3(0.564 - 1.076 * u, 1.269, 5.006 - u * 4.431),
 				Vector3(-0.334 + u * 0.8, 1.695, -5.32), 50 - 4 * u)
 		"monitors":
-			_sun.light_energy = 0.669
+			_sun.light_energy = 0.18
 			_curtain.position.x = 2.601 - 1.008 * smoothstep(0.73, 1.0, u)
 			_view(camera, Vector3(-1.449 + 3.653 * pow(u, 1.537), 1.356 + 0.185 * u, 2.637 - 0.87 * u),
 				Vector3(-0.23 + 3.044 * u * u, 1.31 + u * 0.113, -0.38), 44.0)
@@ -219,7 +220,7 @@ func _party_room() -> void:
 			k.rod(p, p + Vector3.UP * 2, 0.023, BLACK)
 			k.lathe(p, [Vector3(0, 0.362, 0.362), Vector3(0.279, 0.091, 0.091)], 10, STEEL)
 			k.rod(p, p + Vector3.DOWN * 0.026, 0.286, Color("#f7c188"), 0.303, Kit.GLOW)
-			_light(_party, p - Vector3.UP * 0.201, GOLD, 3.53, 0.815)
+			_light(_party, p - Vector3.UP * 0.201, GOLD, 3.53, 0.36)
 	for i in 3:
 		var p := Vector3(5.094, 1.031, -2.31 + 1.215 * i)
 		k.box(p, Vector3(0.874, 2.062, 1.104), [TEAL, OXIDE, BLACK][i], Kit.STONE)
@@ -234,8 +235,8 @@ func _party_room() -> void:
 	balloon.rod(Vector3.ZERO, Vector3(0.102, 1.38, 0), 0.006, LIME)
 	balloon.oval(Vector3(0.102, 1.524, 0), Vector3(0.169, 0.221, 0.17), Color("#a13955"))
 	_balloon = balloon.build(_party, Vector3(1.632, 0.903, 0.612))
-	_light(_party, Vector3(0.815, 2.032, -3.996), Color("#ff8741"), 3.694, 1.942)
-	_light(_party, Vector3(-3.698, 2.059, 1), BLUE, 5.85, 1.867)
+	_light(_party, Vector3(0.815, 2.032, -3.996), Color("#ff8741"), 3.694, 0.69)
+	_light(_party, Vector3(-3.698, 2.059, 1), BLUE, 5.85, 0.81)
 	k.build(_party)
 
 

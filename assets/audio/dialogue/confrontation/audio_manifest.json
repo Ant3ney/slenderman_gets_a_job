@@ -1,0 +1,83 @@
+{
+  "master": {
+    "file": "res://assets/audio/music/confrontation.mp3",
+    "source": "mortif_01.mp3",
+    "sha256": "1c40825179f1b62eddec7118f659cbf2a3f726291e5602dd123dfe35e7ae8c66",
+    "timing": "res://scripts/gameplay/confrontation/cue_sheet.gd"
+  },
+  "provider": "ElevenLabs",
+  "model_id": "eleven_v4",
+  "flow_id": "N5beAzBMviIUcIpdMBoa",
+  "voices": {
+    "Accuser": {
+      "voice": "Chris",
+      "voice_id": "iP95p4xoKVk53GoZ742B"
+    },
+    "Eli": {
+      "voice": "Will",
+      "voice_id": "bIHbv24MWmeRgasZH58o"
+    },
+    "Slenderman": {
+      "voice": "Brian",
+      "voice_id": "nPczCjzI2devNBz1zQrb"
+    },
+    "Ruth": {
+      "voice": "Matilda",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX"
+    }
+  },
+  "clips": [
+    {
+      "file": "bench19_ruth.mp3",
+      "generation_id": "x1a7DvVOBjpoGmasZPnu"
+    },
+    {
+      "file": "bench17_eli.mp3",
+      "generation_id": "eguqpdvaqlORAnBFIU03"
+    },
+    {
+      "file": "bench16_slenderman.mp3",
+      "generation_id": "UkINIV6Rz3EToqvB8fwS"
+    },
+    {
+      "file": "bench15_eli.mp3",
+      "generation_id": "nIkgXSMshBI5aQiBllXc"
+    },
+    {
+      "file": "bench14_slenderman.mp3",
+      "generation_id": "KfjpuAyveXHHxJARZhSB"
+    },
+    {
+      "file": "bench13_ruth.mp3",
+      "generation_id": "FY97rUBtBQebbtrHTsXO"
+    },
+    {
+      "file": "pre01_accuser.mp3",
+      "generation_id": "FA7auKopBASA55SmreDu"
+    },
+    {
+      "file": "pre03_eli.mp3",
+      "generation_id": "5M8y9mEyVXkyohsGAN0Z"
+    },
+    {
+      "file": "pre08_accuser.mp3",
+      "generation_id": "QRGk3SNd8JRsQC5z9a5N"
+    },
+    {
+      "file": "post32_eli.mp3",
+      "edit": "Muted a repeated word in the first second. Kept the original timing.",
+      "generation_id": "EObVba8R9UMR7YRAvfG6"
+    },
+    {
+      "file": "post34_slenderman.mp3",
+      "generation_id": "gK1AEjaJ6UmvsuezIoDD"
+    }
+  ],
+  "reused": {
+    "pre02": "res://assets/audio/dialogue/passage/07_slenderman.mp3",
+    "room": "res://assets/audio/dialogue/tea/room.mp3",
+    "tray": "res://assets/audio/dialogue/tea/bowl.mp3",
+    "door": "res://assets/audio/dialogue/bakery_doorbell.mp3",
+    "tap": "res://assets/audio/dialogue/bakery_bench_tap.mp3"
+  }
+}

@@ -161,6 +161,7 @@ func _check_slender_must_fall() -> void:
 	_check_fall_charts(duration, first_lyric, lyrics)
 	_expect(game._chart != null and game._judge != null, "Load a scored chart for Slender Must Fall")
 	var stage = scene._stage
+	var house = stage.cast.house
 	var shots := {}
 	for start in stage._starts:
 		scene.sync(start)
@@ -177,12 +178,23 @@ func _check_slender_must_fall() -> void:
 	for reduced in [false, true]:
 		GamePrefs.reduced_motion = reduced
 		scene.show_song()
+		if not reduced:
+			for i in range(1, stage._starts.size()):
+				if stage._cuts[i] in stage.PRELUDE or stage._cuts[i - 1] in stage.PRELUDE:
+					continue
+				if "s06" not in [stage._cuts[i - 1], stage._cuts[i]]:
+					_check_camera_turn(scene, stage.camera, stage._starts[i])
+			_check_camera_turn(scene, stage.camera, 0.0)
 		scene.sync(12.0)
 		game._render(12.0)
 		_expect(is_zero_approx(game._highway.modulate.a), "Leave the instrumental introduction clear")
 		_expect(stage.shot == "asleep", "Start with all four performers asleep")
+		var dark: float = house.atmosphere.ambient_light_energy
+		_expect(is_zero_approx(house._main.light_energy) and not house._marquee.visible,
+			"Keep the spots and marquee off before Freddy wakes")
 		scene.sync(16.0)
-		_expect(stage.shot == "first_light", "Wake Freddy before the solo")
+		_expect(stage.shot == "first_light" and house._main.light_energy > 0
+			and is_zero_approx(house._wings[0].light_energy), "Light Freddy alone before the solo")
 		for time in [16.8, first_lyric, 85.81, 130.064, 206.0, 219.5, 228.07]:
 			scene.sync(time)
 			game._render(time)
@@ -211,12 +223,35 @@ func _check_slender_must_fall() -> void:
 		var tableau: String = stage.shot
 		var final_camera: Transform3D = stage.camera.transform
 		var held_head: Transform3D = clown.head.global_transform
+		_expect(house.atmosphere.ambient_light_energy > dark * 3 and house._marquee.visible
+			and house._wings[0].light_energy > 0, "Bring up the full rig for the title")
+		_expect(stage.camera.fov < 26 and stage.camera.position.z > 17 and stage.camera.focus_plane.visible,
+			"Frame the company with the long lens")
+		scene.sync(208.62)
+		_expect(final_camera.is_equal_approx(stage.camera.transform) if reduced else stage.camera.fov < 16,
+			"Punch in on fall only with camera motion enabled")
+		scene.sync(209.428)
+		var dancers: Array = stage.band.get_children() + stage.company.get_children()
+		var feet: Array[Vector3] = []
+		for dancer in dancers:
+			feet.append(dancer.legs[0].end.position)
+		var beam: Transform3D = house._fan[0].transform
+		scene.sync(209.898)
+		_expect(beam.is_equal_approx(house._fan[0].transform) == reduced, "Sweep the lights on the beat")
+		for i in dancers.size():
+			var step := feet[i].distance_to(dancers[i].legs[0].end.position)
+			_expect(is_zero_approx(step) if reduced else step > 0.35, "Check the kick for %s" % dancers[i].role)
 		scene.sync(218.034)
 		_expect(final_camera.is_equal_approx(stage.camera.transform)
-			and held_head.is_equal_approx(clown.head.global_transform), "Hold the title without a camera or stance jump")
+			and held_head.is_equal_approx(clown.head.global_transform), "Return to the title pose after the kicks")
 		_expect(scene._lyric.text == "SLENDERMAN MUST FALL", "Hold the title through the sustained vocal")
 		scene.sync(218.035)
 		_expect(not scene._subtitles.visible and stage.shot == tableau, "Begin the release after the vocal")
+		scene.sync(227.835)
+		var apex: float = stage.cast.lead.position.y
+		scene.sync(228.07)
+		var drop: float = apex - stage.cast.lead.position.y
+		_expect(is_zero_approx(drop) if reduced else drop > 0.3, "Land the jump on the final chord")
 		scene.sync(duration)
 		_expect(not scene._subtitles.visible and scene._sheet.at(duration).shot_id == 31
 			and stage.shot == tableau, "Hold the stage to natural end")
@@ -295,6 +330,7 @@ func _check_tea_shift() -> void:
 	for note in game._chart.size():
 		sequence.sync(game._chart.ends[note])
 		_expect(game._rhythm_visible and sequence._inset.visible, "Keep all tea notes and tails visible")
+	_check_tea_camera(sequence)
 	sequence._captions.button_pressed = false
 	_expect(not sequence._subtitles.visible, "Hide lyrics with CC")
 	sequence.sync(TeaCueSheet.LINES[-1][1])
@@ -309,6 +345,78 @@ func _check_tea_shift() -> void:
 	game.free()
 
 
+func _check_camera_turn(sequence: ShiftSequence, camera: Camera3D, at: float) -> void:
+	sequence.sync(at - 0.001)
+	var before := camera.transform
+	var lens := camera.fov
+	sequence.sync(at + 0.001)
+	var after := camera.transform
+	_expect(before.origin.distance_to(after.origin) < 0.12 and before.basis.z.dot(after.basis.z) > 0.99995
+		and before.basis.y.dot(after.basis.y) > 0.99995 and absf(lens - camera.fov) < 0.2,
+		"Keep the eye, aim, roll and lens continuous at %.3f" % at)
+	sequence.sync(at + 2.0)
+	if sequence is BakerySequence:
+		sequence.reset()
+	sequence.sync(at + 0.001)
+	_expect(camera.transform.is_equal_approx(after), "Reconstruct the camera turn at %.3f after seeking" % at)
+
+
+func _check_tea_camera(sequence: ShiftSequence) -> void:
+	var saved := GamePrefs.reduced_motion
+	var stage = sequence._stage
+	var camera: Camera3D = stage.shop.camera
+	var tomas = stage.shop.actor("tomas")
+	GamePrefs.reduced_motion = false
+	for i in range(0, TeaCueSheet.LINES.size(), 3):
+		_check_camera_turn(sequence, camera, TeaCueSheet.LINES[i][0])
+	sequence.sync(26.405)
+	_expect(tomas.visible and stage.shop.actor("slender").visible and tomas.position.x < -1.0,
+		"Keep both bakers on separate marks during the first reply")
+	stage.frame_dialogue("post02", "Ben", 2, 3.0, 0.0, true)
+	stage.frame_dialogue("post02", "Ben", 2, 5.0, 1.0, false)
+	var ben := camera.transform
+	stage.frame_dialogue("post02", "Tomas", 3, 5.0, 0.0, true)
+	_expect(ben.is_equal_approx(camera.transform), "Start the reply at Ben's framing")
+	stage.frame_dialogue("post02", "Tomas", 3, 5.5, 0.25, true)
+	var halfway := camera.transform
+	stage.frame_dialogue("post02", "Tomas", 3, 6.1, 0.55, true)
+	_expect(not halfway.is_equal_approx(ben) and not halfway.is_equal_approx(camera.transform),
+		"Pan between speakers at the table")
+	for reduced in [false, true]:
+		GamePrefs.reduced_motion = reduced
+		sequence.sync(48.1)
+		var clock: Transform3D = camera.transform
+		sequence.sync(49.8)
+		_expect(not camera.transform.is_equal_approx(clock), "Cut back from the clock to Tomas")
+		sequence.sync(51.6)
+		var pose: Transform3D = tomas.head.global_transform
+		var shot := camera.transform
+		var lens := camera.fov
+		_expect(absf(camera.basis.x.y) > 0.1 and tomas.right.position.y > 1.55 and not tomas._eyes.visible,
+			"Keep the Dutch angle, closed eyes and raised arm in both versions of Tomas's lament")
+		sequence.sync(52.65)
+		_expect(shot.is_equal_approx(camera.transform) == reduced
+			and pose.is_equal_approx(tomas.head.global_transform) == reduced,
+			"Hold the expressive pose between cuts only in Reduced Motion")
+		sequence.sync(117.0)
+		var opening_lens := camera.fov
+		sequence.sync(121.5)
+		_expect(camera.fov > opening_lens + 20.0 and stage.shop.sun.light_energy < 0.4,
+			"Widen the lens and dim the bakery on the blackout lyric")
+		sequence.sync(156.6)
+		var phone: Transform3D = camera.transform
+		sequence.sync(TeaCueSheet.PHONE_STATIC_AT)
+		_expect(stage._poses.stations["ben"]._stock["snow"].visible and not phone.is_equal_approx(camera.transform),
+			"Reframe the phone as the static appears")
+		sequence.sync(388.72)
+		_expect(stage.shop.actor("slender").right.position.y > 2.2, "Keep the final outstretched pose")
+		sequence.sync(51.6)
+		_expect(shot.is_equal_approx(camera.transform) and is_equal_approx(lens, camera.fov)
+			and pose.is_equal_approx(tomas.head.global_transform) and not stage._poses.stations["ben"]._stock["snow"].visible,
+			"Restore the same pose, lens and props after seeking")
+	GamePrefs.reduced_motion = saved
+
+
 func _check_solo_and_choir() -> void:
 	var original_motion := GamePrefs.reduced_motion
 	GamePrefs.reduced_motion = false
@@ -319,12 +427,22 @@ func _check_solo_and_choir() -> void:
 	add_child(game)
 	var director := (game._sequence as BakerySequence)._director
 	_check_bakery_stage(director, MorningRushScreenplay.OPENING, MorningRushScreenplay.CODA)
+	_check_market_work(game, director)
 	var shot := director._eli_flow
 	var start := MorningRushScreenplay.GUITAR_SOLO + MorningRushScreenplay.MP3_LEAD
 	var finish := MorningRushScreenplay.QUIET_CHOIR + MorningRushScreenplay.MP3_LEAD
+	var shop := director.shop
+	for time: float in MorningRushScreenplay.SHOTS:
+		if time > 0 and time < start:
+			_check_camera_turn(game._sequence, shop.camera, time + MorningRushScreenplay.MP3_LEAD)
+	director.sync(172.8)
+	var turn := shop.camera.transform
 	director.sync(start - 0.1)
 	_expect(not shot.visible, "Eli's push-in waits for the guitar solo")
+	var entrance := shop.camera.transform
 	director.sync(start)
+	_expect(not turn.is_equal_approx(entrance) and entrance.origin.distance_to(shop.camera.position) < 0.05,
+		"Follow Eli to the solo without jumping to another camera")
 	_expect(shot.visible and is_zero_approx(shot.progress), "Start the solo wide on Eli")
 	var late := lerpf(start, finish, 0.78)
 	director.sync(late)
@@ -364,9 +482,76 @@ func _check_solo_and_choir() -> void:
 	GamePrefs.reduced_motion = true
 	director.sync(late)
 	_expect(shot._effect.get_shader_parameter("progress") == 0.0, "Reduced motion keeps the solo artwork still")
+	var lamp: Transform3D = shop.props["orbit4"].transform
+	var wide := shop.camera.transform
+	director.sync(late + 1.0)
+	_expect(shop.props["orbit4"].visible and lamp.is_equal_approx(shop.props["orbit4"].transform)
+		and wide.is_equal_approx(shop.camera.transform), "Keep the floating lamp in the held solo")
 	GamePrefs.reduced_motion = original_motion
 	game.stop_gameplay()
 	game.free()
+
+
+func _check_market_work(game: RhythmGameController, director: CinematicDirector) -> void:
+	var shop := director.shop
+	var rush := director._action as CinematicDirector.Rush
+	var door := rush.entrance.position
+	var lead := MorningRushScreenplay.MP3_LEAD
+	for time: float in [25.25, 27.25, 34.25, 111.5, 250.0, 254.0]:
+		_check_camera_turn(game._sequence, shop.camera, time + lead)
+	for reduced in [false, true]:
+		GamePrefs.reduced_motion = reduced
+		director.reset()
+		director.show_shot("rt05", 0.0)
+		director.dialogue(3.2, "Slenderman", 17, 3.2, 3.4)
+		_expect(is_zero_approx(rush.entrance.door.rotation.y), "Reveal the queue through the closed door")
+		for time in [0.0, 8.6, 26.0, 46.0, 96.8, 149.0]:
+			if time > 0.0:
+				director.sync(time)
+			var waiting := 0
+			for guest in rush.customers:
+				if guest.visible:
+					waiting += 1
+					_expect(guest.position.x > door.x, "Market customers stay on the pavement at %.2f" % time)
+			_expect(waiting >= 3, "Keep a line outside the bakery at %.2f" % time)
+			if time == 26.0:
+				var order := shop.props["order"]
+				_expect(rush.entrance.door.rotation.y > 1.5 and order.visible
+					and absf(order.position.x - door.x) < 0.47, "Take the first ticket at the open door")
+		director.reset()
+		var singles := {8.6: "slender", 12.94: "eli", 34.94: "ruth", 57.85: "tomas",
+			64.42: "nora", 83.92: "ben", 148.44: "june"}
+		for time: float in singles:
+			director.sync(time)
+			var worker := shop.actor(singles[time])
+			var face := worker.head.to_global(Vector3(0, 0.2, 0.18))
+			var screen := shop.camera.unproject_position(face)
+			var height := screen.distance_to(shop.camera.unproject_position(face + Vector3.UP * 0.5))
+			_expect(worker.visible and height > 115 and Rect2(265, 93, 826, 339).has_point(screen),
+				"Frame %s above the notes during their close-up" % singles[time])
+		director.sync(180.0)
+		for guest in rush.customers:
+			_expect(not guest.visible, "Clear the line for Eli's solo")
+		director.sync(251.81)
+		_expect(shop.actor("customer").visible and shop.actor("customer").position.x > door.x
+			and shop.actor("ruth").position.x < door.x and absf(shop.props["parcel"].position.x - door.x) < 0.26,
+			"Pass the last bag across the threshold")
+		director.reset()
+		var strike := game._chart.markers[25]
+		director.sync(strike - 0.16)
+		var eli := shop.actor("eli")
+		var hand := eli.right.position.y
+		var height := eli.chest.position.y
+		var dough := shop.props["pupil"].scale.y
+		director.sync(strike)
+		if reduced:
+			_expect(is_equal_approx(hand, eli.right.position.y) and is_equal_approx(height, eli.chest.position.y),
+				"Hold the same work pose in Reduced Motion")
+		else:
+			_expect(hand > eli.right.position.y + 0.2 and height > eli.chest.position.y + 0.06
+				and dough > shop.props["pupil"].scale.y + 0.25, "Land the hands, knees and dough on the chart beat")
+	GamePrefs.reduced_motion = false
+	director.reset()
 
 
 func _check_bakery_stage(director: CinematicDirector, opening: Array, coda: Array) -> void:
@@ -414,8 +599,43 @@ func _check_chart_during_cutaway() -> void:
 		game._sequence._shot == "s19" and game._highway._renderer._slot_count > 0,
 		"Project upcoming notes while the dropped-roll shot is on screen"
 	)
+	_check_first_day_acting(game._sequence)
 	game.stop_gameplay()
 	game.free()
+
+
+func _check_first_day_acting(sequence: BakerySequence) -> void:
+	var saved := GamePrefs.reduced_motion
+	var shop := sequence._director.shop
+	GamePrefs.reduced_motion = false
+	sequence.reset()
+	for at: float in BakeryScreenplay.SHOTS:
+		if at in [10.0, 34.1, 43.7] or at >= 95.88:
+			_check_camera_turn(sequence, shop.camera, at)
+	for reduced in [false, true]:
+		GamePrefs.reduced_motion = reduced
+		sequence.reset()
+		sequence.sync(96.58)
+		var eli := shop.actor("eli")
+		_expect(shop.actor("slender").right.position.y > 2.25 and eli._mouth.visible
+			and eli._mouth.scale.y == 1.0, "Cue the first chorus with Eli reacting silently")
+		var cue := shop.camera.transform
+		sequence.sync(97.04)
+		_expect(cue.is_equal_approx(shop.camera.transform) == reduced, "Hold the first chorus only in Reduced Motion")
+		sequence.sync(144.75)
+		var roll := shop.props["dropped"]
+		var point := shop.camera.unproject_position(roll.global_position)
+		_expect(roll.visible and point.y < 430 and point.x > 285 and point.x < 1200,
+			"Keep the fallen roll above the lanes and outside the order panel")
+		sequence.sync(147.3)
+		_expect(not roll.visible and not shop.props["roll11"].visible, "Leave only eleven rolls after the accident")
+		sequence.sync(173.2)
+		var spare := shop.props["tea_roll"]
+		_expect(spare.visible and spare.position.y > 1.2, "Offer the spare on its plate")
+		sequence.sync(176.2)
+		_expect(spare.visible and spare.position.y < 1.0 and shop.props["plate"].position.x < -0.7,
+			"Leave the saucer empty when the spare fills the last slot")
+	GamePrefs.reduced_motion = saved
 
 
 func _check_windows_and_chords() -> void:

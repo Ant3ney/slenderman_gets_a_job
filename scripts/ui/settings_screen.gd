@@ -36,6 +36,9 @@ func _ready() -> void:
 		_audio_display.append(fullscreen)
 	_audio_display.append(_check("Reduced motion", 167, 528, 207, GamePrefs.reduced_motion, GamePrefs.set_reduced_motion))
 	_audio_display.append(_check("High contrast", 384, 528, 202, GamePrefs.high_contrast, GamePrefs.set_high_contrast))
+	var effects := _check("Reduced effects", 167, 573, 410, GamePrefs.reduced_effects, GamePrefs.set_reduced_effects)
+	effects.tooltip_text = "Reduce static, distortion and lens effects in duets"
+	_audio_display.append(effects)
 
 	_build_bindings()
 	primary = action("Back", Rect2(167, 624, 162, 48), &"back_settings")

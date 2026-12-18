@@ -1,0 +1,13 @@
+# Staging The Confrontation
+
+The opening picks up Eli’s offer to check the last batch in [The Weight of a Name](../scripts/gameplay/passage/dialogue.gd). Cues -20 through -11 follow the [crew at the bench](../scripts/gameplay/confrontation/workbench.gd). Background tasks use a continuous clock while Check and Slide wait for input. The bell cues the cut to recognition at -1. The original handoff then counts down to -8. Keep the rabbit roll by Ruth’s tea when skipping, restarting the song or seeking to a practice entrance.
+
+[The scene](../scenes/gameplay/confrontation.tscn) mounts one bakery and one camera. [Performance](../scripts/gameplay/confrontation/performance.gd) runs the opening and coda on the [dialogue clock](../scripts/gameplay/confrontation/dialogue.gd). The song uses the [recording clock](rhythm-and-audio.md). Cue 0 is the instrumental pickup. Odd phrases belong to the Accuser and even phrases to Slenderman. Each second line begins at progress 0.5 in the [cue sheet](../scripts/gameplay/confrontation/cue_sheet.gd).
+
+[Staging](../scripts/gameplay/confrontation/staging.gd) poses the [company](../scripts/gameplay/confrontation/company.gd) before the [camera](../scripts/gameplay/confrontation/camera.gd) tracks the heads. The [appendages](../scripts/gameplay/confrontation/shadows.gd) follow Slenderman from Q20 through Q26. During the second line of Q22 the room gives way to the [storm](../scripts/gameplay/confrontation/storm.gd). The panels use the camera basis to keep their orbit behind both close-ups. The room returns before Q27. Keep the [lens shader](../scripts/gameplay/confrontation/lens.gdshader) on the camera so it leaves the lanes and captions alone.
+
+Q28 reaches its last pose before the music ends. Use [master seconds](../scripts/gameplay/confrontation/cue_sheet.gd) for the two silent reactions. The [camera](../scripts/gameplay/confrontation/camera.gd) looks over Slenderman’s shoulder at the Accuser, then cuts to Eli and Ruth. The wide shot returns on the release. Cues 31 and 32 reuse Eli’s angle after the door closes. Hold the wide from cue 33 through the empty counter.
+
+Reduced motion samples poses on each line and limits the orbit. Reduced effects keeps the cuts and disables the lens distortion. On Web, the [router](../scripts/core/game.gd) waits for three hidden views of the storm before revealing the scene. Check the first orbit in a fresh browser session when changing lights or materials.
+
+Practice starts at the pickup, Q09, Q19 or Q27. Later starts hold the chosen shot and hide the previous lyric through the three-second count-in. The [scene tests](../tests/confrontation.gd) cover both motion settings, all five charts, tray controls and practice restarts.

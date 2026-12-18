@@ -11,6 +11,10 @@ const NEXT_SHIFT: Dictionary[StringName, StringName] = {
 	&"morning_rush": &"slender_must_fall",
 	&"slender_must_fall": &"take_it_easy",
 	&"take_it_easy": &"weight_of_a_name",
+	&"weight_of_a_name": &"confrontation",
+	&"confrontation": &"night",
+	&"night": &"creed",
+	&"creed": &"march",
 }
 const SCREENS := {
 	&"headphones": preload("res://scenes/startup/headphones.tscn"),
@@ -25,6 +29,10 @@ const SCREENS := {
 	&"slender_must_fall": preload("res://scenes/gameplay/slender_must_fall.tscn"),
 	&"take_it_easy": preload("res://scenes/gameplay/take_it_easy.tscn"),
 	&"weight_of_a_name": preload("res://scenes/gameplay/weight_of_a_name.tscn"),
+	&"confrontation": preload("res://scenes/gameplay/confrontation.tscn"),
+	&"night": preload("res://scenes/gameplay/night.tscn"),
+	&"creed": preload("res://scenes/gameplay/creed.tscn"),
+	&"march": preload("res://scenes/gameplay/march.tscn"),
 	&"results": preload("res://scenes/menus/results.tscn"),
 	&"exit": preload("res://scenes/menus/exit.tscn"),
 }
@@ -78,14 +86,22 @@ func _mount(packed: PackedScene, layer: Control) -> StageScreen:
 				instance.chart_path = RhythmDifficulty.SLENDER_MUST_FALL_CHARTS[_difficulty]
 			&"take_it_easy":
 				instance.chart_path = RhythmDifficulty.TAKE_IT_EASY_CHARTS[_difficulty]
-				if _practice:
-					instance.practice_movement = _movement
-					instance.playback_rate = _speed
 			&"weight_of_a_name":
 				instance.chart_path = RhythmDifficulty.WEIGHT_OF_A_NAME_CHARTS[_difficulty]
+			&"confrontation":
+				instance.chart_path = RhythmDifficulty.CONFRONTATION_CHARTS[_difficulty]
+			&"night":
+				instance.chart_path = RhythmDifficulty.NIGHT_CHARTS[_difficulty]
+			&"creed":
+				instance.chart_path = RhythmDifficulty.CREED_CHARTS[_difficulty]
+			&"march":
+				instance.chart_path = RhythmDifficulty.MARCH_CHARTS[_difficulty]
 			&"first_shift":
 				if _difficulty != RhythmDifficulty.Level.NORMAL:
 					instance.chart_path = RhythmDifficulty.CHARTS[_difficulty]
+		if _practice and _shift in [&"take_it_easy", &"confrontation", &"night", &"creed", &"march"]:
+			instance.practice_movement = _movement
+			instance.playback_rate = _speed
 	elif instance is DifficultyMenu:
 		if _shift == &"morning_rush":
 			instance.shift_title = "The Morning Rush"
@@ -96,11 +112,25 @@ func _mount(packed: PackedScene, layer: Control) -> StageScreen:
 			instance.offer_rehearsal = true
 		elif _shift == &"weight_of_a_name":
 			instance.shift_title = "The Weight of a Name"
+		elif _shift == &"march":
+			instance.shift_title = "We March Until It’s Done"
+			instance.offer_rehearsal = true
+			instance.march = true
+		elif _shift == &"creed":
+			instance.shift_title = "Freddy’s Creed"
+			instance.offer_rehearsal = true
+			instance.creed = true
+		elif _shift in [&"confrontation", &"night"]:
+			instance.night = _shift == &"night"
+			instance.shift_title = "Let the Night Unfold" if instance.night else "The Confrontation"
+			instance.offer_rehearsal = true
+			instance.duet = true
 		instance.selected.connect(_select_difficulty)
 	elif instance is Playbill and instance.page == Playbill.Page.RESULTS:
 		instance.performance = _result
 		instance.practice_result = _practice
 		instance.failed_result = _result_was_loss
+		instance.duet_result = _shift in [&"confrontation", &"night", &"creed", &"march"]
 		instance.next_shift_available = NEXT_SHIFT.has(_shift) and not (_practice or _result_was_loss)
 		instance.recording = _result_recording
 		_result_recording = null
@@ -163,7 +193,7 @@ func _route(destination: StringName) -> void:
 				(_screen as RhythmGameController).stop_gameplay()
 			GamePrefs.flush()
 			get_tree().quit()
-		&"first_shift", &"morning_rush", &"slender_must_fall", &"take_it_easy", &"weight_of_a_name":
+		&"first_shift", &"morning_rush", &"slender_must_fall", &"take_it_easy", &"weight_of_a_name", &"confrontation", &"night", &"creed", &"march":
 			_shift = destination
 			_switch(SCREENS[&"difficulty"])
 		&"gameplay", &"practice_play", &"rehearse", &"replay", &"next_shift":
@@ -182,6 +212,8 @@ func _route(destination: StringName) -> void:
 			_result = gameplay.result
 			_result_recording = gameplay.recording
 			_result_was_loss = gameplay.lost
+			if not _practice and _result != null and not _result_was_loss:
+				GamePrefs.complete_duet(_shift)
 			_switch(SCREENS[&"results"])
 		_:
 			if SCREENS.has(destination):
@@ -194,10 +226,20 @@ func _switch(packed: PackedScene) -> void:
 	if _screen is RhythmGameController:
 		(_screen as RhythmGameController).stop_gameplay()
 	await _fade_to(1.0, 0.17)
+	var title_card: Control
+	if OS.has_feature("web") and packed == SCREENS[&"march"]:
+		# Let the browser paint before building the column and compiling its shaders.
+		title_card = _march_title()
+		await RenderingServer.frame_post_draw
+		await get_tree().process_frame
 	_clear_overlay()
 	_screen_layer.remove_child(_screen)
 	_screen.queue_free()
 	_screen = _mount(packed, _screen_layer)
+	if _screen is RhythmGameController and OS.has_feature("web"):
+		await (_screen as RhythmGameController)._sequence.warm_up()
+	if title_card:
+		title_card.queue_free()
 	if _screen is RhythmGameController and not _foreground:
 		_open_pause()
 	if not is_instance_valid(_overlay):
@@ -207,6 +249,16 @@ func _switch(packed: PackedScene) -> void:
 	_switching = false
 	if _screen is RhythmGameController:
 		(_screen as RhythmGameController).reveal_finished()
+
+
+func _march_title() -> Control:
+	var card := Control.new()
+	BakeryUI.place(_curtain, card, BakeryUI.STAGE)
+	var song := preload("res://resources/audio/march.tres")
+	BakeryUI.label(card, song.title, Rect2(60, 282, 1160, 92), 57, &"Heading", true)
+	BakeryUI.rule(card, Vector2(640, 389), 402)
+	BakeryUI.label(card, "Loading", Rect2(400, 401, 480, 44), 26, &"Accent", true)
+	return card
 
 
 func _fade_to(alpha: float, duration: float) -> void:

@@ -49,7 +49,7 @@ func setup(game: RhythmGameController) -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_morning_rush = game.morning_rush
 	var cues := MorningRushScreenplay.song_cues() if _morning_rush else BakeryScreenplay.song_cues()
-	_director.stage(game.backdrop, cues, _morning_rush)
+	_director.stage(game.backdrop, cues, _morning_rush, game._chart)
 	_director.cue_reached.connect(_on_cue)
 	_director.timeline_reset.connect(_clear_order)
 	var order_bounds := MARKET_ORDER_BOUNDS if _morning_rush else Rect2(31, ORDER_Y, 253, 114)

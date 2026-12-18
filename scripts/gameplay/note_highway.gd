@@ -7,6 +7,10 @@ const BACK := -NoteRenderer.BEHIND
 const FRONT := NoteRenderer.APPROACH
 const STRIKE_LIFETIME := 0.34
 const LANE_ACTIONS := ["Press", "Fold", "Slide", "Check"]
+var voice_labels := ["Tenor pulse", "Tenor answer", "Bass pulse", "Bass answer"]
+var duet := false
+var solid_backing := false
+var preview_seconds := FRONT
 var label_keyboard_notes := false
 var _receptor := PackedVector2Array([
 	Vector2(-46, 0), Vector2(-37, -12), Vector2(37, -12), Vector2(46, 0),
@@ -50,8 +54,9 @@ func _ready() -> void:
 		var x := NoteRenderer.CENTER + NoteRenderer.lane_x(lane)
 		var key_bounds := Rect2(x - 52.0, NoteRenderer.RECEPTOR_Y + 22.0, 104, 36)
 		_binding_labels.append(BakeryUI.label(self, "", key_bounds, 22, &"Label", true))
-		var action_bounds := Rect2(x - 48.0, NoteRenderer.RECEPTOR_Y + 58.0, 96, 23)
-		BakeryUI.label(self, LANE_ACTIONS[lane], action_bounds, 18, &"Label", true)
+		var action_bounds := Rect2(x - 55.0, NoteRenderer.RECEPTOR_Y + 58.0, 110, 23)
+		var copy: String = voice_labels[lane] if duet else LANE_ACTIONS[lane]
+		BakeryUI.label(self, copy, action_bounds, 17 if duet else 18, &"Label", true)
 	GamePrefs.bindings_changed.connect(_refresh_prompts)
 	ControllerInput.prompts_changed.connect(_refresh_prompts)
 	GamePrefs.accessibility_changed.connect(queue_redraw)
@@ -61,6 +66,7 @@ func _ready() -> void:
 func setup(chart: Beatmap, judge: InputJudge) -> void:
 	_chart = chart
 	_renderer.setup(chart, judge)
+	_renderer.travel_rate = FRONT / preview_seconds
 
 
 func lane_at(viewport_position: Vector2) -> int:
@@ -116,7 +122,7 @@ func _lane_shape(left: float, right: float) -> PackedVector2Array:
 
 
 func _draw() -> void:
-	draw_colored_polygon(_shadow, Color("#080e17ad"))
+	draw_colored_polygon(_shadow, Color("#080e17") if solid_backing else Color("#080e17ad"))
 	for lane in Beatmap.LANE_COUNT:
 		_draw_lane(lane)
 	_draw_markers()
@@ -138,6 +144,9 @@ func _draw_lane(lane: int) -> void:
 	var recent := maxf(0.0, 1.0 - (_time - _hits[lane]) / STRIKE_LIFETIME)
 	var opacity := 0.43 if GamePrefs.high_contrast else 0.30
 	var surface := Color("#111d28").lerp(paint, 0.30 if pressed else 0.08)
+	if duet and _guide_lane >= 0 and (lane >> 1) == (_guide_lane >> 1):
+		surface = surface.lerp(paint, 0.19)
+		opacity = 0.72
 	if lane == _guide_lane:
 		surface = surface.lerp(paint, 0.36)
 		opacity = 0.72
@@ -151,9 +160,11 @@ func _draw_markers() -> void:
 	if not _chart:
 		return
 	var first := _chart.markers.bsearch(_visual_time + BACK)
-	var last := _chart.markers.bsearch(_visual_time + FRONT, false)
+	var last := _chart.markers.bsearch(_visual_time + preview_seconds, false)
 	for index in range(first, last):
 		var at := _chart.markers[index] - _visual_time
+		if at > 0:
+			at *= _renderer.travel_rate
 		var half := NoteRenderer.HALF_WIDTH - 3.0
 		var alpha := 0.33 * smoothstep(0.0, 0.33, FRONT - at)
 		alpha *= smoothstep(BACK, 0.0, at) if at < 0.0 else 1.0
@@ -183,7 +194,7 @@ func _draw_receptor(lane: int) -> void:
 	var key := Rect2(center + Vector2(-key_width * 0.5, 23), Vector2(key_width, 34))
 	draw_rect(key, Color("#0b151eee"))
 	draw_rect(key, Color(paint, 0.95 if pressed or guided else 0.52), false, 1.0)
-	if flash > 0.0:
+	if flash > 0.0 and not duet:
 		draw_circle(center, 12.0 + (1.0 - flash) * 30.0, Color(paint, flash * 0.22))
 		if not GamePrefs.reduced_motion:
 			for index in SPARK_DIRECTIONS.size():

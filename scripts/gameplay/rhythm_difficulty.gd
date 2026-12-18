@@ -54,3 +54,35 @@ const WEIGHT_OF_A_NAME_CHARTS: Dictionary[Level, String] = {
 	Level.HARD: "res://resources/charts/weight_of_a_name_hard.chart.json",
 	Level.SUPER_HARD: "res://resources/charts/weight_of_a_name_super_hard.chart.json",
 }
+
+const CONFRONTATION_CHARTS: Dictionary[Level, String] = {
+	Level.SUPER_EASY: "res://resources/charts/confrontation_super_easy.chart.json",
+	Level.EASY: "res://resources/charts/confrontation_easy.chart.json",
+	Level.NORMAL: "res://resources/charts/confrontation_normal.chart.json",
+	Level.HARD: "res://resources/charts/confrontation_hard.chart.json",
+	Level.SUPER_HARD: "res://resources/charts/confrontation_super_hard.chart.json",
+}
+
+const NIGHT_CHARTS: Dictionary[Level, String] = {
+	Level.SUPER_EASY: "res://resources/charts/night_super_easy.chart.json",
+	Level.EASY: "res://resources/charts/night_easy.chart.json",
+	Level.NORMAL: "res://resources/charts/night_normal.chart.json",
+	Level.HARD: "res://resources/charts/night_hard.chart.json",
+	Level.SUPER_HARD: "res://resources/charts/night_super_hard.chart.json",
+}
+
+const CREED_CHARTS: Dictionary[Level, String] = {
+	Level.SUPER_EASY: "res://resources/charts/creed_super_easy.chart.json",
+	Level.EASY: "res://resources/charts/creed_easy.chart.json",
+	Level.NORMAL: "res://resources/charts/creed_normal.chart.json",
+	Level.HARD: "res://resources/charts/creed_hard.chart.json",
+	Level.SUPER_HARD: "res://resources/charts/creed_super_hard.chart.json",
+}
+
+const MARCH_CHARTS: Dictionary[Level, String] = {
+	Level.SUPER_EASY: "res://resources/charts/march_super_easy.chart.json",
+	Level.EASY: "res://resources/charts/march_easy.chart.json",
+	Level.NORMAL: "res://resources/charts/march_normal.chart.json",
+	Level.HARD: "res://resources/charts/march_hard.chart.json",
+	Level.SUPER_HARD: "res://resources/charts/march_super_hard.chart.json",
+}

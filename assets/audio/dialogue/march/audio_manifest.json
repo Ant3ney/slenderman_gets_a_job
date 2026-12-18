@@ -1,0 +1,223 @@
+{
+  "master": {
+    "file": "res://assets/audio/music/march.mp3",
+    "source": "slenderman_gets_job_millitary.mp3",
+    "sha256": "eda1e4d58829fe0d973e3991979647752601d4a6c61b9381afae2f9da13afb33",
+    "duration_seconds": 282.12,
+    "timing": "res://scripts/gameplay/march/military_vocal_map.gd",
+    "chart_revision": "march-full-1"
+  },
+  "provider": "ElevenLabs",
+  "model_id": "eleven_v4",
+  "flow_id": "kdkHlbKPDODgKpLdAEmS",
+  "voices": {
+    "Sergeant": {
+      "name": "Jacob L. - Military & Tactical Commander",
+      "voice_id": "qQ6yw8h6WDUGtFoZPHRq"
+    },
+    "Officer": {
+      "name": "Xavier A Big,Deep & Powerful male voice",
+      "voice_id": "YRJMFMoNhLEYl3Nae0G6"
+    },
+    "Ranks": {
+      "name": "Admiral Action - Military Man",
+      "voice_id": "GLSWsaquVBsIPLPPRi2s"
+    },
+    "Shopkeeper": {
+      "name": "Charley",
+      "voice_id": "k11eEqQB8mytYnx5Rg6O"
+    }
+  },
+  "dialogue": [
+    {
+      "q": 1,
+      "name": "Sergeant",
+      "generations": [
+        "SozMEktKKdcwCR7EiNqb"
+      ],
+      "prompt": "[concerned] Sir. The town's in a bad way.",
+      "file": "pre01_sergeant.mp3"
+    },
+    {
+      "q": 2,
+      "name": "Officer",
+      "generations": [
+        "9CxVAYCc12XiXR02Nu3B"
+      ],
+      "prompt": "[deadpan] I can see that.",
+      "file": "pre02_officer.mp3"
+    },
+    {
+      "q": 3,
+      "name": "Sergeant",
+      "generations": [
+        "FSIVqxaU4MoNjC7GVwWa"
+      ],
+      "prompt": "[concerned] The people?",
+      "file": "pre03_sergeant.mp3"
+    },
+    {
+      "q": 4,
+      "name": "Officer",
+      "generations": [
+        "wx0MfqqR1q9RsHa3WnVI"
+      ],
+      "prompt": "[firmly] Get them somewhere safe.",
+      "file": "pre04_officer.mp3"
+    },
+    {
+      "q": 5,
+      "name": "Sergeant",
+      "generations": [
+        "8nLpjjB96OUx6JGKItkv"
+      ],
+      "prompt": "[briskly] Yes, sir.",
+      "file": "pre05_sergeant.mp3"
+    },
+    {
+      "q": 6,
+      "name": "Officer",
+      "generations": [
+        "3isLoIlxPpZ5KVJmjaEs"
+      ],
+      "prompt": "[sternly] And the beasts?",
+      "file": "pre06_officer.mp3"
+    },
+    {
+      "q": 7,
+      "name": "Sergeant",
+      "generations": [
+        "v6gr9QLOHWE76idgGw2t"
+      ],
+      "prompt": "[serious] Still here, sir.",
+      "file": "pre07_sergeant.mp3"
+    },
+    {
+      "q": 8,
+      "name": "Officer",
+      "generations": [
+        "EGIHnWjuitBthObBxMoD"
+      ],
+      "prompt": "[grimly] Not for long.",
+      "file": "pre08_officer.mp3"
+    },
+    {
+      "q": 9,
+      "name": "Sergeant",
+      "generations": [
+        "ljOACqsJAOLRX0Fdgy6a"
+      ],
+      "prompt": "[confidently] The men are ready.",
+      "file": "pre09_sergeant.mp3"
+    },
+    {
+      "q": 10,
+      "name": "Officer",
+      "generations": [
+        "rQXsJxMvrVZb7lWtTpIs"
+      ],
+      "prompt": "[matter-of-fact] Good.",
+      "file": "pre10_officer.mp3"
+    },
+    {
+      "q": 11,
+      "name": "Officer",
+      "generations": [
+        "DUizcmJukIzxnQPQ6C01"
+      ],
+      "prompt": "[commanding] Stay with me, men.",
+      "file": "pre11_officer.mp3"
+    },
+    {
+      "q": 12,
+      "name": "Ranks",
+      "generations": [
+        "bjWUR7XH3ttcnTtVPObZ",
+        "GxBDVF7zoUQHB85UjXad"
+      ],
+      "prompt": "[shouts] Yes, sir!",
+      "file": "pre12_ranks.mp3"
+    },
+    {
+      "q": 14,
+      "name": "Sergeant",
+      "generations": [
+        "6970vw0Rp97utgqalYs1"
+      ],
+      "prompt": "[relieved] Sir. The street's clear.",
+      "file": "post14_sergeant.mp3"
+    },
+    {
+      "q": 15,
+      "name": "Officer",
+      "generations": [
+        "Fdppp7eeIhbO1nSqb7mX"
+      ],
+      "prompt": "[softly] Good.",
+      "file": "post15_officer.mp3"
+    },
+    {
+      "q": 16,
+      "name": "Shopkeeper",
+      "generations": [
+        "8kg9WVcpAq5yPkzK63dh"
+      ],
+      "prompt": "[grateful] Thank you.",
+      "file": "post16_shopkeeper.mp3"
+    },
+    {
+      "q": 17,
+      "name": "Officer",
+      "generations": [
+        "NDIFcuGbm6iIRGY21a1R"
+      ],
+      "prompt": "[quietly] You're welcome.",
+      "file": "post17_officer.mp3"
+    },
+    {
+      "q": 18,
+      "name": "Sergeant",
+      "generations": [
+        "8X68qjcTcuFNSFTHGaF2"
+      ],
+      "prompt": "[questioning] What now, sir?",
+      "file": "post18_sergeant.mp3"
+    },
+    {
+      "q": 19,
+      "name": "Officer",
+      "generations": [
+        "qxdJPzFdL4ZJmnL9xnz5"
+      ],
+      "prompt": "[matter-of-fact] There'll be work elsewhere.",
+      "file": "post19_officer.mp3"
+    },
+    {
+      "q": 20,
+      "name": "Sergeant",
+      "generations": [
+        "0MCzAbnjIQheQ00Rbnx4"
+      ],
+      "prompt": "[respectfully] Yes, sir.",
+      "file": "post20_sergeant.mp3"
+    },
+    {
+      "q": 21,
+      "name": "Officer",
+      "generations": [
+        "AeiXI7QI3bpylOvo10rk"
+      ],
+      "prompt": "[gently] Let the people get home.",
+      "file": "post21_officer.mp3"
+    },
+    {
+      "q": 22,
+      "name": "Officer",
+      "generations": [
+        "iWVeEBan9UkwvY3UFeIA"
+      ],
+      "prompt": "[commanding] Come on, men.",
+      "file": "post22_officer.mp3"
+    }
+  ]
+}

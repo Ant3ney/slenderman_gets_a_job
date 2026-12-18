@@ -87,6 +87,7 @@ var _prelude := Prelude.new()
 var _sheet: Sheet
 var _starts := PackedFloat64Array()
 var _cuts := PackedStringArray()
+var _turns := PackedFloat64Array()
 var _end: float
 var _singers := 0
 var _mouth_opening := 0.0
@@ -102,6 +103,13 @@ func setup(sheet: Sheet) -> void:
 			_starts.append(Sheet.LEAD_WAKES_SECONDS)
 			_cuts.append("first_light")
 	_end = sheet.cues.back().shot_end
+	_turns.resize(_cuts.size() + 1)
+	for i in range(1, _cuts.size()):
+		if _cuts[i - 1] in PRELUDE or _cuts[i - 1] == "s06":
+			continue
+		var next := _starts[i + 1] if i + 1 < _starts.size() else _end
+		var limit := 0.45 * minf(_starts[i] - _starts[i - 1], next - _starts[i])
+		_turns[i] = minf(Camera.LEAD.get(_cuts[i], 0.0), limit)
 	_screen.size = Vector2i(BakeryUI.STAGE.size)
 	_screen.own_world_3d = true
 	_screen.render_target_update_mode = SubViewport.UPDATE_DISABLED
@@ -130,8 +138,10 @@ func present(seconds: float, reduced: bool) -> void:
 	_singers = LipSync.singers_for(cue.speaker)
 	_mouth_opening = LipSync.opening_for(cue.cue_id, t)
 	cast.visible = shot not in PRELUDE and shot != "s06"
+	camera.focus_plane.visible = cast.visible
 	_forest.visible = shot == "s06"
 	_prelude.visible = shot in PRELUDE
+	var fade := smoothstep(Sheet.FINAL_CHORD, _end, t)
 	if _prelude.visible:
 		_prelude.frame(camera, shot, t, u)
 	elif _forest.visible:
@@ -141,8 +151,16 @@ func present(seconds: float, reduced: bool) -> void:
 			Vector3(0.631, 1.265 + u * 0.651, 0.339), 38)
 	else:
 		camera.environment = cast.house.atmosphere
-		cast.frame(t, cue, _singers, _mouth_opening, u if cue.shot_id == 31 else 0.0)
-		camera.frame(cast, shot, t, u)
+		cast.frame(t, cue, _singers, _mouth_opening, fade)
+		var weight := 1.0
+		var elapsed := t - _starts[index]
+		if not reduced and _turns[index] > elapsed and index > 0:
+			camera.sample_neighbor(cast, _cuts[index - 1], _starts[index] - 0.001, 1.0)
+			weight = smoothstep(-_turns[index], _turns[index], elapsed)
+		elif not reduced and _turns[index + 1] > end - t and t < end:
+			camera.sample_neighbor(cast, _cuts[index + 1], end, 0.0)
+			weight = smoothstep(-_turns[index + 1], _turns[index + 1], end - t)
+		camera.frame(cast, shot, t, u, cue, reduced, weight)
 	var strength := 0.0
 	if cast.visible:
 		var lamps := cast.house._globs
@@ -151,8 +169,7 @@ func present(seconds: float, reduced: bool) -> void:
 			var uv := Vector2(-1, -1)
 			if lamps[i].visible and not camera.is_position_behind(p):
 				uv = camera.unproject_position(p) / Vector2(_screen.size)
-			var mask := smoothstep(0.0, 0.58, 1.0 - u) if cue.shot_id == 31 else 1.0
-			_lens.set_shader_parameter([&"centre", &"house_left", &"house_right"][i], Vector3(uv.x, uv.y, mask))
+			_lens.set_shader_parameter([&"centre", &"house_left", &"house_right"][i], Vector3(uv.x, uv.y, 1.0 - fade))
 		strength = 0.32 + 0.32 * smoothstep(15.8, 17.47, t) + 0.36 * smoothstep(121, 186, t)
 	_lens.set_shader_parameter(&"exposure", strength)
 	_screen.render_target_update_mode = SubViewport.UPDATE_ONCE

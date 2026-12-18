@@ -14,10 +14,10 @@ const MARKS := [
 	Vector3(5.36, 0, 0.71)
 ]
 const FINAL := [
-	Vector3(-1.47, 0, 2.639), Vector3(-4.81, 0, 1.984), Vector3(1.544, 0, 2.51),
-	Vector3(2.647, 0, 2.89), Vector3(4.435, 0, 1.339), Vector3(-3.802, 0, 2.582),
-	Vector3(-2.732, 0, 2.127), Vector3(3.411, 0, 2.751), Vector3(-5.813, 0, 0.578),
-	Vector3(5.83, 0, 0.678)
+	Vector3(-1.61, 0, 2.639), Vector3(-4.63, 0, 1.984), Vector3(1.65, 0, 2.51),
+	Vector3(2.59, 0, 2.89), Vector3(4.75, 0, 1.68), Vector3(-3.52, 0, 2.582),
+	Vector3(-2.72, 0, 2.127), Vector3(3.53, 0, 2.44), Vector3(-6.08, 0, 0.868),
+	Vector3(6.09, 0, 0.91)
 ]
 const STAGE := Vector3(-0.535, 0.624, -0.98)
 const WINGS := 130.065
@@ -29,6 +29,8 @@ var company := Node3D.new()
 var lead := Actor.new("bear")
 var wings: Array[Actor] = []
 var guests: Array[Actor] = []
+var markers := PackedFloat64Array()
+var _dancers: Array[Actor] = [lead]
 var _t: float
 var _pulse: float
 var _beat: float
@@ -54,6 +56,8 @@ func _ready() -> void:
 		guest.scale = Vector3.ONE * STATURE[i]
 		guests.append(guest)
 		company.add_child(guest)
+	_dancers.append_array(wings)
+	_dancers.append_array(guests)
 	var finish := ShaderMaterial.new()
 	finish.shader = preload("res://scripts/gameplay/tribunal/finish.gdshader")
 	_costumes.shader = finish.shader
@@ -63,6 +67,7 @@ func _ready() -> void:
 
 
 func frame(t: float, cue: Sheet.Cue, singers: int, mouth: float, fade: float) -> void:
+	var count := _music_beat(t)
 	_t = minf(t, TITLE)
 	_pulse = sin(PI * cue.phrase_progress(_t)) if t < TITLE and cue.line > 0 else 0.0
 	_accent = 0.0
@@ -73,6 +78,7 @@ func frame(t: float, cue: Sheet.Cue, singers: int, mouth: float, fade: float) ->
 	_final = smoothstep(174.305, 175.624, t)
 	_crescendo = _final * 0.47 + smoothstep(185.315, 188.14, t) * 0.294 + smoothstep(197.62, 200.245, t) * 0.236
 	_red = smoothstep(197.62, 205.92, t)
+	_dance(t, count)
 	company.visible = t >= 87.115
 	var solo := mouth if singers & LipSync.FREDDY else 0.0
 	var choir := mouth if singers & LipSync.COMPANY else 0.0
@@ -89,9 +95,33 @@ func frame(t: float, cue: Sheet.Cue, singers: int, mouth: float, fade: float) ->
 	if t >= 92.695 and t < 93.93 or t >= 147.955 and t < 148.915:
 		hero = guests[6].position
 	var key := smoothstep(Sheet.LEAD_WAKES_SECONDS, 16.419, t)
-	_costumes.set_shader_parameter(&"kicker", (0.12 + 0.45 * key + 0.49 * _crescendo) * (1.0 - fade))
+	_costumes.set_shader_parameter(&"kicker", (0.055 + 0.24 * key + 0.21 * smoothstep(63, WINGS, t)
+		+ 0.58 * _crescendo) * (1.0 - fade))
 	house.frame(t, lead.position, hero, key, smoothstep(WINGS, WINGS + 0.231, t),
-		_crescendo, _red, fade)
+		_crescendo, _red, fade, count)
+
+
+func _music_beat(t: float) -> float:
+	if markers.size() < 2:
+		return t / 0.46
+	var next := clampi(markers.bsearch(t), 1, markers.size() - 1)
+	return next - 1 + clampf(inverse_lerp(markers[next - 1], markers[next], t), 0.0, 1.0)
+
+
+func _dance(t: float, count: float) -> void:
+	# Return to the title pose between the kick line and the orchestral encore.
+	var dance := smoothstep(174.305, 176.915, t) - smoothstep(204.57, TITLE, t)
+	dance += smoothstep(206.618, 208.62, t) - smoothstep(216.953, 217.888, t)
+	dance += smoothstep(218.485, 220.022, t) - smoothstep(227.162, 227.835, t)
+	var energy := dance * (0.32 + 0.68 * _crescendo)
+	var kicks := smoothstep(188.0, 193.655, t)
+	var flight := clampf(inverse_lerp(227.5, Sheet.FINAL_CHORD, t), 0, 1)
+	var bend := smoothstep(227.162, 227.402, t) - smoothstep(227.402, 227.55, t)
+	bend += smoothstep(228.03, 228.18, t) - smoothstep(228.18, 228.55, t)
+	for dancer in _dancers:
+		dancer.dance.sample(dancer.role, count, energy, kicks)
+		dancer.dance.jump = 1.59 * flight * (1.0 - flight)
+		dancer.dance.bend = 0.167 * bend
 
 
 func _bear(mouth: float, cue: Sheet.Cue) -> void:
@@ -206,8 +236,10 @@ func _band(mouth: float) -> void:
 		var wake := smoothstep(start, start + 0.332, _t)
 		var unite := smoothstep(152.145, 153.573, _t)
 		var from_x: float = [-2.513, 1.351, 3.042][i]
-		var final_x: float = [-2.46, 1.837, 3.307][i]
+		var final_x: float = [-2.46, 1.837, 3.23][i]
 		var mark := Vector3(lerpf(from_x, final_x, unite), 0.624, -0.96 - i * 0.049 + unite * 0.542)
+		if i == 2:
+			mark.z += 0.295 * _final
 		var raise := _final + (0.28 + 0.17 * unite) * wake * _pulse
 		var tilt := (i - 1.419) * lerpf(12.2, -3.61, wake) + wake * _beat * (i - 0.5) * 4.0
 		var nod := lerpf(22, 0, wake) - _pulse * wake * 5.01 - _red * 4.9

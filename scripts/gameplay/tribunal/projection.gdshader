@@ -38,6 +38,9 @@ void fragment() {
 		vec3 grade = max(vec3(0.0), (frame - 0.152) * 1.109 + 0.132) + shadows;
 		grade = (grade + halo * 0.041) * (1.0 - 0.39 * vignette);
 		grade += glare(centre, UV) + glare(house_left, UV) + glare(house_right, UV);
+		// Hold back the marquee and crossing spots behind the lyrics.
+		float top = 1.0 - smoothstep(0.09, 0.24, UV.y);
+		grade *= 1.0 - 0.59 * top * (1.0 - smoothstep(0.16, 0.34, abs(offset.x)));
 		COLOR = vec4(mix(frame, grade, exposure), 1.0);
 	}
 }

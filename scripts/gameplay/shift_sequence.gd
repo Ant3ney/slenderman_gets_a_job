@@ -20,5 +20,9 @@ var entry: Button
 @abstract func stop() -> void
 
 
+func warm_up() -> void:
+	pass
+
+
 func play_coda() -> void:
 	coda_finished.emit()

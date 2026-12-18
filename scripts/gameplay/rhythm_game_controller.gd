@@ -11,6 +11,7 @@ const FIRST_TOUCH_SOURCE := -3
 @export_file("*.json") var chart_path := "res://resources/charts/slenderman_standard_draft.chart.json"
 @export var music_settings := AdaptiveMusicSettings.new()
 @export var allow_collapse := true
+@export var resume_count_in := false
 @export var horror_effects: PackedScene = HORROR_EFFECTS
 
 @onready var _transport: SongTransport = $SongTransport
@@ -45,6 +46,7 @@ var _fade_rhythm := true
 var _rhythm_visible := true
 var _rhythm_visibility_time := -HIGHWAY_FADE_SECONDS
 var _leaving := false
+var _resume_in := 0.0
 
 
 func _ready() -> void:
@@ -176,6 +178,14 @@ func pause_gameplay() -> void:
 func resume_gameplay() -> void:
 	paused = false
 	_hud.set_paused(false)
+	if resume_count_in and _started and not _song_ended and _rhythm_visible:
+		_resume_in = 3.0
+		_hud.count_in(3)
+		return
+	_resume_playback()
+
+
+func _resume_playback() -> void:
 	_sequence.set_paused(false)
 	if _lesson and _lesson.visible:
 		_sync_held()
@@ -194,6 +204,7 @@ func resume_gameplay() -> void:
 
 
 func restart_gameplay() -> void:
+	_resume_in = 0.0
 	if _lesson and _lesson.visible:
 		paused = false
 		_sequence.set_paused(false)
@@ -242,6 +253,15 @@ func stop_gameplay() -> void:
 func _process(delta: float) -> void:
 	if paused or not _started or _song_ended or _leaving or lost:
 		return
+	if _resume_in > 0.0:
+		_resume_in = maxf(0.0, _resume_in - delta)
+		# A practice pickup supplies the remaining beats of the count-in.
+		if _resume_in > maxf(0.0, scoring_start - _clock.sample()):
+			_hud.count_in(ceili(_resume_in))
+			return
+		_resume_in = 0.0
+		_hud.clear_feedback()
+		_resume_playback()
 	var time := _clock.sample()
 	if _judge:
 		_judge.advance(_judgment_time(time))
@@ -263,6 +283,8 @@ func _render(time: float) -> void:
 	_hud.modulate.a = alpha
 	_hud.set_readout_alpha(rhythm_alpha)
 	_hud.frame(time, _clock.duration())
+	if resume_count_in and time < scoring_start:
+		_hud.count_in(ceili(scoring_start - time))
 	_highway.render(time, time + GamePrefs.visual_offset_ms * 0.001 * playback_rate, _held_mask)
 	if _music_debug and _music_debug.visible:
 		_music_debug.frame(_music, _transport)
@@ -286,6 +308,8 @@ func _judgment_time(time: float) -> float:
 
 func _note_settled(_note: int, rating: ScoreManager.Judgment) -> void:
 	_score.record(rating)
+	if _hud.duet and rating == ScoreManager.Judgment.MISS:
+		_hud.judgment(rating, _clock.sample())
 	if allow_collapse and _transport.is_playing():
 		_music.record(rating, _clock.sample())
 
@@ -362,10 +386,10 @@ func _seek_debug(seconds: float) -> void:
 	if not _started or _song_ended or lost:
 		return
 	var previous := _clock.sample()
-	var time := clampf(previous + seconds, 0.0, maxf(0.0, _clock.duration() - 0.1))
+	var time := clampf(previous + seconds, _transport.start_offset, maxf(0.0, _clock.duration() - 0.1))
 	_music.shift_time(time - previous)
 	_clock.seek(time)
-	_reset_chart(_judgment_time(time))
+	_reset_chart(maxf(scoring_start, _judgment_time(time)))
 	_sync_held()
 	if _judge:
 		_judge.restore_held(_judgment_time(time), _held_mask)
@@ -471,7 +495,7 @@ func _on_controller_connection(device: int, connected: bool) -> void:
 
 
 func _accepting_notes() -> bool:
-	return not (paused or _leaving or lost or _song_ended) and (
+	return not (paused or _leaving or lost or _song_ended or _resume_in > 0.0) and (
 		_started or (_lesson != null and _lesson.handles_lane_input())
 	)
 

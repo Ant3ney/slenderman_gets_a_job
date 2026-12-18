@@ -1,6 +1,7 @@
 extends Node3D
 
 const Kit := preload("res://scripts/gameplay/passage/facets.gd")
+const Goods := preload("res://scripts/gameplay/bakery/goods.gd")
 const BRASS := Color("#d89e45")
 const IRON := Color("#443941")
 const ENAMEL := Color("#ffe4bf")
@@ -11,11 +12,42 @@ const CRUST := Color("#da7d2a")
 const FLOUR := Color("#ffe2b1")
 
 var _stock: Dictionary[String, Node3D] = {}
+var _steam := ShaderMaterial.new()
+
+
+func _init() -> void:
+	_steam.shader = preload("res://scripts/gameplay/tea/steam.gdshader")
+
+
+func tea(key: String, at: Vector3, yaw: float, time: float) -> void:
+	put(key, at, yaw)
+	var steam := "steam_" + key
+	if not _stock.has(steam):
+		var plume := MeshInstance3D.new()
+		var quad := QuadMesh.new()
+		quad.size = Vector2(0.26, 0.36)
+		plume.mesh = quad
+		plume.material_override = _steam
+		plume.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(plume)
+		_stock[steam] = plume
+	_stock[steam].position = at + Vector3.UP * 0.34
+	_stock[steam].show()
+	_steam.set_shader_parameter(&"elapsed", 0.0 if GamePrefs.reduced_motion else time)
 
 
 func clear() -> void:
 	for item: Node3D in _stock.values():
 		item.hide()
+
+
+func goods(key: String, kind: String, at: Vector3, angles := Vector3.ZERO, size := 1.0) -> Node3D:
+	if not _stock.has(key):
+		_stock[key] = Goods.make(self, kind)
+	var item := _stock[key]
+	item.transform = Transform3D(Basis.from_euler(angles * PI / 180.0).scaled(Vector3.ONE * size), at)
+	item.show()
+	return item
 
 
 func put(key: String, at: Vector3, yaw := 0.0) -> Node3D:

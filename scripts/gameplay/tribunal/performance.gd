@@ -25,6 +25,7 @@ func setup(game: RhythmGameController) -> void:
 	_stage.setup(_sheet)
 	game._hud.compact_readouts = true
 	if game._chart:
+		_stage.cast.markers = game._chart.markers
 		# Leave the full approach visible even at maximum positive visual offset.
 		_highway_start = game._chart.times[0] - NoteRenderer.APPROACH \
 			- GamePrefs.MAX_TIMING_OFFSET_MS * 0.001 - RhythmGameController.HIGHWAY_FADE_SECONDS
