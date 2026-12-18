@@ -13,6 +13,20 @@ The illustrations were made with the built-in OpenAI ImageGen tool for this proj
 | [Radio headset](../assets/art/ui/headphones.webp) | Headphone recommendation | A vintage wired headset with brass-trimmed ear cups and a short coiled cord. | 36,302 bytes |
 | [Slenderman scare](../assets/art/backgrounds/slenderman-scare.webp) | Musical collapse | The faceted baker leans into the camera in the sunrise bakery. | 81,568 bytes |
 
+## Slender Must Fall
+
+The [third number](../assets/art/tribunal/) uses the v2 low-poly style and Anthony’s character references. The opening returns to the tea break in `r15`. The memories use `s06`, `s15` and `s22` from the [bakery shots](../assets/art/screenplay/).
+
+The [camera script](../scripts/gameplay/tribunal/staging.gd) keys each cut to a [shot and lyric](../scripts/gameplay/tribunal/cue_sheet.gd). Keep matching stage positions across `asleep` and `first_light`, then `await` and `answer`. Freddy wakes alone. The rest of the band joins on “His bread”.
+
+The finale uses three transparent foreground images over `chorus`, `oath` and `crimson`. Keep the center open below the singers for the note lanes.
+
+| Foreground | Performers |
+| --- | --- |
+| [Left](../assets/art/tribunal/court_left.webp) | Three SOMA visitors and Pennywise |
+| [Center](../assets/art/tribunal/watchers.webp) | The wire figure and masked conductor |
+| [Right](../assets/art/tribunal/court_right.webp) | The Alien, Grunt, Brute and Bunker Beast |
+
 ## Generation prompts
 
 The five earlier illustrations shared this art direction.

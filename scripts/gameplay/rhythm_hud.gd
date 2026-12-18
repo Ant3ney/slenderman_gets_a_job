@@ -5,6 +5,8 @@ signal pause_requested
 
 const FEEDBACK_TIME := 0.62
 
+var compact_readouts := false
+
 var _scores: ScoreManager
 var _readouts := Control.new()
 var _score_label: Label
@@ -24,21 +26,10 @@ func setup(title: String, duration: float, practice: bool, scores: ScoreManager)
 	_scores = scores
 	_readouts.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	BakeryUI.place(self, _readouts, BakeryUI.STAGE)
-	BakeryUI.plaque(_readouts, Rect2(32, 30, 354, 79 if practice else 64))
-	BakeryUI.label(_readouts, title, Rect2(51, 34, 316, 50 if practice else 55), 40, &"Heading")
-	if practice:
-		BakeryUI.label(_readouts, "Practice", Rect2(53, 77, 303, 25), 19, &"Quiet")
-
-	var score_y := 128 if practice else 111
-	BakeryUI.plaque(_readouts, Rect2(32, score_y, 223, 135))
-	BakeryUI.label(_readouts, "Score", Rect2(51, score_y + 7, 90, 26), 19, &"Quiet")
-	_score_label = BakeryUI.label(_readouts, "0", Rect2(50, score_y + 26, 137, 43), 37, &"Heading")
-	_multiplier = BakeryUI.label(_readouts, "x1", Rect2(176, score_y + 24, 53, 42), 29, &"Accent", true)
-	BakeryUI.tint(_readouts, Color(BakeryUI.BRASS, 0.35), Rect2(51, score_y + 71, 185, 1))
-	BakeryUI.label(_readouts, "Combo", Rect2(51, score_y + 77, 91, 22), 18, &"Quiet")
-	BakeryUI.label(_readouts, "Accuracy", Rect2(154, score_y + 77, 82, 22), 18, &"Quiet")
-	_combo_label = BakeryUI.label(_readouts, "0", Rect2(51, score_y + 98, 92, 28), 24)
-	_accuracy = BakeryUI.label(_readouts, "--", Rect2(154, score_y + 98, 84, 28), 24)
+	if compact_readouts and not practice:
+		_compact_score(title)
+	else:
+		_standard_score(title, practice)
 
 	BakeryUI.plaque(_readouts, Rect2(824, 31, 284, 58))
 	_progress = ProgressBar.new()
@@ -61,6 +52,37 @@ func setup(title: String, duration: float, practice: bool, scores: ScoreManager)
 
 	_scores.changed.connect(_update_score)
 	_update_score()
+
+
+func _compact_score(title: String) -> void:
+	BakeryUI.plaque(_readouts, Rect2(32, 22, 354, 112))
+	BakeryUI.label(_readouts, title, Rect2(48, 21, 320, 51), 36, &"Heading")
+	BakeryUI.tint(_readouts, Color(BakeryUI.BRASS, 0.35), Rect2(49, 70, 319, 1))
+	BakeryUI.label(_readouts, "Score", Rect2(49, 74, 94, 20), 17, &"Quiet")
+	BakeryUI.label(_readouts, "Combo", Rect2(207, 74, 76, 20), 17, &"Quiet")
+	BakeryUI.label(_readouts, "Accuracy", Rect2(285, 74, 87, 20), 17, &"Quiet")
+	_score_label = BakeryUI.label(_readouts, "0", Rect2(49, 94, 106, 29), 24)
+	_multiplier = BakeryUI.label(_readouts, "x1", Rect2(157, 94, 42, 29), 22, &"Accent")
+	_combo_label = BakeryUI.label(_readouts, "0", Rect2(207, 94, 76, 29), 24)
+	_accuracy = BakeryUI.label(_readouts, "--", Rect2(285, 94, 87, 29), 24)
+
+
+func _standard_score(title: String, practice: bool) -> void:
+	BakeryUI.plaque(_readouts, Rect2(32, 30, 354, 79 if practice else 64))
+	BakeryUI.label(_readouts, title, Rect2(51, 34, 316, 50 if practice else 55), 40, &"Heading")
+	if practice:
+		BakeryUI.label(_readouts, "Practice", Rect2(53, 77, 303, 25), 19, &"Quiet")
+
+	var score_y := 128 if practice else 111
+	BakeryUI.plaque(_readouts, Rect2(32, score_y, 223, 135))
+	BakeryUI.label(_readouts, "Score", Rect2(51, score_y + 7, 90, 26), 19, &"Quiet")
+	_score_label = BakeryUI.label(_readouts, "0", Rect2(50, score_y + 26, 137, 43), 37, &"Heading")
+	_multiplier = BakeryUI.label(_readouts, "x1", Rect2(176, score_y + 24, 53, 42), 29, &"Accent", true)
+	BakeryUI.tint(_readouts, Color(BakeryUI.BRASS, 0.35), Rect2(51, score_y + 71, 185, 1))
+	BakeryUI.label(_readouts, "Combo", Rect2(51, score_y + 77, 91, 22), 18, &"Quiet")
+	BakeryUI.label(_readouts, "Accuracy", Rect2(154, score_y + 77, 82, 22), 18, &"Quiet")
+	_combo_label = BakeryUI.label(_readouts, "0", Rect2(51, score_y + 98, 92, 28), 24)
+	_accuracy = BakeryUI.label(_readouts, "--", Rect2(154, score_y + 98, 84, 28), 24)
 
 
 func frame(time: float, duration: float) -> void:

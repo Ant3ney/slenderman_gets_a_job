@@ -36,12 +36,12 @@ const SHOTS := [
 	{
 		"shot_id": 7, "section": "Instrumental", "start": 19.34, "speaker": "",
 		"camera_preset": "Stage wide", "cast_states": "All asleep", "lighting_preset": "Dark stage",
-		"visual_event": "Reveal the dormant trio", "notes": "",
+		"visual_event": "Reveal the four dormant performers", "notes": "",
 	},
 	{
 		"shot_id": 8, "section": "Instrumental", "start": 26.30, "speaker": "",
 		"camera_preset": "Face", "cast_states": "Lead wakes", "lighting_preset": "Amber key",
-		"visual_event": "Power up the ringmaster alone", "notes": "The lead wakes before Lights fade.",
+		"visual_event": "Freddy wakes alone", "notes": "The lead wakes before Lights fade.",
 	},
 	{
 		"shot_id": 9, "section": "Verse 1", "speaker": "Freddy",
@@ -144,7 +144,7 @@ const SHOTS := [
 	{
 		"shot_id": 17, "section": "Verse 8", "speaker": "Freddy",
 		"camera_preset": "Two shot", "cast_states": "Visitors listen", "lighting_preset": "Amber key",
-		"visual_event": "Single out the harlequin", "notes": "",
+		"visual_event": "Single out Pennywise", "notes": "",
 		"lines": [
 			[1, 116.88, 117.48, "Tell me"],
 			[2, 118.23, 119.37, "Old clown"],
@@ -156,7 +156,7 @@ const SHOTS := [
 	},
 	{
 		"shot_id": 18, "section": "Verse 9", "speaker": "Pennywise",
-		"camera_preset": "Floor close", "cast_states": "Harlequin answers", "lighting_preset": "Floor pool",
+		"camera_preset": "Floor close", "cast_states": "Pennywise answers", "lighting_preset": "Floor pool",
 		"visual_event": "Laugh and shrug", "notes": "",
 		"lines": [
 			[1, 128.81, 129.61, "I laugh"],
@@ -190,7 +190,7 @@ const SHOTS := [
 	{
 		"shot_id": 21, "section": "Verse 11", "speaker": "Company",
 		"camera_preset": "Company wide", "cast_states": "Wings power up", "lighting_preset": "Wings",
-		"visual_event": "Wake the pair on His bread", "notes": "Both side performers were inert through F20.",
+		"visual_event": "Wake Bonnie, Chica and Foxy on His bread", "notes": "All three stay dormant through F20.",
 		"lines": [
 			[1, 151.72, 152.53, "His bread"],
 			[2, 153.08, 154.05, "His choice"],

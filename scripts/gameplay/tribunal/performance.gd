@@ -22,6 +22,8 @@ var _subtitles: Control
 
 func setup(game: RhythmGameController) -> void:
 	_sheet = Sheet.new(game._clock.duration())
+	_stage.setup(_sheet)
+	game._hud.compact_readouts = true
 	if game._chart:
 		# Leave the full approach visible even at maximum positive visual offset.
 		_highway_start = game._chart.times[0] - NoteRenderer.APPROACH \
@@ -110,7 +112,7 @@ func sync(seconds: float) -> void:
 
 func _present() -> void:
 	var cue := _sheet.at(_time)
-	_stage.present(cue, _time, GamePrefs.reduced_motion)
+	_stage.present(_time, GamePrefs.reduced_motion)
 	_update_lyrics(cue)
 
 

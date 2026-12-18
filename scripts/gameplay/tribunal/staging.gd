@@ -1,156 +1,161 @@
-extends Node3D
+extends Control
 
 const Sheet := preload("res://scripts/gameplay/tribunal/cue_sheet.gd")
-const Street := preload("res://scripts/gameplay/tribunal/street.gd")
-const Venue := preload("res://scripts/gameplay/tribunal/venue.gd")
-const Company := preload("res://scripts/gameplay/tribunal/company.gd")
-
-const WIDE := Vector3(0, 3.1, 12.6)
-const CENTER := Vector3(0, 2.04, 0.5)
-const LEAD := Vector3(0, 3.37, -0.5)
-const FINAL := Vector3(0, 1.67, 12.4)
-
-var street := Street.new()
-var venue := Venue.new()
-var company := Company.new()
-var camera := Camera3D.new()
-var key := DirectionalLight3D.new()
+const ART := "res://assets/art/tribunal/%s.webp"
+const BAKERY := "res://assets/art/screenplay/%s.webp"
+const MEMORIES := ["r15", "s06", "s15", "s22"]
+const FOREGROUND := ["watchers", "court_left", "court_right"]
+const ENSEMBLE := ["chorus", "oath", "crimson"]
 
 
-func _ready() -> void:
-	camera.environment = Environment.new()
-	camera.environment.background_mode = Environment.BG_COLOR
-	camera.environment.background_color = Color("4a5067")
-	camera.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	camera.environment.ambient_light_color = Color("c4ccdf")
-	camera.environment.ambient_light_energy = 0.52
-	camera.far = 65.0
-	add_child(camera)
-	key.rotation_degrees = Vector3(-42, -30, 0)
-	key.shadow_enabled = true
-	key.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
-	key.directional_shadow_max_distance = 24.0
-	key.shadow_opacity = 0.72
-	add_child(key)
-	add_child(street)
-	add_child(venue)
-	add_child(company)
+class Shot:
+	var art: String
+	var start_zoom: float
+	var end_zoom: float
+	var focus: Vector2
+	var pan: float
+
+	func _init(image: String, first: float, last: float, x := 0.5, y := 0.35, travel := 0.0) -> void:
+		art = image
+		start_zoom = first
+		end_zoom = last
+		focus = Vector2(x, y)
+		pan = travel
 
 
-func present(cue: Sheet.Cue, seconds: float, reduced: bool) -> void:
-	var shot := cue.shot_id
-	var progress := cue.shot_progress(seconds)
-	var phrase := cue.phrase_progress(seconds)
-	var insert := _insert(shot, cue.line)
-	street.visible = insert != 0
-	venue.visible = not street.visible
-	company.visible = venue.visible and shot >= 7
-	if street.visible:
-		var dusk := smoothstep(-5.0, 0.0, seconds) if shot <= 4 else 0.0
-		key.light_color = Color("ffe3c2").lerp(Color("aab8d5"), dusk)
-		key.light_energy = lerpf(0.85, 0.52, dusk)
-		camera.environment.ambient_light_energy = 0.52
-		key.rotation_degrees = Vector3(-42, -30, 0)
-		street.present(camera, insert, progress, reduced)
+# Lines without a cut continue the preceding camera move.
+var _shots := {
+	"F01.0": Shot.new("r15", 1.00, 1.07, 0.44, 0.52),
+	"F02.0": Shot.new("window", 1.26, 1.00),
+	"F03.0": Shot.new("street", 1.33, 1.27, 0.00, 0.47, 1.00),
+	"F04.0": Shot.new("pizza", 1.00, 1.19, 0.5, 0.31),
+	"F05.0": Shot.new("dining", 1.09, 1.23, 0.02, 0.40, 0.86),
+	"F06.0": Shot.new("monitors", 1.19, 1.17, 0.02, 0.53, 0.98),
+	"F07.0": Shot.new("asleep", 1.00, 1.13, 0.4),
+	"F08.0": Shot.new("asleep", 2.00, 2.52, 0.38, 0.22),
+	"F09.1": Shot.new("solo", 1.19, 1.00, 0.00, 0.12),
+	"F09.3": Shot.new("dining", 1.27, 1.10, 0.22, 0.48),
+	"F09.4": Shot.new("pride", 1.00, 1.18, 0.46, 0.18),
+	"F10.1": Shot.new("respect", 1.14, 1.02),
+	"F10.3": Shot.new("s06", 1.08, 1.36, 0.02, 0.0),
+	"F11.1": Shot.new("s15", 1.08, 1.25, 0.10),
+	"F11.4": Shot.new("bow", 1.00, 1.14, 0.51),
+	"F11.6": Shot.new("reproach", 1.31, 1.41, 0.78, 0.28),
+	"F12.1": Shot.new("respect", 1.00, 1.13),
+	"F12.4": Shot.new("reproach", 1.00, 1.28, 0.92, 0.18),
+	"F13.1": Shot.new("creed", 1.00, 1.17, 0.4, 0.04),
+	"F14.1": Shot.new("doubt", 1.21, 1.00, 0.0, 0.12),
+	"F14.4": Shot.new("r15", 1.40, 1.47, 0.20),
+	"F14.5": Shot.new("s22", 1.31, 1.45, 0.27, 1.00),
+	"F14.6": Shot.new("turn", 1.12, 1.00, 0.32, 0.18),
+	"F15.1": Shot.new("summon", 1.00, 1.10, 0.15, 0.04, 0.55),
+	"F15.2": Shot.new("descent", 1.00, 1.17, 0.49, 0.54),
+	"F15.3": Shot.new("ascent", 1.00, 1.12),
+	"F16.4": Shot.new("threshold", 1.03, 1.11),
+	"F16.5": Shot.new("amnesia", 1.11, 1.02),
+	"F16.6": Shot.new("landing", 1.14, 1.00, 0.57),
+	"F17.1": Shot.new("duet", 1.00, 1.08, 0.2, 0.19),
+	"F17.4": Shot.new("grin", 1.00, 1.17, 0.77),
+	"F18.1": Shot.new("teeth", 1.05, 1.23, 0.52, 0.27),
+	"F18.3": Shot.new("clown", 1.14, 1.00),
+	"F19.4": Shot.new("counter", 1.00, 1.14, 0.31, 0.17),
+	"F20.1": Shot.new("soma", 1.08, 1.01),
+	"F20.2": Shot.new("alien", 1.01, 1.11, 0.28),
+	"F20.3": Shot.new("challenge", 1.00, 1.10, 0.47, 0.14),
+	"F20.4": Shot.new("exchange", 1.10, 1.00),
+	"F20.6": Shot.new("await", 1.08, 1.00),
+	"F21.1": Shot.new("answer", 1.00, 1.05, 0.30, 0.12),
+	"F21.4": Shot.new("skeptics", 1.00, 1.11, 0.73),
+	"F22.1": Shot.new("demand", 1.00, 1.14, 0.44, 0.22),
+	"F22.3": Shot.new("address", 1.09, 1.17, 0.0, 0.0),
+	"F22.4": Shot.new("soma", 1.65, 1.73, 0.49, 0.14),
+	"F22.5": Shot.new("amnesia", 1.69, 1.77, 0.53, 0.08),
+	"F22.6": Shot.new("address", 1.18, 1.06, 0.0, 0.0),
+	"F23.1": Shot.new("band", 1.00, 1.05, 0.30, 0.12),
+	"F23.2": Shot.new("united", 1.07, 1.00, 0.55),
+	"F23.5": Shot.new("teeth", 1.24, 1.38, 0.51, 0.43),
+	"F23.6": Shot.new("united", 1.00, 1.05),
+	"F24.1": Shot.new("judgment", 1.22, 1.31, 0.51, 0.18),
+	"F24.3": Shot.new("s22", 1.45, 1.62, 0.70, 1.0),
+	"F24.4": Shot.new("judgment", 1.00, 1.10),
+	"F25.1": Shot.new("chorus", 1.00, 1.04, 0.41, 0.0),
+	"F26.4": Shot.new("formation", 1.08, 1.00, 0.51, 0.28),
+	"F27.1": Shot.new("refuse", 1.00, 1.07, 0.33, 0.72),
+	"F28.4": Shot.new("diagonal", 1.11, 1.00, 0.26, 0.46),
+	"F29.1": Shot.new("oath", 1.00, 1.04, 0.41, 0.0),
+	"F30.4": Shot.new("crimson", 1.04, 1.08, 0.41, 0.0),
+	"F30.6": Shot.new("crimson", 1.08, 1.08, 0.41, 0.0),
+	"F31.0": Shot.new("crimson", 1.08, 1.00, 0.41, 0.0),
+}
+
+var _starts := PackedFloat64Array()
+var _cuts: Array[Shot] = []
+var _end: float
+var _index := -1
+var _backdrop: Texture2D
+var _guests: Array[Texture2D] = []
+var _progress: float
+var _reduced: bool
+
+
+func setup(sheet: Sheet) -> void:
+	# Decode the transparent layers before play so the first chorus needs only one upload.
+	for group in FOREGROUND:
+		_guests.append(load(ART % group))
+	for cue in sheet.cues:
+		if _shots.has(cue.cue_id):
+			_starts.append(cue.verified_start_seconds)
+			_cuts.append(_shots[cue.cue_id])
+		if cue.shot_id == 8:
+			# The only mid-instrumental cut is the first light on Freddy.
+			_starts.append(30.22)
+			_cuts.append(Shot.new("first_light", 2.52, 1.58, 0.38, 0.18))
+	_end = sheet.cues.back().shot_end
+
+
+func present(seconds: float, reduced: bool) -> void:
+	var index := maxi(_starts.bsearch(seconds, false) - 1, 0)
+	if index != _index:
+		_index = index
+		var art := _cuts[index].art
+		var path := BAKERY if art in MEMORIES else ART
+		_backdrop = load(path % art)
+	var end := _starts[index + 1] if index + 1 < _starts.size() else _end
+	_reduced = reduced
+	_progress = smoothstep(_starts[index], end, seconds)
+	queue_redraw()
+
+
+func _draw() -> void:
+	if not _backdrop:
 		return
-	key.light_color = Color("b8c6ed")
-	var assembly := smoothstep(104.91, 116.88, seconds)
-	var curtain := 1.0 - smoothstep(245.0, 255.8, seconds)
-	camera.environment.ambient_light_energy = (0.29 + 0.10 * assembly) * (0.62 + 0.38 * curtain)
-	key.light_energy = (0.19 + 0.25 * assembly) * curtain
-	key.rotation_degrees = Vector3(-26, -40, 0)
-	venue.light_stage(shot, progress, reduced)
-	if company.visible:
-		company.perform(shot, cue.line, progress, phrase, seconds, reduced)
-	if shot in [5, 6, 15, 16]:
-		venue.tour(camera, shot, progress, reduced)
-	else:
-		_stage_view(shot, cue.line, progress, reduced)
+	var shot := _cuts[_index]
+	var travel := 0.5 if _reduced else _progress
+	var zoom := lerpf(shot.start_zoom, shot.end_zoom, travel)
+	if _reduced and shot.art == "crimson":
+		zoom = 1.0
+	var anchor := shot.focus + Vector2(shot.pan * travel, 0.0)
+	var light := Color.WHITE
+	if shot.art == "asleep":
+		light = Color(0.64, 0.69, 0.80)
+	elif shot.art == "first_light" and not _reduced:
+		light = Color(0.71, 0.75, 0.85).lerp(Color.WHITE, smoothstep(0.0, 0.16, _progress))
+	elif _index == _cuts.size() - 1 and not _reduced:
+		light = Color.WHITE.lerp(Color(0.46, 0.38, 0.45), _progress)
+	draw_texture_rect(_backdrop, Rect2((1.0 - zoom) * size * anchor, zoom * size), false, light)
+	if shot.art in ENSEMBLE:
+		_draw_front_row(zoom, light)
 
 
-func _insert(shot: int, line: int) -> int:
-	if shot <= 4:
-		return shot
-	if shot == 10 and line >= 3:
-		return 10
-	if (shot == 11 and line <= 3) or (shot == 14 and line in [4, 5]):
-		return 11
-	if shot == 24 and line == 3:
-		return 22
-	return 0
-
-
-func _frame(eye: Vector3, aim: Vector3, fov: float) -> void:
-	camera.position = eye
-	camera.look_at(aim)
-	camera.fov = fov
-
-
-func _stage_view(shot: int, line: int, progress: float, reduced: bool) -> void:
-	var t := 0.5 if reduced else smoothstep(0.0, 1.0, progress)
-	match shot:
-		7:
-			_frame(Vector3(-4.2, 2.6, 10.3).lerp(Vector3(0, 3, 8.8), t), Vector3(0, 2.77, -1), 37)
-		8:
-			var face := Vector3(0, 3.32 + 0.48 * t, -0.65)
-			_frame(Vector3(-0.8, 3.55, 3.7).lerp(Vector3(0.18, 3.37, 2.56), t), face, 38)
-		9:
-			var push := 0.65 if reduced else smoothstep(0.14, 0.76, progress)
-			var eye := Vector3(4.5, 2.35, 12.0).lerp(Vector3(1.42, 2.21, 4.85), push)
-			_frame(eye, Vector3(0, 2.6, -1).lerp(LEAD, push), 38)
-		10:
-			_frame(Vector3(-2.5 + 0.7 * t, 3.5, 3.2), LEAD, 36)
-		11:
-			_frame(Vector3(1.0, 3.02, 4.1 - t), LEAD, 39)
-		12:
-			_frame(Vector3(-3.6, 2.65, 6.4).lerp(Vector3(-1.65, 3.69, 2.6), t), LEAD, 35)
-		13:
-			_frame(Vector3(1.15, 1.44, 11.6 - 5.4 * t), Vector3(0, 2.92, -1), 40)
-		14:
-			_frame(Vector3(3.4 - 5.8 * t, 3.18, 8.6 - t), Vector3(0.6 * t, 3.1, -1), 38)
-		17:
-			_frame(Vector3(-2.4 + t, 2.55, 8.65 - 0.6 * t), Vector3(-1.63, 2.52, 1.1), 37)
-		18:
-			_frame(Vector3(-1.55 - 0.63 * t, 1.2, 5.6), Vector3(-2.95, 1.58, 2.8), 39)
-		19:
-			_frame(Vector3(-2.7 + 0.37 * t, 2.85, 4.3), LEAD, 33)
-		20:
-			if line == 1:
-				_frame(Vector3(-3.75, 1.82, 5.9), Vector3(-4.72, 1.41, 1.05), 34)
-			elif line == 2:
-				_frame(Vector3(3.9, 1.3, 5.92), Vector3(4.35, 1.41, 1.2), 34)
-			else:
-				var pull := 1.0 if reduced else smoothstep(0.26, 0.88, progress)
-				_frame(Vector3(0.21, 3.65, 5.7).lerp(WIDE, pull), LEAD.lerp(CENTER, pull), 37)
-		21:
-			var slide := 0.0 if reduced else smoothstep(0.48, 1.0, progress)
-			_frame(WIDE + Vector3(0.78, 0.45, -0.43) * slide, CENTER, 37)
-		22:
-			if line == 4:
-				_frame(Vector3(-3.62, 1.67, 5.7), Vector3(-5.04, 1.53, 1.12), 36)
-			elif line == 5:
-				_frame(Vector3(3.02, 1.95, 5.62), Vector3(3.78, 1.56, 1.32), 36)
-			elif line == 6:
-				_frame(WIDE, CENTER, 37)
-			else:
-				_frame(Vector3(1.8 - t, 3.13, 5.6), LEAD, 37)
-		23:
-			_frame(Vector3(0, 3.9 - t, 13.35 - 1.55 * t), CENTER, 37)
-		24:
-			_frame(Vector3(-0.72 + t, 2.52, 7.7 - 3.0 * t), LEAD, 33)
-		25:
-			_frame(Vector3(-0.55 + t, 3.63 - 0.66 * t, 13.4 - 1.0 * t), CENTER, 37)
-		26:
-			_frame(Vector3(0, 1.45, 12.22 + 0.66 * t), CENTER, 39)
-		27:
-			_frame(Vector3(-1.5 + 1.55 * t, 3.45, 12.55), CENTER, 38)
-		28:
-			_frame(Vector3(3.38 - 1.7 * t, 5.36 + 1.8 * t, 12.25), Vector3(0, 1.85, 0.94), 37)
-		29:
-			_frame(Vector3(0, 3.48, 13.0).lerp(FINAL, t), CENTER, 37)
-		30:
-			var settle := 1.0 if reduced else smoothstep(0.0, 0.36, progress)
-			_frame(FINAL, CENTER, 37.0 - settle)
-		31:
-			var pull := 0.0 if reduced else t
-			_frame(FINAL + Vector3(0, 0.47, 2.7) * pull, CENTER, 36)
+func _draw_front_row(zoom: float, light: Color) -> void:
+	# Keep the two flanks outside the vanishing point of the note lanes.
+	var center_width := size.x * 0.58 * zoom
+	var center_height := center_width / _guests[0].get_size().aspect()
+	var center := Vector2(size.x * 0.445 - center_width / 2.0, size.y - center_height)
+	draw_texture_rect(_guests[0], Rect2(center, Vector2(center_width, center_height)), false, light)
+	var left := Vector2(size.x * 0.46 * zoom, 0.0)
+	left.y = left.x / _guests[1].get_size().aspect()
+	var right := Vector2(size.x * 0.43 * zoom, 0.0)
+	right.y = right.x / _guests[2].get_size().aspect()
+	draw_texture_rect(_guests[1], Rect2(size * Vector2(0.44, 1.0) - left, left), false, light)
+	draw_texture_rect(_guests[2], Rect2(size.x * 0.57, size.y * 1.06 - right.y, right.x, right.y), false, light)

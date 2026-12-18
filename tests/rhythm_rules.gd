@@ -152,7 +152,14 @@ func _check_slender_must_fall() -> void:
 	_expect(lyrics == 102 and scene._sheet.at(0.0).shot_id == 4, "Start at the facade and cover all seventeen stanzas")
 	_check_fall_charts(duration, scene._sheet.at(35.24).verified_start_seconds)
 	_expect(game._chart != null and game._judge != null, "Load a scored chart for Slender Must Fall")
-	var cast: Array = scene._stage.company.cast
+	var stage = scene._stage
+	var shots := {}
+	for start in stage._starts:
+		scene.sync(start)
+		var cue = scene._sheet.at(start)
+		shots[cue.shot_id] = true
+		_expect(stage._backdrop != null, "Load the artwork for %s" % cue.cue_id)
+	_expect(shots.size() == 31, "Cover every shot from the tea break to the release")
 	var motion := GamePrefs.reduced_motion
 	for reduced in [false, true]:
 		GamePrefs.reduced_motion = reduced
@@ -160,25 +167,30 @@ func _check_slender_must_fall() -> void:
 		scene.sync(22.0)
 		game._render(22.0)
 		_expect(is_zero_approx(game._highway.modulate.a), "Leave the instrumental introduction clear")
-		var sleeping := [cast[1].head.transform, cast[2].head.transform]
+		_expect(stage._backdrop.resource_path.ends_with("/asleep.webp"), "Start with all four performers asleep")
+		scene.sync(32.0)
+		_expect(stage._backdrop.resource_path.ends_with("/first_light.webp"), "Wake Freddy before the solo")
 		for time in [34.0, 35.24, 105.0, 151.71, 215.0, 244.0, 251.0]:
 			scene.sync(time)
 			game._render(time)
 			_expect(is_equal_approx(game._highway.modulate.a, 1.0) and game._highway._renderer._slot_count > 0,
 				"Show the approach, voices and instrumental ending at %.2f" % time)
 		scene.sync(151.71)
-		for i in [1, 2]:
-			_expect(cast[i].head.transform == sleeping[i - 1] and cast[i]._iris.emission_energy_multiplier == 0.0,
-				"Keep both wings dormant through the question")
+		_expect(stage._backdrop.resource_path.ends_with("/await.webp"), "Keep the band dormant through the question")
 		scene.sync(151.72)
-		_expect(scene._lyric.text == "His bread", "Activate on the first ensemble lyric")
-		for i in [1, 2]:
-			_expect(cast[i]._iris.emission_energy_multiplier > 0.0, "Light the wings immediately on the answer")
+		_expect(scene._lyric.text == "His bread" and stage._backdrop.resource_path.ends_with("/answer.webp"),
+			"Wake Bonnie, Chica and Foxy on the first ensemble lyric")
+		scene.sync(168.52)
+		_expect(stage._backdrop.resource_path.ends_with("/soma.webp"), "Point to the diver on the first And you")
+		scene.sync(169.97)
+		_expect(stage._backdrop.resource_path.ends_with("/amnesia.webp"), "Point to the Brute on the second And you")
 		scene.sync(239.0)
-		_expect(cast.size() == 12 and cast.all(func(actor: Node3D) -> bool: return actor.is_visible_in_tree()),
-			"Hold the entire company through the title")
+		_expect(stage._backdrop.resource_path.ends_with("/crimson.webp") and stage._guests.size() == 3
+			and not stage._guests.has(null), "Hold the band and all three crowd layers through the title")
+		var tableau: Texture2D = stage._backdrop
 		scene.sync(duration)
-		_expect(not scene._subtitles.visible and scene._sheet.at(duration).shot_id == 31, "Hold the stage to natural end")
+		_expect(not scene._subtitles.visible and scene._sheet.at(duration).shot_id == 31
+			and stage._backdrop == tableau, "Hold the stage to natural end")
 	GamePrefs.reduced_motion = motion
 	game.free()
 
