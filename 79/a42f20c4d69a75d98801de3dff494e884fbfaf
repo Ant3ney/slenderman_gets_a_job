@@ -1,0 +1,433 @@
+assets/art/tea/m10.webp.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-40
+assets/art/tea/m20.webp.import
+  s_cc648c00643f2f::t_2e320601c29bb5 1-40
+assets/art/tea/m18.webp.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-40
+assets/audio/dialogue/tea/TE_PRE05_ELI_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/art/tea/pre03.webp.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-40
+assets/audio/dialogue/tea/TE_PRE05_BEN_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/audio/song_clock.gd
+  s_cc648c00643f2f::t_adb7e6ba4acb59 15,49
+assets/audio/dialogue/tea/TE_PRE01_ELI_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+tests/tea_charts.gd.uid
+  s_cc648c00643f2f::t_2e320601c29bb5 1
+assets/audio/dialogue/tea/TE_PRE03_BEN_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/art/tea/m23.webp.import
+  s_cc648c00643f2f::t_2156c346ad17b6 1-40
+assets/audio/dialogue/tea/TE_POST01_TOMAS_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/gameplay/horror_feedback.gd
+  s_412fd8c634ef66::t_e6e89467b41a7e 12,16,22,43-44,100,103-108
+resources/charts/slender_must_fall_easy.chart.json
+  s_412fd8c634ef66::t_640e701965dd81 5,11-12,15-317,320-365
+docs/art-style/take-it-easy-prompts.json
+  s_cc648c00643f2f::t_bbebb91913ab73 1-286
+assets/audio/dialogue/tea/TE_PRE01_ELI_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+resources/charts/take_it_easy_hard.chart.json
+  s_cc648c00643f2f::t_dd04e3989c4863 12-13,16-41,57,111,149,172-174,236-237,308-309,333-334,337-341,349-350,376-377,379-381,383,385,387-388,390-392,394-396,398-402,404,407,409,411,413-415,417,420,522,595-599
+  s_cc648c00643f2f::t_20e1acd24d0824 1-11,14-15,42-56,58-110,112-148,150-171,175-235,238-307,310-332,335-336,342-348,351-375,378,382,384,386,389,393,397,403,405-406,408,410,412,416,418-419,421-521,523-594,600-715
+assets/audio/dialogue/tea/voice_manifest.json
+  s_cc648c00643f2f::t_2b04344f060037 5-6
+  s_cc648c00643f2f::t_3ff07335ca147e 1-4,7-345
+assets/art/tea/m13.webp.import
+  s_cc648c00643f2f::t_85c50af78b5a49 1-40
+assets/art/tea/m25.webp.import
+  s_cc648c00643f2f::t_85c50af78b5a49 1-40
+resources/charts/slender_must_fall_super_easy.chart.json
+  s_412fd8c634ef66::t_640e701965dd81 5,11-12,15-220,223-268
+assets/audio/dialogue/tea/TE_POST01_SLENDERMAN_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_PRE02_SLENDERMAN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_PRE03_BEN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_POST02_BEN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/art/tea/m14.webp.import
+  s_cc648c00643f2f::t_85c50af78b5a49 1-40
+assets/audio/dialogue/tea/TE_PRE03_TOMAS_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_PRE04_RUTH_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_POST01_BEN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+tests/rhythm_rules.gd
+  s_412fd8c634ef66::t_c4fe26a5543a87 143-144,146,154-160,174-175,178,180,185,187,190,192,194,198-201,209,221-224,231,236
+  s_cc648c00643f2f::t_754d9c498eb0bb 36-37,237-269,272-279
+  s_cc648c00643f2f::t_c235818c8a015c 270-271
+assets/art/tea/m11.webp.import
+  s_cc648c00643f2f::t_85c50af78b5a49 1-40
+assets/art/tea/m30.webp.import
+  s_cc648c00643f2f::t_2156c346ad17b6 1-40
+ai_context/presentation.md
+  s_412fd8c634ef66::t_4ab3eed82f5f71 27
+  s_412fd8c634ef66::t_182f8da421b020 11-12
+  s_412fd8c634ef66::t_62acfa56851954 19
+  s_cc648c00643f2f::t_ad933dcec276e6 28
+  s_412fd8c634ef66::t_8d778e63db71e7 26
+assets/audio/dialogue/tea/TE_POST03_RUTH_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/gameplay/tribunal/freddy_scare_mouth.gd.uid
+  s_412fd8c634ef66::t_642a5118600751 1
+assets/art/tea/m34.webp.import
+  s_cc648c00643f2f::t_2e320601c29bb5 1-40
+scripts/gameplay/rhythm_game_controller.gd
+  s_cc648c00643f2f::t_61e0b7f81fceaf 13,20-22,52,72,74-75,142-143,146-148,153-156,165-166,192-193,205-206,217,236-237,248-254,266,284,289,303-304,334-335
+  s_412fd8c634ef66::t_e6e89467b41a7e 14,73
+scripts/gameplay/tea/cue_sheet.gd.uid
+  s_cc648c00643f2f::t_61424cb8c44132 1
+assets/audio/dialogue/tea/TE_PRE06_BEN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/gameplay/input_judge.gd
+  s_cc648c00643f2f::t_adb7e6ba4acb59 16-19,57,86,110,132,136,150
+  s_cc648c00643f2f::t_77b83c2006860d 30-42
+assets/art/tea/m29.webp.import
+  s_cc648c00643f2f::t_2e320601c29bb5 1-40
+assets/audio/dialogue/tea/TE_POST03_SLENDERMAN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/art/tea/m07.webp.import
+  s_cc648c00643f2f::t_1286fa8fe79056 1-40
+assets/art/tea/pre01.webp.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-40
+assets/audio/dialogue/tea/TE_POST03_RUTH_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_PRE03_TOMAS_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_POST02_ELI_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_POST02_TOMAS_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_POST01_SLENDERMAN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/gameplay/tribunal/word_cues.gd.uid
+  s_412fd8c634ef66::t_642a5118600751 1
+assets/audio/dialogue/tea/TE_POST03_SLENDERMAN_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/gameplay/tea/cue_sheet.gd
+  s_cc648c00643f2f::t_dd04e3989c4863 168-170,173-176,178-182,184-185,187
+  s_cc648c00643f2f::t_eac228b7901018 196-198,201-202,205-206,210-212,215-216,219-220,224-226,229-230,233-234,238-240,243-244,251-253,256-257,260-261,265-267,270-271,274-275,279-281,284-285,288-289,293-295,298-299,302-303,307-309,312-313,316-317,321-323,326-327,330-331,335-337,340-341,344-345,349-351,354-355,358-359,363-365,368-369,372-373,377-379,382-383,386-387,391-393,396-397,400-401,405-407,410-411,414-415,419-421,424-425,428-429,433-435,438-439,442-443,447-449,452-453,456-457,461-463,466-467,470-471,475-477,480-481,484-485,489-491,494-495,498-499,503-505,508-509,512-513,517-519,522-523,526-527,531-533,536-537,540-541,545-547,550-551,554-555,559-561,564-565,568-569,573-575,578-579,582-583,587-589,592-593,596-597,601-603,606-607,610-611,615-616,619-620,623-624,628-630,633-634,637-638,642-644,647-648,651-652,656-658,661-662,665-666,670-672,675-676,679-680,684-686,689-690,693-694,698-700,703-704,707-708,712-714,717-718,721-722,726-728,731-732,735-736,740-742,745-746,749-750
+  s_cc648c00643f2f::t_b388d86e0682d8 1-167,171-172,177,183,186,188-195,199-200,203-204,207-209,213-214,217-218,221-223,227-228,231-232,235-237,241-242,245-250,254-255,258-259,262-264,268-269,272-273,276-278,282-283,286-287,290-292,296-297,300-301,304-306,310-311,314-315,318-320,324-325,328-329,332-334,338-339,342-343,346-348,352-353,356-357,360-362,366-367,370-371,374-376,380-381,384-385,388-390,394-395,398-399,402-404,408-409,412-413,416-418,422-423,426-427,430-432,436-437,440-441,444-446,450-451,454-455,458-460,464-465,468-469,472-474,478-479,482-483,486-488,492-493,496-497,500-502,506-507,510-511,514-516,520-521,524-525,528-530,534-535,538-539,542-544,548-549,552-553,556-558,562-563,566-567,570-572,576-577,580-581,584-586,590-591,594-595,598-600,604-605,608-609,612-614,617-618,621-622,625-627,631-632,635-636,639-641,645-646,649-650,653-655,659-660,663-664,667-669,673-674,677-678,681-683,687-688,691-692,695-697,701-702,705-706,709-711,715-716,719-720,723-725,729-730,733-734,737-739,743-744,747-748,751-752
+assets/art/tea/m01.webp.import
+  s_cc648c00643f2f::t_2e320601c29bb5 1-40
+assets/art/tea/m22.webp.import
+  s_cc648c00643f2f::t_85c50af78b5a49 1-40
+assets/art/tea/m21.webp.import
+  s_cc648c00643f2f::t_2156c346ad17b6 1-40
+scripts/ui/difficulty_menu.gd
+  s_cc648c00643f2f::t_adb7e6ba4acb59 23-26,31,39-42,46-75
+  s_cc648c00643f2f::t_a20a5466776a38 14-21,88-89
+  s_cc648c00643f2f::t_946111870899e0 76-77
+assets/art/tea/ben.webp.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-40
+assets/audio/dialogue/tea/TE_PRE04_SLENDERMAN_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/art/tea/m17.webp.import
+  s_cc648c00643f2f::t_2e320601c29bb5 1-40
+assets/art/tea/m04.webp.import
+  s_cc648c00643f2f::t_1286fa8fe79056 1-40
+assets/audio/dialogue/tea/effects_manifest.json
+  s_cc648c00643f2f::t_c96851e3509454 1-30
+scripts/gameplay/tea/workbench.gd
+  s_cc648c00643f2f::t_58dccbcf0fdfb2 18,132,140,150,152-153
+  s_cc648c00643f2f::t_a7ff58a9bfd35e 169
+  s_cc648c00643f2f::t_3e10088beb9e34 170,180,183-184
+  s_cc648c00643f2f::t_91aa94472e276d 28,34,40,44
+  s_cc648c00643f2f::t_d4f6d6ac090b78 123-125,160-161,165-167,182,185-186
+  s_cc648c00643f2f::t_fb26e81e9919fd 1-17,19-27,29-33,35-39,41,45-122,126-131,133-139,141-149,151,154-159,162-164,168,171-179,181,187-189
+  s_cc648c00643f2f::t_fd77bd9c652016 42-43
+assets/audio/dialogue/tea/TE_PRE05_BEN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_POST02_ELI_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/art/tea/m26.webp.import
+  s_cc648c00643f2f::t_2e320601c29bb5 1-40
+assets/art/tea/m12.webp.import
+  s_cc648c00643f2f::t_85c50af78b5a49 1-40
+scripts/gameplay/rhythm_hud.gd
+  s_cc648c00643f2f::t_61e0b7f81fceaf 29-30,59
+assets/audio/dialogue/tea/TE_PRE04_BEN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/ui/playbill.gd
+  s_cc648c00643f2f::t_5f65f6d784ebed 44-50,64-68
+scripts/gameplay/tea/dialogue.gd
+  s_cc648c00643f2f::t_eac228b7901018 9-20,24-41,45-65,69-80,82-90,94-102,104-112,116-127,133-144,148-165,167-169,173-187,189-194
+  s_cc648c00643f2f::t_dd04e3989c4863 8,21,23,42,44,66,68,81,91,93,103,113,115,128
+  s_cc648c00643f2f::t_d3fe2ee442e7ee 1-5,7,22,43,67,92,114,129-132,145-147,166,170-172,188,195-198
+  s_cc648c00643f2f::t_8c3ecda66fc7f7 6
+scripts/gameplay/tea/performance.gd.uid
+  s_cc648c00643f2f::t_61424cb8c44132 1
+assets/audio/dialogue/tea/TE_PRE05_TOMAS_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/gameplay/tribunal/staging.gd
+  s_412fd8c634ef66::t_8d778e63db71e7 116
+  s_412fd8c634ef66::t_725c95656469fd 4,94,101-102,106,131-134,154,164,169-176
+assets/art/tea/pre05.webp.import
+  s_cc648c00643f2f::t_2e320601c29bb5 1-40
+assets/art/tea/m16.webp.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-40
+assets/audio/dialogue/tea/TE_PRE01_SLENDERMAN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/gameplay/tribunal/cue_sheet.gd
+  s_412fd8c634ef66::t_640e701965dd81 5-6,24,29,34,39,44,53-58,66-71,79-84,92-97,105-110,118-123,131-133,141-143,151-156,164-166,174-176,184-189,197-202,210-215,223-228,236-241,249-251,259-261,269-271,279-281,289-291,299-301,305
+  s_412fd8c634ef66::t_97486d99881fe6 162
+assets/art/tea/m08.webp.import
+  s_cc648c00643f2f::t_85c50af78b5a49 1-40
+resources/charts/take_it_easy_easy.chart.json
+  s_cc648c00643f2f::t_dd04e3989c4863 12-13,16-32,41,69,88,101,131-132,172,185,188-191,196,207,209-211,213,216,218-220,222-224,226-229,233,236,238-240,284,297,338-342
+  s_cc648c00643f2f::t_20e1acd24d0824 1-11,14-15,33-40,42-68,70-87,89-100,102-130,133-171,173-184,186-187,192-195,197-206,208,212,214-215,217,221,225,230-232,234-235,237,241-283,285-296,298-337,343-458
+scripts/gameplay/tribunal/lip_sync.gd
+  s_412fd8c634ef66::t_75120ae368caba 5,86,100,187-189
+  s_412fd8c634ef66::t_326c38e990b870 1-4,6-85,87-99,101-186,190-213
+scripts/gameplay/tea/staging.gd
+  s_cc648c00643f2f::t_c235818c8a015c 75-79
+  s_cc648c00643f2f::t_abb62e18091ff0 1-3,5-12,16-20,22-23,28-59,61-74,80,82-88,91-113
+  s_cc648c00643f2f::t_814c854f096f5c 15
+  s_cc648c00643f2f::t_7cc52e46c88082 4,13-14,21,24-27,60,81,89-90
+assets/art/tea/m19.webp.import
+  s_cc648c00643f2f::t_85c50af78b5a49 1-40
+ai_context/screen-flow.md
+  s_cc648c00643f2f::t_ad933dcec276e6 6-8,10
+output/devlog-three-trays-before-tea/three-trays-before-tea.md
+  s_cc648c00643f2f::t_8317d585c1cbb4 19,23,31
+  s_cc648c00643f2f::t_be1e6dd63972bb 13
+  s_cc648c00643f2f::t_88d97282a9ace0 1-12,14-18,20-22,24-30
+resources/charts/slender_must_fall_hard.chart.json
+  s_412fd8c634ef66::t_640e701965dd81 5,11-12,15-759,762-807
+assets/audio/dialogue/tea/TE_PRE03_ELI_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_PRE04_RUTH_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/gameplay/tea/workbench.gd.uid
+  s_cc648c00643f2f::t_61424cb8c44132 1
+docs/art-direction.md
+  s_412fd8c634ef66::t_97486d99881fe6 22-23
+  s_cc648c00643f2f::t_ad933dcec276e6 32-35
+assets/art/tea/m09.webp.import
+  s_cc648c00643f2f::t_85c50af78b5a49 1-40
+scripts/gameplay/tea/poses.gd
+  s_cc648c00643f2f::t_f645ccb560a299 7,9-12,14,16-18,20,23,25,27-28,31,35
+  s_cc648c00643f2f::t_edc43d921c4a0e 51
+  s_cc648c00643f2f::t_517f034f4758fb 77-85,87
+  s_cc648c00643f2f::t_b214a6163d96bc 19,22,24,26,29-30,34,36
+  s_cc648c00643f2f::t_3c3d56bdf73da2 1-6,8,13,15,21,32-33,37-50,52-76,86,88-103
+assets/art/tea/post03.webp.import
+  s_cc648c00643f2f::t_2156c346ad17b6 1-40
+assets/art/tea/pre04.webp.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-40
+assets/audio/dialogue/tea/TE_PRE06_TOMAS_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_POST02_BEN_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_PRE03_SLENDERMAN_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_POST03_TOMAS_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scenes/gameplay/slender_must_fall.tscn
+  s_412fd8c634ef66::t_e6e89467b41a7e 1,10,22
+tests/tea_charts.gd
+  s_cc648c00643f2f::t_946ed9651dc3c6 9,38,48-51,74,81,90-93,132
+  s_cc648c00643f2f::t_7743aa547ea811 14-15,32,47,64-65,75,94-95,99,110-111,114-115,121-123,127-129,153-154,158-159
+  s_cc648c00643f2f::t_4e9e34b80ff35f 1-8,10-13,16-31,33-37,39-46,52-63,66-73,76-78,85-89,96-98,100-109,112-113,116-120,124-126,130-131,133-152,155-157
+  s_cc648c00643f2f::t_7453a4e7d90917 79-80,82-84
+assets/audio/dialogue/tea/TE_PRE05_TOMAS_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/gameplay/tea/dialogue.gd.uid
+  s_cc648c00643f2f::t_61424cb8c44132 1
+scripts/gameplay/tribunal/lip_sync.gd.uid
+  s_412fd8c634ef66::t_642a5118600751 1
+assets/audio/dialogue/tea/TE_PRE04_SLENDERMAN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+README.md
+  s_412fd8c634ef66::t_8d778e63db71e7 58
+  s_cc648c00643f2f::t_946ed9651dc3c6 64
+  s_cc648c00643f2f::t_ad933dcec276e6 3,60-63,65-66,74
+  s_412fd8c634ef66::t_eb31838dcc9681 59
+assets/art/tea/m24.webp.import
+  s_cc648c00643f2f::t_2156c346ad17b6 1-40
+ai_context/rhythm-and-audio.md
+  s_cc648c00643f2f::t_ad933dcec276e6 6,9
+  s_412fd8c634ef66::t_8d778e63db71e7 7
+  s_412fd8c634ef66::t_62acfa56851954 12-13
+  s_cc648c00643f2f::t_946ed9651dc3c6 8
+assets/art/tea/m40.webp.import
+  s_cc648c00643f2f::t_2156c346ad17b6 1-40
+assets/audio/dialogue/tea/TE_PRE02_ELI_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_POST02_SLENDERMAN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/sfx/freddy-scare-voiced.wav.import
+  s_412fd8c634ef66::t_1e8c757dae9e49 24
+  s_412fd8c634ef66::t_bc02e02692fe8f 1-23
+assets/art/tea/tomas.webp.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-40
+assets/audio/dialogue/tea/TE_PRE01_SLENDERMAN_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scenes/components/freddy_horror_feedback.tscn
+  s_412fd8c634ef66::t_e6e89467b41a7e 2-5,7-15
+  s_412fd8c634ef66::t_5bae4e335aec41 1,6,16
+assets/art/tea/m03.webp.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-40
+scripts/gameplay/rhythm_difficulty.gd
+  s_cc648c00643f2f::t_5f65f6d784ebed 41-48
+scripts/core/game.gd
+  s_cc648c00643f2f::t_5f65f6d784ebed 12,25,38-39,77-81,90-92,111-117,160,163,166-167
+resources/charts/slender_must_fall_normal.chart.json
+  s_412fd8c634ef66::t_640e701965dd81 5,11-12,15-537,540-585
+assets/audio/dialogue/tea/TE_PRE02_BEN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_PRE06_SLENDERMAN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+resources/charts/take_it_easy_super_easy.chart.json
+  s_cc648c00643f2f::t_20e1acd24d0824 1-11,14-15,26-29,31-46,48-57,59-64,66-82,84-99,101-109,111-116,118-119,123-126,128-132,137,139-140,142,146,150,154-156,158-159,161,163-182,184-198,200-214,216-225,231-346
+  s_cc648c00643f2f::t_dd04e3989c4863 12-13,16-25,30,47,58,65,83,100,110,117,120-122,127,133-136,138,141,143-145,147-149,151-153,157,160,162,183,199,215,226-230
+assets/art/tea/pre06.webp.import
+  s_cc648c00643f2f::t_2e320601c29bb5 1-40
+scripts/gameplay/tribunal/freddy_scare_mouth.gd
+  s_412fd8c634ef66::t_5bae4e335aec41 1-40
+scripts/audio/song_transport.gd
+  s_cc648c00643f2f::t_adb7e6ba4acb59 25-26,108,111-113
+assets/art/tea/m02.webp.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-40
+scripts/gameplay/tea/staging.gd.uid
+  s_cc648c00643f2f::t_61424cb8c44132 1
+resources/charts/take_it_easy_super_hard.chart.json
+  s_cc648c00643f2f::t_20e1acd24d0824 1-11,14-15,47-62,64-127,129-176,178-203,207-278,281-299,301-367,370-398,401-402,408-418,421-445,448,452,454,456,459,463,467,473,475-476,478,480,482,486,488-489,491-605,607-693,699-814
+  s_cc648c00643f2f::t_dd04e3989c4863 12-13,16-46,63,128,177,204-206,279-280,300,368-369,399-400,403-407,419-420,446-447,449-451,453,455,457-458,460-462,464-466,468-472,474,477,479,481,483-485,487,490,606,694-698
+assets/art/tea/m06.webp.import
+  s_cc648c00643f2f::t_1286fa8fe79056 1-40
+assets/art/tea/toast.webp.import
+  s_cc648c00643f2f::t_2156c346ad17b6 1-40
+output/devlog-three-trays-before-tea/three-trays-before-tea.html
+  s_cc648c00643f2f::t_be1e6dd63972bb 191-192
+  s_cc648c00643f2f::t_8317d585c1cbb4 190,193-194,202-203,210-211,224
+  s_cc648c00643f2f::t_88d97282a9ace0 1-189,195-201,204-209,212-223,225-226
+assets/art/tea/m39.webp.import
+  s_cc648c00643f2f::t_2156c346ad17b6 1-40
+assets/audio/dialogue/tea/TE_PRE02_TOMAS_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/gameplay/tribunal/word_cues.gd
+  s_412fd8c634ef66::t_326c38e990b870 1-108
+assets/audio/dialogue/tea/TE_PRE04_TOMAS_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/gameplay/tea/bench.gdshader
+  s_cc648c00643f2f::t_fb26e81e9919fd 1-10,13-14
+  s_cc648c00643f2f::t_fd77bd9c652016 11-12
+ai_context/index.md
+  s_412fd8c634ef66::t_182f8da421b020 12
+scripts/gameplay/tea/performance.gd
+  s_cc648c00643f2f::t_a95b9691bdcb48 1-2,5-25,27-46,50-53,55-56,59-69,71-72,74,76-129,131-143,147-165,169-225,227-236,238-268,270-281,284-295,297-304,306
+  s_cc648c00643f2f::t_d4f6d6ac090b78 3-4,282-283
+  s_cc648c00643f2f::t_edc43d921c4a0e 47-49
+  s_cc648c00643f2f::t_814c854f096f5c 26,70,73,75,144-146,166-168,296,305
+  s_cc648c00643f2f::t_77b83c2006860d 54,57-58,130,226,269
+  s_cc648c00643f2f::t_0098a15f9d60a7 237
+assets/audio/dialogue/tea/TE_POST02_SLENDERMAN_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_PRE02_BEN_02.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/audio/web_song.js
+  s_cc648c00643f2f::t_adb7e6ba4acb59 24,63,124,208-212
+scenes/gameplay/take_it_easy.tscn
+  s_cc648c00643f2f::t_5f65f6d784ebed 1-30
+assets/art/tea/pre02.webp.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-40
+resources/charts/slender_must_fall_super_hard.chart.json
+  s_412fd8c634ef66::t_640e701965dd81 5,11-12,15-979,982-1027
+assets/audio/dialogue/tea/TE_PRE04_ELI_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+resources/audio/take_it_easy.tres
+  s_cc648c00643f2f::t_5f65f6d784ebed 1-11
+assets/audio/dialogue/tea/TE_PRE03_SLENDERMAN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+ai_context/slender-must-fall-character-references.md
+  s_412fd8c634ef66::t_410a36d476192f 11,14,17
+  s_412fd8c634ef66::t_182f8da421b020 1-10,12-13,15-16,18-24
+assets/art/tea/m05.webp.import
+  s_cc648c00643f2f::t_1286fa8fe79056 1-40
+assets/audio/dialogue/tea/TE_PRE02_TOMAS_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+resources/charts/take_it_easy_normal.chart.json
+  s_cc648c00643f2f::t_20e1acd24d0824 1-11,14-15,36-49,51-94,96-124,126-143,147-193,196-205,207-251,254-271,274-275,281-285,287-303,306,310,312,314,317,321,325,331,333-334,336,338,340,344,346-347,349-429,431-485,491-606
+  s_cc648c00643f2f::t_dd04e3989c4863 12-13,16-35,50,95,125,144-146,194-195,206,252-253,272-273,276-280,286,304-305,307-309,311,313,315-316,318-320,322-324,326-330,332,335,337,339,341-343,345,348,430,486-490
+assets/art/tea/m15.webp.import
+  s_cc648c00643f2f::t_85c50af78b5a49 1-40
+assets/audio/dialogue/tea/TE_POST03_BEN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+scripts/gameplay/tea/bench.gdshader.uid
+  s_cc648c00643f2f::t_61424cb8c44132 1
+assets/audio/dialogue/tea/TE_PRE05_SLENDERMAN_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_PRE06_ELI_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+assets/audio/dialogue/tea/TE_POST03_ELI_01.mp3.import
+  s_cc648c00643f2f::t_61424cb8c44132 1-19
+.gitattributes
+  s_cc648c00643f2f::t_f83062b533582a 1-2
+assets/art/tea/m27.webp.import
+  s_cc648c00643f2f::t_746ff5335472b4 1-40
+assets/art/tea/m28.webp.import
+  s_cc648c00643f2f::t_88d06c7fc13073 1-40
+assets/art/tea/m31.webp.import
+  s_cc648c00643f2f::t_230547378bf353 1-40
+assets/art/tea/m32.webp.import
+  s_cc648c00643f2f::t_aad804d5139e90 1-40
+assets/art/tea/m33.webp.import
+  s_cc648c00643f2f::t_db5fbc032626a1 1-40
+assets/art/tea/m35.webp.import
+  s_cc648c00643f2f::t_8a6f11b3295c6a 1-40
+assets/art/tea/m36.webp.import
+  s_cc648c00643f2f::t_dc5fa3a4d2aa77 1-40
+assets/art/tea/m37.webp.import
+  s_cc648c00643f2f::t_207f2466d1a196 1-40
+assets/art/tea/m38.webp.import
+  s_cc648c00643f2f::t_eed840bef01ef6 1-40
+assets/art/tea/post01.webp.import
+  s_cc648c00643f2f::t_479a5d0d28d533 1-40
+assets/art/tea/post02.webp.import
+  s_cc648c00643f2f::t_6a9b118d77bb1f 1-40
+assets/art/tea/post04.webp.import
+  s_cc648c00643f2f::t_39c2698e5402ee 1-40
+assets/audio/dialogue/tea/bowl.mp3.import
+  s_cc648c00643f2f::t_5d17708f8b10f4 1-19
+assets/audio/dialogue/tea/pour.mp3.import
+  s_cc648c00643f2f::t_daf25d5ecedf9c 1-19
+assets/audio/dialogue/tea/room.mp3.import
+  s_cc648c00643f2f::t_eeced09b10782a 1-19
+assets/audio/music/take_it_easy.mp3.import
+  s_cc648c00643f2f::t_e8ad4517c7214e 1-19
+output/slenderman-gets-a-job-trailer-2.mp4
+  s_cc648c00643f2f::t_c6b82b7a47867d 1-3
+scripts/gameplay/tea/poses.gd.uid
+  s_cc648c00643f2f::t_f182376a758443 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "79a42f20c4d69a75d98801de3dff494e884fbfaf",
+  "prompts": {},
+  "sessions": {
+    "s_412fd8c634ef66": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28685-a7ef-7991-aa53-8c11b310860e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    },
+    "s_cc648c00643f2f": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28721-4d52-71a2-a123-df864675968e",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
