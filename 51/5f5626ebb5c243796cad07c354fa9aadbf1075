@@ -1,0 +1,256 @@
+scripts/gameplay/bakery/worker.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tribunal/performer.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scenes/components/freddy_horror_feedback.tscn
+  s_ceee03c287a7d6::t_6838385ac6968b 1,9
+scripts/gameplay/tribunal/camera.gd
+  s_ceee03c287a7d6::t_8caac8909d5014 55,70-80,82-84
+  s_ceee03c287a7d6::t_79396178c4b92c 1-25,28-35,38-54,56-68,85-118
+  s_ceee03c287a7d6::t_23e8d12e88f7d2 26-27,36-37,69,81
+scripts/gameplay/bakery/bakery.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tribunal/prelude.gd
+  s_ceee03c287a7d6::t_4ca78acdb4d422 53
+  s_ceee03c287a7d6::t_02b27b25fb1b68 1-6,8-16,18-26,28-47,55,57-59,62-70,72-103,114-125
+  s_ceee03c287a7d6::t_926dae7f9cac14 7,17,27
+  s_ceee03c287a7d6::t_e0f35e0e5333b4 48-50,54,60-61,71,104-113
+  s_ceee03c287a7d6::t_f642a290ca2075 51-52,56
+scripts/gameplay/bakery/market_day.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tribunal/company.gd
+  s_ceee03c287a7d6::t_5a8e7dddae6d9f 1-11,14-17,20-34,36-38,40-56,63-67,72-91,93-101,104-107,110-119,121-166,172-180,199-220,243-274,284-309,382-390
+  s_ceee03c287a7d6::t_638df84b61d576 57-58,60-61
+  s_ceee03c287a7d6::t_8caac8909d5014 194
+  s_ceee03c287a7d6::t_366cfd144e6066 39,59,62,92,275-277,280,310-314
+  s_ceee03c287a7d6::t_7a9fc712fbb377 18-19,35,68-71,109,120,167-171,181-193,195-198,221-242,279,281-283,315-381
+  s_ceee03c287a7d6::t_23e8d12e88f7d2 12-13,102-103,108,278
+scripts/gameplay/tribunal/masks.gd
+  s_ceee03c287a7d6::t_ec0cd98fe5a4db 1-120,129,152-153,166-199,202-203,207-232,248
+  s_ceee03c287a7d6::t_65e8540b3f2601 121-128,130-151,154-165,200-201,204-206,233-247,249-259
+scenes/components/horror_feedback.tscn
+  s_ceee03c287a7d6::t_6838385ac6968b 7,13
+scripts/gameplay/bakery/scare.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tribunal/costume.gd
+  s_ceee03c287a7d6::t_1d8b0e03542696 1-64,66-69,77-103,109-157,164-248
+  s_ceee03c287a7d6::t_366cfd144e6066 65,70-76,104-108,158-163
+scripts/gameplay/tea/performance.gd
+  s_ceee03c287a7d6::t_c59b0bd7f5df09 32-33,122,174-176,187-188,194-195
+scripts/gameplay/bakery/joinery.gd
+  s_ceee03c287a7d6::t_b0ba60cd4e1af1 143-183,186-202,204-214
+  s_ceee03c287a7d6::t_2b694a25448624 1-6,8-21,29-35,37-95,116-142
+  s_ceee03c287a7d6::t_e83c014c387bb9 7,22-28,36,96-115,203
+  s_ceee03c287a7d6::t_f7b854b8f16131 184-185
+scripts/gameplay/tribunal/ruins.gd
+  s_ceee03c287a7d6::t_ddd6d3876ba90f 1-52,55-59,62-64,67-69,72-112,114-120,130-131,133-185
+  s_ceee03c287a7d6::t_6a9c83ff5b8019 186-330
+  s_ceee03c287a7d6::t_e0f35e0e5333b4 53-54,60-61,65-66,70-71,113,121-129,132
+scripts/gameplay/tribunal/glass.gdshader
+  s_ceee03c287a7d6::t_f3d60522f0eb90 1-10
+scripts/gameplay/tea/scenes.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tribunal/company.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tribunal/finish.gdshader.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tribunal/theatre.gd
+  s_ceee03c287a7d6::t_f4c055a9c263be 188,229-231,240-242,263,302,308,312,315,317,333
+  s_ceee03c287a7d6::t_a72ab522d9cb40 100
+  s_ceee03c287a7d6::t_2372376814b411 1-16,18-37,39-99,101-124,183-187,189-228,232-239,243-262,264-292,294-300,303-307,309,311,313-314,316,318-321,324-330,334-336
+  s_ceee03c287a7d6::t_8caac8909d5014 38,125-144,146-166,168-181
+  s_ceee03c287a7d6::t_23e8d12e88f7d2 17,145,167,182,293
+  s_ceee03c287a7d6::t_6c28bb490edcbd 301,310,322-323,331-332
+scripts/gameplay/tribunal/theatre.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+ai_context/index.md
+  s_ceee03c287a7d6::t_62b261acc88998 11
+docs/art-direction.md
+  s_ceee03c287a7d6::t_62b261acc88998 14,24
+scripts/gameplay/eli_flow_shot.gd
+  s_ceee03c287a7d6::t_904873fad0f3f4 2,4-6,15,25-34,36-41,45-49,51-57,59-60,62-63
+  s_ceee03c287a7d6::t_d0dbd51d008eed 35,43-44,58,61,64
+  s_ceee03c287a7d6::t_a9feaa95475eab 42
+output/devlog-three-trays-before-tea/screenshots/ben-takes-the-trays.jpg.import
+  s_ceee03c287a7d6::t_ff224df9922036 1-40
+scripts/gameplay/horror_feedback.gd
+  s_ceee03c287a7d6::t_6838385ac6968b 18-19,27-29,37,92,107-114,116-117,119-120,128-140,157
+scripts/gameplay/tribunal/costume.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+assets/art/screenplay/slow_motion.gdshader
+  s_ceee03c287a7d6::t_55a7364cd7fab8 22-23,29
+scripts/gameplay/tribunal/kit.gd
+  s_ceee03c287a7d6::t_ec0cd98fe5a4db 1-26
+scripts/gameplay/tribunal/ruins.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/bakery/goods.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tea/staging.gd
+  s_ceee03c287a7d6::t_c59b0bd7f5df09 4-5,7,11-17,21-26,50-51,54,57-60,63-69,73,75-77,80-81,84-88,90-100
+  s_ceee03c287a7d6::t_02e18d1d32fe88 52-53
+  s_ceee03c287a7d6::t_12aaa5f9ce2c7b 55-56
+scripts/gameplay/bakery/blocking.gd
+  s_ceee03c287a7d6::t_b6a487868519f6 1-40,78-187,189-198,200-243
+  s_ceee03c287a7d6::t_2810df643817c1 41-77,188,199
+scripts/gameplay/bakery/winter.gd
+  s_ceee03c287a7d6::t_62f9234d92e158 1-79
+scripts/gameplay/tea/poses.gd
+  s_ceee03c287a7d6::t_02e18d1d32fe88 20,29,34,201,349-352,354-357,376-379,383-384,396-397,450-533
+  s_ceee03c287a7d6::t_0662ead70236be 14,27
+  s_ceee03c287a7d6::t_ba898468bb8f79 341-348,358-359,362-363,366-375,381-382,386,389,391-393,395,407-412
+  s_ceee03c287a7d6::t_c15edf50b5c17e 1,4-6,8-13,15-19,21-26,28,30-33,35-45,66-68,70-72,75-88,91-93,95,97,99-106,108,131,133,135-142,144,146-156,158-160,162-176,182-188,200,203-205,207,210,212-215,218,221,224-243,245-249,252,265-266,268,270,276-278,280-281,290-292,296,300-301,306-322,327-333,335-336,338-340,440
+  s_ceee03c287a7d6::t_6c4ca8ebbc213f 48-65,89,132,134,190-199,208-209,222,250-251,253-264,271-275,282-283,285-289,293-295,297-299,302-304
+  s_ceee03c287a7d6::t_f0c94db94bfde8 94,96,98,107,109-130,143,145,157,161,177-181,189,202,206,211,216-217,219-220,223,244,267,269,279,284,305,323-326,334,337,353,360-361,364-365,380,385,387-388,390,394,398-406,413-431,433-439,441-449,534-535
+scripts/gameplay/tribunal/performer.gd
+  s_ceee03c287a7d6::t_366cfd144e6066 41,71-72,79-81,87,105-112,114-120
+  s_ceee03c287a7d6::t_572053d24c8a97 1-40,42-70,73-78,82-86,88-104,121-143
+  s_ceee03c287a7d6::t_5785c76b136957 113
+scripts/gameplay/bakery/scare.gd
+  s_ceee03c287a7d6::t_ea07a017216d6c 8-9,13-14,17-18
+  s_ceee03c287a7d6::t_6838385ac6968b 1-7,10-12,16
+  s_ceee03c287a7d6::t_f6d5d62a9e1563 15
+scripts/gameplay/bakery/bakery.gd
+  s_ceee03c287a7d6::t_e83c014c387bb9 68,70,72
+  s_ceee03c287a7d6::t_ba0ed44c824ff5 1-67,69,71,73-108
+scripts/gameplay/bakery/goods.gd
+  s_ceee03c287a7d6::t_af2885d407cdd0 1-94,96-100
+  s_ceee03c287a7d6::t_0c4bd68b1052cd 95
+scripts/gameplay/morning_rush_screenplay.gd
+  s_ceee03c287a7d6::t_ca653105aa177e 38-41
+scripts/gameplay/bakery/joinery.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tea/properties.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tribunal/prelude.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tribunal/performance.gd
+  s_ceee03c287a7d6::t_23e8d12e88f7d2 83-84,86-89
+  s_ceee03c287a7d6::t_a72ab522d9cb40 75,80,82,85,94
+ai_context/presentation.md
+  s_ceee03c287a7d6::t_62b261acc88998 17-28
+scripts/gameplay/bakery_sequence.gd
+  s_ceee03c287a7d6::t_47055c7c62461d 12,38-40
+  s_ceee03c287a7d6::t_430c4778a8afeb 31-37,41-45,132,170-171,211-212,224-225,231,235-236,250,264,268-270
+scripts/gameplay/tribunal/camera.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tribunal/glass.gdshader.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+assets/art/eli-flow/workbench.gdshader
+  s_2955b69c9b39c0::t_408622c53d4697 8-15
+scripts/gameplay/bakery/count_it_true.gd
+  s_ceee03c287a7d6::t_1d0321bc8c5ba8 208-209,212,276-277,369-370,388
+  s_ceee03c287a7d6::t_d47b6c10f291f0 210
+  s_ceee03c287a7d6::t_36120d6c7470e0 240-271,273-275,278-335,337-344,348,353-362,364-368,371-379,382-384,389-408,413-432,436
+  s_ceee03c287a7d6::t_9d458f7438fc87 1-6,8-20,32-150,152-191,193-194,197-207,211,213-239
+  s_ceee03c287a7d6::t_53d2b35c1e7faa 7,151,192,195-196,272,336,345-347,349-352,363,380-381,385-387
+  s_ceee03c287a7d6::t_895da50c85e0fc 21-31,409-412,433-435
+scripts/gameplay/bakery/count_it_true.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/bakery/market_day.gd
+  s_ceee03c287a7d6::t_e3a8dfbe69ca5b 1-2,4-36,39,47,49-51,53-92,94-212,215-229,232-239,241-242,244-270,272-280,282-295,299-301,303-308,314-317
+  s_ceee03c287a7d6::t_36fd4b1ba8ce4c 3,37-38,40-46,48,52,93,213-214,230-231,240,243,271,281,296-298,302,309-313,330,348-355,360-362,378-379
+  s_ceee03c287a7d6::t_cfeab928773c25 318-329,331-347,356-359,363-377,380-435
+scripts/gameplay/bakery/street.gd
+  s_ceee03c287a7d6::t_e96f3c8e166c82 14,17-20,55-56,100-116
+  s_2955b69c9b39c0::t_408622c53d4697 1-13,15-16,21-39,41-42,45-54,57-99
+  s_ceee03c287a7d6::t_e0f35e0e5333b4 40,43-44
+output/devlog-three-trays-before-tea/screenshots/bakery-chorus.jpg.import
+  s_ceee03c287a7d6::t_ff224df9922036 1-40
+output/devlog-three-trays-before-tea/screenshots/the-stage-wakes.jpg.import
+  s_ceee03c287a7d6::t_ff224df9922036 1-40
+scripts/gameplay/tribunal/beam.gdshader.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/bakery/winter.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tribunal/staging.gd
+  s_ceee03c287a7d6::t_a72ab522d9cb40 5-8,10-74,77-82,84-85,88-89,98,100,103,105-112,114-116,119-120,126-133,137-145,158
+  s_ceee03c287a7d6::t_f4c055a9c263be 9,86,113,134-136
+  s_ceee03c287a7d6::t_7d13c27255780c 83,117-118,146-157
+scripts/gameplay/tribunal/freddy_scare_mouth.gd
+  s_ceee03c287a7d6::t_ea07a017216d6c 23,26-31,62,93,97-98
+  s_ceee03c287a7d6::t_6838385ac6968b 1,4-5,12-13,17-22,24-25,32,35-40,43-54,61,63-84,87-92,94-95,99
+  s_ceee03c287a7d6::t_5feb39c5f68cc0 55-60,96
+AGENTS.md
+  s_ceee03c287a7d6::t_62b261acc88998 9-12
+output/devlog-three-trays-before-tea/screenshots/phone-static.jpg.import
+  s_ceee03c287a7d6::t_ff224df9922036 1-40
+ai_context/rhythm-and-audio.md
+  s_ceee03c287a7d6::t_62b261acc88998 18
+scripts/gameplay/tribunal/kit.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tribunal/beam.gdshader
+  s_ceee03c287a7d6::t_2372376814b411 1-12,17
+  s_ceee03c287a7d6::t_638df84b61d576 13-16
+scripts/gameplay/tribunal/projection.gdshader
+  s_ceee03c287a7d6::t_69e49048f3d19f 1-8,15,18-30,35-38,42-43
+  s_ceee03c287a7d6::t_a743e874f57f6e 9-14,16-17,31-34,39-41
+scripts/gameplay/bakery_screenplay.gd
+  s_ceee03c287a7d6::t_1386d7bdad232a 66
+README.md
+  s_ceee03c287a7d6::t_62b261acc88998 98,108,110
+scripts/gameplay/tribunal/projection.gdshader.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/bakery/street.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/cinematic_director.gd
+  s_ceee03c287a7d6::t_6af2e0c7629006 7-10,16,20-23,25,27-29,32,36-56,59-60,62-70,78-79,85-88,100,102-104,106-134
+  s_ceee03c287a7d6::t_27b235fc8d7690 61
+scripts/gameplay/bakery/worker.gd
+  s_2955b69c9b39c0::t_408622c53d4697 1-23,25-89,100-202
+  s_ceee03c287a7d6::t_aa6a35c813fed7 24,90-99,213,215-216,295-298,329-347,349-352
+  s_ceee03c287a7d6::t_276f71fb14d236 203-212,214,217-294,299-328,348
+scripts/gameplay/bakery/blocking.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+scripts/gameplay/tea/scenes.gd
+  s_ceee03c287a7d6::t_0b495bf8fcd3a1 1-58,60-71,74,80-81,83-90,96-112,114-117,124-143,145-155,159-179,181,183-184,189
+  s_ceee03c287a7d6::t_0662ead70236be 190-194,196-229,240-243,245-256,260-269,272-293
+  s_ceee03c287a7d6::t_a414ec87ec0efb 59,72-73,75-79,82,91-95,113,118-123,144,156-158,180,182,185-188,195,230-239,244,257-259,270-271
+scripts/gameplay/tea/properties.gd
+  s_ceee03c287a7d6::t_02e18d1d32fe88 29-37
+  s_ceee03c287a7d6::t_0662ead70236be 227-228,233-234
+  s_ceee03c287a7d6::t_f93bea6e7bbdd5 1-24,48-65,67-77,80-189
+  s_ceee03c287a7d6::t_6c4ca8ebbc213f 25-28,38-45,66
+  s_ceee03c287a7d6::t_ba898468bb8f79 46-47,190-226,229-232,235
+  s_ceee03c287a7d6::t_1e0ad61f26ddb9 78-79
+scripts/gameplay/tribunal/finish.gdshader
+  s_ceee03c287a7d6::t_7d13c27255780c 4-36,48-50,52
+  s_ceee03c287a7d6::t_a4524a94b4d24d 1-3,37-47,51,53
+scripts/gameplay/tribunal/masks.gd.uid
+  s_ceee03c287a7d6::t_ff224df9922036 1
+tests/rhythm_rules.gd
+  s_ceee03c287a7d6::t_8aa57ed67a70cf 169-174,183,185,191-195,197-198,200-201,204,206,208-213,215-216,219,222-225,275-282,287,289-294,321,372-384,394-409
+source_assets_01/vs_01/vs_01.blend.import
+  s_bf3fcfbe094e91::t_a6592b5e708868 1-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "515f5626ebb5c243796cad07c354fa9aadbf1075",
+  "prompts": {},
+  "sessions": {
+    "s_2955b69c9b39c0": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287b9-61e1-7123-aae4-35077a6ada8f",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    },
+    "s_bf3fcfbe094e91": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a287c7-7576-79a3-8220-f693bee8ea14",
+        "model": "unknown"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    },
+    "s_ceee03c287a7d6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28772-2d4b-7202-a980-06860fbad095",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
