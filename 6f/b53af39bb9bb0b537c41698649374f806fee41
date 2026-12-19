@@ -1,0 +1,267 @@
+assets/audio/dialogue/courtroom/gavel.wav.import
+  s_3ec1e81161e7a8::t_62de252cc8485e 1-24
+tests/courtroom.gd.uid
+  s_3ec1e81161e7a8::t_70a82e15bb6a84 1
+scripts/gameplay/courtroom/gallery.gd
+  s_3ec1e81161e7a8::t_fad0600633dfda 1-123,125-126,129-186
+  s_3ec1e81161e7a8::t_dd2e16d8723bf9 127-128
+  s_3ec1e81161e7a8::t_c84921ec1273fa 124
+scripts/gameplay/courtroom/court.gd
+  s_3ec1e81161e7a8::t_8868fdbe3339cf 21,30-33,97,100,103-104,106-107,113-115,122,246,284,296
+  s_3ec1e81161e7a8::t_46b0b960ea29aa 1-20,22-29,34-96,99,101-102,116-121,123-126,128-169,171-173,175-185,187-190,192-210,212,214-219,222,226-234,236-237,243,245,247-269,271-279,281-282,285-290,293
+  s_3ec1e81161e7a8::t_577a64dbfb07e5 98,127,170,174,211,220-221,241-242,280
+  s_3ec1e81161e7a8::t_83d80adbbafd89 105,108-112
+  s_3ec1e81161e7a8::t_0f29937602a4e4 186,191,213,223-225,235,238-240,244,270,283,291-292,294-295
+scripts/gameplay/courtroom/dialogue.gd.uid
+  s_3ec1e81161e7a8::t_62de252cc8485e 1
+scripts/gameplay/courtroom/performance.gd.uid
+  s_3ec1e81161e7a8::t_70a82e15bb6a84 1
+scripts/gameplay/courtroom/chamber.gd.uid
+  s_3ec1e81161e7a8::t_62de252cc8485e 1
+scripts/gameplay/courtroom/paneling.gdshader
+  s_3ec1e81161e7a8::t_d0f15642e3b536 1-45
+scripts/gameplay/courtroom/herald.gd.uid
+  s_3ec1e81161e7a8::t_70a82e15bb6a84 1
+scripts/gameplay/courtroom/court.gd.uid
+  s_3ec1e81161e7a8::t_70a82e15bb6a84 1
+scripts/gameplay/courtroom/vocals.gd.uid
+  s_3ec1e81161e7a8::t_62de252cc8485e 1
+scripts/gameplay/courtroom/courtroom_vocal_map.gd
+  s_3ec1e81161e7a8::t_36b0e73dfacd9f 265-345,347-441
+  s_3ec1e81161e7a8::t_3f577cdf2fbeb0 1-264,346,442-510
+ai_context/index.md
+  s_3ec1e81161e7a8::t_253e4c8e32ad78 18
+ai_context/rhythm-and-audio.md
+  s_3ec1e81161e7a8::t_253e4c8e32ad78 6,20
+scripts/gameplay/rhythm_difficulty.gd
+  s_3ec1e81161e7a8::t_da02b514a93647 89-94
+scripts/gameplay/courtroom/justice.gd
+  s_3ec1e81161e7a8::t_26f3c1123179f8 1-136,138-179,182-184,187-204,206-213,215-224,226-239,241-249,251,253-264
+  s_3ec1e81161e7a8::t_c7374ce5ef250c 214,225
+  s_3ec1e81161e7a8::t_83d80adbbafd89 137
+  s_3ec1e81161e7a8::t_dd2e16d8723bf9 180-181,185-186,205,240,250,252
+assets/audio/dialogue/courtroom/audio_manifest.json
+  s_3ec1e81161e7a8::t_577a64dbfb07e5 1-398
+assets/audio/dialogue/courtroom/doors.wav.import
+  s_3ec1e81161e7a8::t_62de252cc8485e 1-24
+assets/audio/music/courtroom_01.mp3.import
+  s_3ec1e81161e7a8::t_b5bb442a5a6fe3 1-19
+tests/courtroom.gd
+  s_3ec1e81161e7a8::t_b1eaad1febfaa7 107
+  s_3ec1e81161e7a8::t_d2b66b969c44a5 1-46,52-106,108-239
+  s_3ec1e81161e7a8::t_a3f98b83f297ef 47-51
+scripts/gameplay/courtroom/court_light.gdshader
+  s_3ec1e81161e7a8::t_5b810e864e68ab 1-49
+scripts/gameplay/courtroom/court_light.gdshader.uid
+  s_3ec1e81161e7a8::t_70a82e15bb6a84 1
+ai_context/presentation.md
+  s_3ec1e81161e7a8::t_253e4c8e32ad78 41
+scripts/gameplay/courtroom/witnesses.gd.uid
+  s_3ec1e81161e7a8::t_70a82e15bb6a84 1
+scripts/core/game_prefs.gd
+  s_3ec1e81161e7a8::t_da02b514a93647 27,79,161-162,271
+scripts/ui/difficulty_menu.gd
+  s_3ec1e81161e7a8::t_da02b514a93647 56,60-62,81-83,101-102,144-146
+  s_3ec1e81161e7a8::t_36d7c8b8897e5c 57-59
+scripts/gameplay/courtroom/opening.gd.uid
+  s_3ec1e81161e7a8::t_70a82e15bb6a84 1
+scripts/gameplay/courtroom/memories.gd.uid
+  s_3ec1e81161e7a8::t_62de252cc8485e 1
+scripts/gameplay/duet_sequence.gd
+  s_3ec1e81161e7a8::t_da02b514a93647 52
+scripts/ui/playbill.gd
+  s_3ec1e81161e7a8::t_da02b514a93647 59-62,66,70,76-82,84-85,88,96
+scripts/gameplay/courtroom/bakery.gd
+  s_3ec1e81161e7a8::t_7ef294b92f2041 1-7,9-29,31-41,45-63,93-141,144-172,178-185,187-197,200-203,205-229,235-246,250-254,258,260-268,271-273,275-283,285,288,291-296,301,304-307
+  s_3ec1e81161e7a8::t_17b9db5d25a888 8,198,286-287
+  s_3ec1e81161e7a8::t_4f9367c85f2128 259
+  s_3ec1e81161e7a8::t_a8aec79dd5c421 30,42-44,64-92,142-143,173-177,186,199,204,230-234,247-249,255-257,269-270,274,284,289-290,297-300,302-303,308-311
+scripts/gameplay/courtroom/bakery.gd.uid
+  s_3ec1e81161e7a8::t_70a82e15bb6a84 1
+scripts/gameplay/courtroom/timeline.gd
+  s_3ec1e81161e7a8::t_5a4fd02d79e2c1 69-71
+  s_3ec1e81161e7a8::t_62de252cc8485e 1-25,27,29,31-68,72-95
+  s_3ec1e81161e7a8::t_a70ac1099ad7ba 26,28,30
+scripts/gameplay/courtroom/neighbors.gd
+  s_3ec1e81161e7a8::t_3d3a4d9500a91a 1-69,71-80,82-84,86-106,108-116
+  s_3ec1e81161e7a8::t_7ea486961a95cc 70,81,85,107
+README.md
+  s_3ec1e81161e7a8::t_253e4c8e32ad78 3,132-149,170,176
+resources/audio/courtroom.tres
+  s_3ec1e81161e7a8::t_b5bb442a5a6fe3 1-11
+scripts/core/game.gd
+  s_3ec1e81161e7a8::t_da02b514a93647 18,37,101-102,106,119-122,141,204,217-218,240-242,264,268-269
+scripts/gameplay/courtroom/performance.gd
+  s_3ec1e81161e7a8::t_11354512b8a05f 1-61,63-86,89-92,94-95,97-102,104-138
+  s_3ec1e81161e7a8::t_8774f5978e3bbe 62,87-88,93,96,103
+scenes/gameplay/courtroom.tscn
+  s_3ec1e81161e7a8::t_da02b514a93647 1-52
+tests/courtroom.tscn
+  s_3ec1e81161e7a8::t_d2b66b969c44a5 1-6
+scripts/gameplay/courtroom/vocals.gd
+  s_3ec1e81161e7a8::t_59389f9ff5f6d7 1-115
+scripts/gameplay/courtroom/memories.gd
+  s_3ec1e81161e7a8::t_c1e52122ad59d6 1-93,95-111,113-123,131,134,141,143-149
+  s_3ec1e81161e7a8::t_4f9367c85f2128 135-140
+  s_3ec1e81161e7a8::t_b26be5d2f682a2 94,112,124-130,132-133,142
+scripts/gameplay/courtroom/herald.gd
+  s_3ec1e81161e7a8::t_1cf76ed1615f28 31,42-43,46,71,76
+  s_3ec1e81161e7a8::t_f23a4a543ac899 7,28
+  s_3ec1e81161e7a8::t_3d6de1c8f36c56 1-6,8-16,18-27,29-30,32-41,44-45,47-70,72-75,77-82
+  s_3ec1e81161e7a8::t_db0d180a2e6d33 17
+ai_context/courtroom.md
+  s_3ec1e81161e7a8::t_253e4c8e32ad78 1-6,8,10-17
+  s_3ec1e81161e7a8::t_500fd13d139f3e 7,9
+scripts/gameplay/courtroom/staging.gd
+  s_3ec1e81161e7a8::t_62de252cc8485e 1-26,28-29,36-57
+  s_3ec1e81161e7a8::t_c7374ce5ef250c 27,30-35
+scripts/gameplay/courtroom/justice.gd.uid
+  s_3ec1e81161e7a8::t_70a82e15bb6a84 1
+scripts/gameplay/courtroom/timeline.gd.uid
+  s_3ec1e81161e7a8::t_62de252cc8485e 1
+scripts/gameplay/courtroom/witnesses.gd
+  s_3ec1e81161e7a8::t_6337562386840c 44,47-48,50,52-53,56-60,77,79-80,83-84,149
+  s_3ec1e81161e7a8::t_d920964022951f 1-43,45-46,49,51,54-55,61-76,78,81-82,85-148,150-205
+ai_context/screen-flow.md
+  s_3ec1e81161e7a8::t_253e4c8e32ad78 6,13-14
+scripts/gameplay/courtroom/dialogue.gd
+  s_3ec1e81161e7a8::t_0b5095b3efaabe 1-9,18,117-118,121-124,126
+  s_3ec1e81161e7a8::t_577a64dbfb07e5 10-17,19-116,119-120,125,127-137
+resources/charts/courtroom_hard.chart.json
+  s_3ec1e81161e7a8::t_36b0e73dfacd9f 1-1648
+docs/courtroom-chart-audit.md
+  s_3ec1e81161e7a8::t_f3d86b5db5e12b 98
+  s_3ec1e81161e7a8::t_3abccc7f6681be 85-97,99
+  s_3ec1e81161e7a8::t_5bc0f44f3ffa74 1-84,100
+scripts/gameplay/courtroom/courtroom_vocal_map.gd.uid
+  s_3ec1e81161e7a8::t_70a82e15bb6a84 1
+scripts/gameplay/courtroom/chamber.gd
+  s_3ec1e81161e7a8::t_c74949cab0b495 1-101,104-155,158-197
+  s_3ec1e81161e7a8::t_c7374ce5ef250c 102-103,156-157
+scripts/gameplay/courtroom/opening.gd
+  s_3ec1e81161e7a8::t_1cec7cfc15b6b2 1-34,36-41,43-98,100-104,106-126,128-131,133-149,152-160,162,165-171,180,182-186,189,192,194-195,199-218,220-222
+  s_3ec1e81161e7a8::t_57a83a5f4dfb27 35,42,99,105,127,132,150-151,161,163-164,172-179,181,187-188,190-191,193,196-198,219
+resources/charts/courtroom_easy.chart.json
+  s_3ec1e81161e7a8::t_36b0e73dfacd9f 1-581
+resources/charts/courtroom_normal.chart.json
+  s_3ec1e81161e7a8::t_36b0e73dfacd9f 1-20,22-26,31-101,103-104,107-142,145-164,167-170,174,176,179-184,190,192-310,312-319,321-348,352,354,357-396,399-413,415,419-421,423-461,463-482,484-494,496-511,514-525,531,533-558,561,564-577,579-580,583-623,627-650,652,654,660-695,697-737,739,741-771,774-832,839-860,863-864,866-877,879-881,885-893,896-899,902,905-913,915,917,919,921,924,927-982
+  s_3ec1e81161e7a8::t_75dcdbc15ca7dd 21,27-30,102,105-106,143-144,165-166,171-173,175,177-178,185-189,191,311,320,349-351,353,355-356,397-398,414,416-418,422,462,483,495,512-513,526-530,532,559-560,562-563,578,581-582,624-626,651,653,655-659,696,738,740,772-773,833-838,861-862,865,878,882-884,894-895,900-901,903-904,914,916,918,920,922-923,925-926
+scripts/gameplay/courtroom/gallery.gd.uid
+  s_3ec1e81161e7a8::t_70a82e15bb6a84 1
+scripts/gameplay/courtroom/staging.gd.uid
+  s_3ec1e81161e7a8::t_62de252cc8485e 1
+scripts/gameplay/courtroom/neighbors.gd.uid
+  s_3ec1e81161e7a8::t_62de252cc8485e 1
+assets/audio/dialogue/courtroom/pre01_tomas.mp3.import
+  s_3ec1e81161e7a8::t_820bb77115bcdd 1-19
+assets/audio/dialogue/courtroom/pre02_ben.mp3.import
+  s_3ec1e81161e7a8::t_d546710721ace3 1-19
+assets/audio/dialogue/courtroom/pre03_slenderman.mp3.import
+  s_3ec1e81161e7a8::t_9e9577ce1297c9 1-19
+assets/audio/dialogue/courtroom/pre04_tomas.mp3.import
+  s_3ec1e81161e7a8::t_9d64b2c8954aa2 1-19
+assets/audio/dialogue/courtroom/pre05_ben.mp3.import
+  s_3ec1e81161e7a8::t_8374406793a8c6 1-19
+assets/audio/dialogue/courtroom/pre06_tomas.mp3.import
+  s_3ec1e81161e7a8::t_4a3fe2bcd90c7f 1-19
+assets/audio/dialogue/courtroom/pre07_ben.mp3.import
+  s_3ec1e81161e7a8::t_040b91e96dddec 1-19
+assets/audio/dialogue/courtroom/pre08_tomas.mp3.import
+  s_3ec1e81161e7a8::t_9247b9256f8634 1-19
+assets/audio/dialogue/courtroom/pre09_slenderman.mp3.import
+  s_3ec1e81161e7a8::t_f9567ca2ce99e6 1-19
+assets/audio/dialogue/courtroom/pre10_eli.mp3.import
+  s_3ec1e81161e7a8::t_35bb5a5c47dbcb 1-19
+assets/audio/dialogue/courtroom/pre12_slenderman.mp3.import
+  s_3ec1e81161e7a8::t_1cd5b92b255ae8 1-19
+assets/audio/dialogue/courtroom/pre13_ruth.mp3.import
+  s_3ec1e81161e7a8::t_9f891717f544d1 1-19
+assets/audio/dialogue/courtroom/pre14_tomas.mp3.import
+  s_3ec1e81161e7a8::t_6945873898bfd8 1-19
+assets/audio/dialogue/courtroom/pre15_ben.mp3.import
+  s_3ec1e81161e7a8::t_b2a3ada824f893 1-19
+assets/audio/dialogue/courtroom/pre16_citizen_1.mp3.import
+  s_3ec1e81161e7a8::t_b679f80950266d 1-19
+assets/audio/dialogue/courtroom/pre17_citizen_2.mp3.import
+  s_3ec1e81161e7a8::t_8cdc7e24c84f18 1-19
+assets/audio/dialogue/courtroom/pre18_citizen_3.mp3.import
+  s_3ec1e81161e7a8::t_de3dd772374f6a 1-19
+assets/audio/dialogue/courtroom/pre19_ruth.mp3.import
+  s_3ec1e81161e7a8::t_371940bcda7baf 1-19
+assets/audio/dialogue/courtroom/pre20_citizen_1.mp3.import
+  s_3ec1e81161e7a8::t_d6d5984fb1421a 1-19
+assets/audio/dialogue/courtroom/pre21_slenderman.mp3.import
+  s_3ec1e81161e7a8::t_d143cbc719330b 1-19
+assets/audio/dialogue/courtroom/pre22_citizen_2.mp3.import
+  s_3ec1e81161e7a8::t_9b7f8d35221aaa 1-19
+assets/audio/dialogue/courtroom/pre23_eli.mp3.import
+  s_3ec1e81161e7a8::t_ad9119b6f2f07d 1-19
+assets/audio/dialogue/courtroom/pre24_citizen_1.mp3.import
+  s_3ec1e81161e7a8::t_1b561e693cd7eb 1-19
+assets/audio/dialogue/courtroom/pre25_eli.mp3.import
+  s_3ec1e81161e7a8::t_358f030214668a 1-19
+assets/audio/dialogue/courtroom/pre26_slenderman.mp3.import
+  s_3ec1e81161e7a8::t_23ea4924692c6f 1-19
+assets/audio/dialogue/courtroom/pre27_eli.mp3.import
+  s_3ec1e81161e7a8::t_5179edba9b4317 1-19
+assets/audio/dialogue/courtroom/pre28_slenderman.mp3.import
+  s_3ec1e81161e7a8::t_671370bcf2a211 1-19
+assets/audio/dialogue/courtroom/pre29_slenderman.mp3.import
+  s_3ec1e81161e7a8::t_eeee6f170967b9 1-19
+assets/audio/dialogue/courtroom/pre30_police_officer.mp3.import
+  s_3ec1e81161e7a8::t_712bc1be44a9cc 1-19
+assets/audio/dialogue/courtroom/pre31_slenderman.mp3.import
+  s_3ec1e81161e7a8::t_44e2d19261d098 1-19
+assets/audio/dialogue/courtroom/pre32_police_officer.mp3.import
+  s_3ec1e81161e7a8::t_8a6684445484d7 1-19
+assets/audio/dialogue/courtroom/pre33_police_officer.mp3.import
+  s_3ec1e81161e7a8::t_e71753071ed435 1-19
+assets/audio/dialogue/courtroom/pre34_slenderman.mp3.import
+  s_3ec1e81161e7a8::t_a0861b9242d264 1-19
+assets/audio/dialogue/courtroom/pre35_police_officer.mp3.import
+  s_3ec1e81161e7a8::t_a7f1a5e3cc57e7 1-19
+assets/audio/dialogue/courtroom/pre36_ruth.mp3.import
+  s_3ec1e81161e7a8::t_51727f69d6165b 1-19
+assets/audio/dialogue/courtroom/pre37_ben.mp3.import
+  s_3ec1e81161e7a8::t_23dea263f64184 1-19
+assets/audio/dialogue/courtroom/pre38_tomas.mp3.import
+  s_3ec1e81161e7a8::t_1b7e6ee7277c3e 1-19
+assets/audio/dialogue/courtroom/pre39_eli.mp3.import
+  s_3ec1e81161e7a8::t_112d1220f59145 1-19
+assets/audio/dialogue/courtroom/pre40_slenderman.mp3.import
+  s_3ec1e81161e7a8::t_3d498cfe1babf4 1-19
+assets/audio/dialogue/courtroom/pre43_bailiff.mp3.import
+  s_3ec1e81161e7a8::t_9d8be50f28a931 1-19
+assets/audio/dialogue/courtroom/pre44_clerk.mp3.import
+  s_3ec1e81161e7a8::t_7dedfde37fb058 1-19
+assets/audio/dialogue/courtroom/pre45_clerk.mp3.import
+  s_3ec1e81161e7a8::t_fd8532781a4ebb 1-19
+assets/audio/dialogue/courtroom/pre46_judge.mp3.import
+  s_3ec1e81161e7a8::t_794f01f11eb705 1-19
+assets/audio/dialogue/courtroom/pre47_judge.mp3.import
+  s_3ec1e81161e7a8::t_97e064474e0f3d 1-19
+assets/audio/dialogue/courtroom/pre48_judge.mp3.import
+  s_3ec1e81161e7a8::t_dad90b41fc899c 1-19
+assets/audio/dialogue/courtroom/pre49_slenderman.mp3.import
+  s_3ec1e81161e7a8::t_0674025e6d3b5b 1-19
+assets/audio/dialogue/courtroom/pre50_judge.mp3.import
+  s_3ec1e81161e7a8::t_3e872b4d190d2d 1-19
+scripts/gameplay/courtroom/paneling.gdshader.uid
+  s_3ec1e81161e7a8::t_e6e0e0832ecf57 1
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6fb53af39bb9bb0b537c41698649374f806fee41",
+  "prompts": {},
+  "sessions": {
+    "s_3ec1e81161e7a8": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a28d6d-3431-7ec2-92f3-1859c47053eb",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
