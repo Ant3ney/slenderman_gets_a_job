@@ -47,6 +47,10 @@ For a hosted build, pass the game's public URL to the [deployment export](script
 
 The export writes Open Graph and X share card tags to `index.html` and places the [cover image](assets/branding/web/slenderman-gets-a-job-preview.png) beside it. Publish the contents of **builds/web/** together on a static host with WebAssembly support. Serve the WASM file with the MIME type **application/wasm** and enable Brotli or gzip for the engine download. The preset works without cross-origin isolation headers. [Godot web export documentation](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_web.html)
 
+### Vercel
+
+Vercel builds the GitHub repository with [the Web build script](scripts/build_vercel.sh) and serves `builds/web/`. The script uses Godot 4.7.2 and its single-threaded Web template. On Linux, run `bash scripts/build_vercel.sh` with those installed to reproduce the static export locally.
+
 ### itch.io cover
 
 Use the [itch.io thumbnail](assets/branding/web/slenderman-gets-a-job-itch-cover.png) for **Cover image** on the game's itch.io edit page. [itch.io creator guide](https://itch.io/docs/creators/getting-started#basic-information)
