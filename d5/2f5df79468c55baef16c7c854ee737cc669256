@@ -1,0 +1,40 @@
+scripts/build_vercel.sh
+  s_33fd778346d5d6::t_f5159c1fbe17bb 8-9,11-15
+  s_33fd778346d5d6::t_45208bd6ecf191 1-7,10,16-58
+DESIGN.md
+  s_33fd778346d5d6::t_ec41c433e2b28a 33-40,65
+  s_33fd778346d5d6::t_8cac5514378d04 10
+  s_33fd778346d5d6::t_b3dc8dd69aaa8b 1-9,11-32,41-64,66-77
+assets/branding/web/game-shell.html
+  s_33fd778346d5d6::t_9e45951e175de4 161,169,171,201,255
+  s_33fd778346d5d6::t_8cac5514378d04 15,160
+  s_33fd778346d5d6::t_502b36ec2fe1ad 162-168,170,172-200,202-254,259,264
+  s_33fd778346d5d6::t_06f035bbd2a787 1-14,16-159,256-258,260-263,265-349
+ai_context/web-export.md
+  s_33fd778346d5d6::t_45208bd6ecf191 9
+  s_33fd778346d5d6::t_41c2249cea5808 6-7
+export_presets.cfg
+  s_33fd778346d5d6::t_ab4cd66e9681f1 10
+  s_33fd778346d5d6::t_ebe81a543a4763 27-28
+README.md
+  s_33fd778346d5d6::t_45208bd6ecf191 50-51,53
+  s_33fd778346d5d6::t_f5159c1fbe17bb 52
+vercel.json
+  s_33fd778346d5d6::t_45208bd6ecf191 1-7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "d52f5df79468c55baef16c7c854ee737cc669256",
+  "prompts": {},
+  "sessions": {
+    "s_33fd778346d5d6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a288fd-04e5-7931-ba36-96adc2ec455d",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
