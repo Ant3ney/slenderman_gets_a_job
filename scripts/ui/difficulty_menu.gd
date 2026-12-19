@@ -53,6 +53,13 @@ const MARCH_DESCRIPTIONS: Dictionary[RhythmDifficulty.Level, String] = {
 	RhythmDifficulty.Level.SUPER_HARD: "Dense runs and chords",
 }
 
+const COURTROOM_DESCRIPTIONS: Dictionary[RhythmDifficulty.Level, String] = {
+	RhythmDifficulty.Level.EASY: "Story · Single taps on strong beats",
+	RhythmDifficulty.Level.NORMAL: "Standard · Offbeats, pairs and holds",
+	RhythmDifficulty.Level.HARD: "Showtime · Fast runs and chords",
+}
+
+var courtroom := false
 var shift_title := "Eli’s First Day"
 var offer_rehearsal := false
 var duet := false
@@ -71,9 +78,9 @@ func _ready() -> void:
 	BakeryUI.rule(self, Vector2(640, 157), 172)
 
 	var choices: Array[Control] = []
-	for index in RhythmDifficulty.LEVELS.size():
-		var level := RhythmDifficulty.LEVELS[index]
-		choices.append(_choice(level, 172 + index * 80))
+	var levels := RhythmDifficulty.COURTROOM_CHARTS.keys() if courtroom else RhythmDifficulty.LEVELS
+	for index in levels.size():
+		choices.append(_choice(levels[index], (233 + 96 * index) if courtroom else (172 + 80 * index)))
 	if offer_rehearsal:
 		_add_rehearsal(choices, heading)
 	else:
@@ -91,6 +98,8 @@ func _add_rehearsal(choices: Array[Control], heading: Label) -> void:
 		movements = CreedTimeline.SECTIONS.keys()
 	if march:
 		movements = ["Arrival", "Clearing town", "The officer", "Dawn"]
+	if courtroom:
+		movements = ["Opening", "Commander", "Reprise", "Bakers", "Confession"]
 	const SPEEDS := [1.0, 0.75, 0.9]
 	var toggle := BakeryUI.button("Practice")
 	var section := BakeryUI.button(movements[0])
@@ -132,7 +141,9 @@ func _choice(level: RhythmDifficulty.Level, y: int) -> Button:
 		control.add_theme_font_override(&"font", get_theme_font(&"font", &"MenuChoice"))
 		primary = control
 	var descriptions := TEA_DESCRIPTIONS if offer_rehearsal else DESCRIPTIONS
-	if march:
+	if courtroom:
+		descriptions = COURTROOM_DESCRIPTIONS
+	elif march:
 		descriptions = MARCH_DESCRIPTIONS
 	elif creed:
 		descriptions = CREED_DESCRIPTIONS

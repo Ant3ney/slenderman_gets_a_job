@@ -24,6 +24,7 @@ var confrontation_complete := false
 var night_complete := false
 var creed_complete := false
 var march_complete := false
+var courtroom_complete := false
 var input_offset_ms := 0
 var visual_offset_ms := 0
 
@@ -75,6 +76,7 @@ func _read_preferences() -> void:
 	night_complete = bool(_config.get_value("progress", "night", false))
 	creed_complete = bool(_config.get_value("progress", "creed", false))
 	march_complete = bool(_config.get_value("progress", "march", false))
+	courtroom_complete = bool(_config.get_value("progress", "courtroom", false))
 	high_contrast = bool(_config.get_value("display", "high_contrast", high_contrast))
 	intro_seen = bool(_config.get_value("startup", "intro_seen", intro_seen))
 	input_offset_ms = _read_timing_offset("input_ms")
@@ -156,6 +158,8 @@ func complete_duet(shift: StringName) -> void:
 			creed_complete = true
 		&"march":
 			march_complete = true
+		&"courtroom":
+			courtroom_complete = true
 		_:
 			return
 	_changed = true
@@ -264,6 +268,7 @@ func flush() -> void:
 	_config.set_value("progress", "night", night_complete)
 	_config.set_value("progress", "creed", creed_complete)
 	_config.set_value("progress", "march", march_complete)
+	_config.set_value("progress", "courtroom", courtroom_complete)
 	_config.set_value("display", "high_contrast", high_contrast)
 	_config.set_value("startup", "intro_seen", intro_seen)
 	_config.set_value("timing", "input_ms", input_offset_ms)

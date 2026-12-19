@@ -56,33 +56,36 @@ func _shifts() -> void:
 	var creed := _shift_choice("Freddy’s Creed", status, &"creed", 7)
 	status = "Completed" if GamePrefs.march_complete else ""
 	var march := _shift_choice("We March Until It’s Done", status, &"march", 8)
-	var back := action("Main Menu", Rect2(530, 638, 220, 53), &"main_menu")
-	BakeryUI.link_vertical([primary, rush, tribunal, tea, passage, duet, night, creed, march, back])
+	status = "Completed" if GamePrefs.courtroom_complete else ""
+	var trial := _shift_choice("The Trial of Slenderman", status, &"courtroom", 9)
+	var back := action("Main Menu", Rect2(530, 641, 220, 53), &"main_menu")
+	BakeryUI.link_vertical([primary, rush, tribunal, tea, passage, duet, night, creed, march, trial, back])
 
 
 func _shift_choice(title: String, song: String, destination: StringName, row: int) -> Button:
-	var choice := action(title, Rect2(234, 122 + row * 56, 812, 51), destination, &"MenuChoice")
+	var choice := action(title, Rect2(234, 122 + row * 51, 812, 47), destination, &"MenuChoice")
 	choice.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	choice.add_theme_font_size_override(&"font_size", 33)
 	if not song.is_empty():
-		BakeryUI.label(choice, song, Rect2(526, 0, 268, 51), 27, &"Quiet")
+		BakeryUI.label(choice, song, Rect2(526, 0, 268, 47), 27, &"Quiet")
 	return choice
 
 
 func _credits() -> void:
 	_centered_title("Credits", 12, 66)
-	_credit_row(123, "Game design", "Slenderman Gets a Job Ultra Game Design Document")
-	_credit_row(178, "Music", "%s · %s" % [recording.title, recording.credits])
-	_credit_row(233, "", "Knead and Shape and Slender Must Fall · Supplied recordings")
-	_credit_row(288, "", "Take It Easy, Do It Well and The Weight of a Name · Supplied recordings")
-	_credit_row(343, "", "The Confrontation and Let the Night Unfold · Supplied recordings")
-	_credit_row(398, "", "Freddy’s Creed and We March Until It’s Done · Supplied recordings")
+	_credit_row(117, "Game design", "Slenderman Gets a Job Ultra Game Design Document")
+	_credit_row(165, "Music", "%s · %s" % [recording.title, recording.credits])
+	_credit_row(213, "", "Knead and Shape and Slender Must Fall · Supplied recordings")
+	_credit_row(261, "", "Take It Easy, Do It Well and The Weight of a Name · Supplied recordings")
+	_credit_row(309, "", "The Confrontation and Let the Night Unfold · Supplied recordings")
+	_credit_row(357, "", "Freddy’s Creed and We March Until It’s Done · Supplied recordings")
+	_credit_row(405, "", "The Trial of Slenderman · Supplied recording")
 	_credit_row(453, "Visual assets", "Bakery, headphone, and scare artwork by OpenAI ImageGen")
-	_credit_row(508, "Audio", "Dialogue, ambience and effects by ElevenLabs (elevenlabs.io)")
-	_credit_row(563, "Special thanks", "The Godot Engine community")
+	_credit_row(501, "Audio", "Dialogue, ambience and effects by ElevenLabs (elevenlabs.io)")
+	_credit_row(549, "Special thanks", "The Godot Engine community")
 	BakeryUI.label(
 		self, "Cinzel Decorative, Cormorant Garamond, and Source Sans 3 · SIL Open Font License",
-		Rect2(154, 617, 972, 32), 18, &"Quiet", true
+		Rect2(154, 608, 972, 32), 18, &"Quiet", true
 	)
 	primary = action("Main Menu", Rect2(537, 656, 206, 50), &"main_menu")
 
@@ -90,7 +93,7 @@ func _credits() -> void:
 func _credit_row(y: int, role: String, name_or_note: String) -> void:
 	BakeryUI.label(self, role, Rect2(190, y, 255, 43), 34, &"Heading")
 	BakeryUI.label(self, name_or_note, Rect2(473, y + 3, 652, 42), 23)
-	BakeryUI.tint(self, Color(BakeryUI.BRASS, 0.27), Rect2(190, y + 52, 900, 1))
+	BakeryUI.tint(self, Color(BakeryUI.BRASS, 0.27), Rect2(190, y + 46, 900, 1))
 
 
 func _results() -> void:

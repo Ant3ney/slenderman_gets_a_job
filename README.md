@@ -1,6 +1,6 @@
 # Slenderman Gets a Job
 
-A four-lane Godot rhythm game set at Morrow Street Bakery. Meet the crew on Eli Turner's first day, then return for market day in The Morning Rush. Slender Must Fall takes the third shift to an abandoned party restaurant. For the fourth, return to the bench for Take It Easy, Do It Well. In The Weight of a Name, Eli joins Slenderman for a quiet break outside the bakery. In The Confrontation, a customer recognizes Slenderman at the counter. Let the Night Unfold follows him outside into the passage. In Freddy’s Creed, Freddy leads the monsters in a waltz through town. In We March Until It’s Done, the officer and his men arrive to get the townspeople home.
+A four-lane Godot rhythm game set at Morrow Street Bakery. Meet the crew on Eli Turner's first day, then return for market day in The Morning Rush. Slender Must Fall takes the third shift to an abandoned party restaurant. For the fourth, return to the bench for Take It Easy, Do It Well. In The Weight of a Name, Eli joins Slenderman for a quiet break outside the bakery. In The Confrontation, a customer recognizes Slenderman at the counter. Let the Night Unfold follows him outside into the passage. In Freddy’s Creed, Freddy leads the monsters in a waltz through town. In We March Until It’s Done, the officer and his men arrive to get the townspeople home. The Trial of Slenderman opens at dawn, with another batch of bread on the bench and a crowd at the door.
 
 ## Launch
 
@@ -129,6 +129,24 @@ Run the [march checks](tests/march.gd) from the project folder.
 
     godot --headless --path . res://tests/march.tscn
 
+## The Trial of Slenderman
+
+Choose **Play → The Trial of Slenderman** or **Next Shift** after We March Until It’s Done. **Next** advances one spoken line or action. **Skip** goes straight to the song.
+
+| Difficulty | What to play |
+| --- | --- |
+| Easy (Story) | Single taps on the strongest beats and words |
+| Normal (Standard) | Offbeats, pairs and short holds |
+| Hard (Showtime) | Fast runs, chords and other notes during holds |
+
+Super Easy carries over to Easy. Super Hard carries over to Hard. Keep playing through the witnesses' memories and the final doorway shot. Press **C** or tap **CC** to toggle lyrics. The same testimony plays at every score.
+
+Choose **Practice** to start at Opening, Commander, Reprise, Bakers or Confession. The last four starts give you a three-second pickup. Choose 75%, 90% or full speed, then a difficulty. Only a full performance marks the shift complete.
+
+Run the [courtroom checks](tests/courtroom.gd) after editing the [vocal timings](scripts/gameplay/courtroom/courtroom_vocal_map.gd) or [charts](docs/courtroom-chart-audit.md).
+
+    godot --headless --path . res://tests/courtroom.tscn
+
 ## Music mix
 
 The first two songs play from separate vocal and instrumental stems. By default, the mix stays clean through three net misses. The fourth starts lowering the vocal. Further misses add distortion and bring up the static and eerie ambience. Hits offset misses and restore the mix.
@@ -149,13 +167,13 @@ Check chart timing against the replacement audio before exporting. The [song clo
 
 ## Art and branding
 
-The title, menus and secondary screens use original illustrations. All nine shifts run in live 3D. The [shot images and screenplay](ai_context/presentation.md) set the composition, props and lighting for each scene. To change a performance, edit the corresponding staging script and check the result with the note lanes visible. Keep the title artwork open on the left and put the bakers’ hands above the gameplay HUD. Assign a studio image to **Studio Logo** in [LogoIntro](scenes/startup/logo_intro.tscn) to replace the temporary Anthony’s Games wordmark. The headphone image is set on [HeadphoneRecommendation](scenes/startup/headphones.tscn).
+The title, menus and secondary screens use original illustrations. All ten shifts run in live 3D. The [shot images and screenplay](ai_context/presentation.md) set the composition, props and lighting for each scene. To change a performance, edit the corresponding staging script and check the result with the note lanes visible. Keep the title artwork open on the left and put the bakers’ hands above the gameplay HUD. Assign a studio image to **Studio Logo** in [LogoIntro](scenes/startup/logo_intro.tscn) to replace the temporary Anthony’s Games wordmark. The headphone image is set on [HeadphoneRecommendation](scenes/startup/headphones.tscn).
 
 [Art inventory and generation prompts](docs/art-direction.md) records the source and role of each image. [The shared theme](resources/themes/bakery.tres) styles the menus and HUD. Font licenses are included in [assets/fonts/](assets/fonts/).
 
 ## Edit the chart
 
-Choose **Play**, pick a shift, then select a difficulty. Normal is recommended and starts in focus. Super Easy uses two lanes for single taps, Easy leaves more space, and Hard and Super Hard add faster phrases and more chords. Each shift has five editable charts in [resources/charts](resources/charts/). Restart, retry, and replay keep the song and difficulty. **Next Shift** carries the difficulty into the next song.
+Choose **Play**, pick a shift, then select a difficulty. Normal is recommended and starts in focus. Super Easy uses two lanes for single taps, Easy leaves more space, and Hard and Super Hard add faster phrases and more chords. The [chart folder](resources/charts/) holds five difficulties for each of the first nine shifts and three for the trial. Restart, retry, and replay keep the song and difficulty. **Next Shift** carries the difficulty into the next song.
 
 Every note has a timestamp in seconds and a zero-based lane from 0 through 3. Notes use `type` of `tap` or `hold`. Holds also include a positive `duration` in seconds. Give notes distinct IDs and give simultaneous notes on different lanes the same timestamp. The optional `beat_markers` array contains timestamps for visible guides. The [loader](scripts/gameplay/beatmap_loader.gd) checks the chart's time bounds and overlapping notes within each lane.
 

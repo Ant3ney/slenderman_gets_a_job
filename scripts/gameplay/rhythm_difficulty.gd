@@ -86,3 +86,9 @@ const MARCH_CHARTS: Dictionary[Level, String] = {
 	Level.HARD: "res://resources/charts/march_hard.chart.json",
 	Level.SUPER_HARD: "res://resources/charts/march_super_hard.chart.json",
 }
+
+const COURTROOM_CHARTS: Dictionary[Level, String] = {
+	Level.EASY: "res://resources/charts/courtroom_easy.chart.json",
+	Level.NORMAL: "res://resources/charts/courtroom_normal.chart.json",
+	Level.HARD: "res://resources/charts/courtroom_hard.chart.json",
+}

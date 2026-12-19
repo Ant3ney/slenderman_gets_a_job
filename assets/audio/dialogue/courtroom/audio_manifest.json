@@ -1,0 +1,398 @@
+{
+  "master": {
+    "file": "res://assets/audio/music/courtroom_01.mp3",
+    "sha256": "ab929ad61db8cb11d6691ae1bcdfa0a0161b9dd5320af68c043c145b6fd07c8c",
+    "duration_seconds": 364.4,
+    "timing": "res://scripts/gameplay/courtroom/courtroom_vocal_map.gd",
+    "chart_revision": "courtroom-full-1"
+  },
+  "provider": "ElevenLabs",
+  "model_id": "eleven_v4",
+  "flow_id": "0yaAgKcRVwpYId8Y7qQv",
+  "total_credits": 2340.7659,
+  "voices": {
+    "Tomas": {
+      "name": "Eric - Smooth, Trustworthy",
+      "voice_id": "cjVigY5qzO86Huf0OWal"
+    },
+    "Ben": {
+      "name": "Liam - Energetic, Social Media Creator",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ"
+    },
+    "Slenderman": {
+      "name": "Brian - Deep, Resonant and Comforting",
+      "voice_id": "nPczCjzI2devNBz1zQrb"
+    },
+    "Eli": {
+      "name": "Will - Relaxed Optimist",
+      "voice_id": "bIHbv24MWmeRgasZH58o"
+    },
+    "Ruth": {
+      "name": "Matilda - Knowledgable, Professional",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX"
+    },
+    "Citizen 1": {
+      "name": "Harry - Fierce Warrior",
+      "voice_id": "SOYHLrjzK2X1ezoPC6cr"
+    },
+    "Citizen 2": {
+      "name": "Roger - Laid-Back, Casual, Resonant",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17"
+    },
+    "Citizen 3": {
+      "name": "Sarah - Mature, Reassuring, Confident",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL"
+    },
+    "Police Officer": {
+      "name": "Adam - Dominant, Firm",
+      "voice_id": "pNInz6obpgDQGcFmaJgB"
+    },
+    "Bailiff": {
+      "name": "Daniel - Steady Broadcaster",
+      "voice_id": "onwK4e9ZLuTAKqWW03F9"
+    },
+    "Clerk": {
+      "name": "Helen - Warm, Balanced and Articulate",
+      "voice_id": "ImnfuV8oxhB7ya99oJfc"
+    },
+    "Judge": {
+      "name": "Bill - Wise, Mature, Balanced",
+      "voice_id": "pqHfZKP75CvOlQylNhV4"
+    }
+  },
+  "dialogue": [
+    {
+      "cue": 1,
+      "speaker": "Tomas",
+      "prompt": "[weary] Slenderman? That's another batch done. Will you go home already?",
+      "file": "pre01_tomas.mp3",
+      "generation_id": "GqdxOiVTwoFoajwFEwkO"
+    },
+    {
+      "cue": 2,
+      "speaker": "Ben",
+      "prompt": "[tired] You've been at this bench all night.",
+      "file": "pre02_ben.mp3",
+      "generation_id": "r8PFj0ad7Ow4Kob0lwDR"
+    },
+    {
+      "cue": 3,
+      "speaker": "Slenderman",
+      "prompt": "[quietly] One more.",
+      "file": "pre03_slenderman.mp3",
+      "generation_id": "uLV3E0kBlr4mEyTy8TKo"
+    },
+    {
+      "cue": 4,
+      "speaker": "Tomas",
+      "prompt": "[exasperated] You said that three batches ago!",
+      "file": "pre04_tomas.mp3",
+      "generation_id": "tKhoDcJSlUDWUvrvwgC2"
+    },
+    {
+      "cue": 5,
+      "speaker": "Ben",
+      "prompt": "[deadpan] We're all tired. Even the oven needs a rest.",
+      "file": "pre05_ben.mp3",
+      "generation_id": "fWJeoFddgWCkbmwDkl5J"
+    },
+    {
+      "cue": 6,
+      "speaker": "Tomas",
+      "prompt": "[urgent] Listen to us. There are monsters all over the streets.",
+      "file": "pre06_tomas.mp3",
+      "generation_id": "WzhZzM2rUqXRJ8LQHET8"
+    },
+    {
+      "cue": 7,
+      "speaker": "Ben",
+      "prompt": "[serious] We heard people screaming half the night. The soldiers have been out there clearing the town.",
+      "file": "pre07_ben.mp3",
+      "generation_id": "ATUsfsy9jWKkFzeEKcTu"
+    },
+    {
+      "cue": 8,
+      "speaker": "Tomas",
+      "prompt": "[frustrated] Forget the bread for once!",
+      "file": "pre08_tomas.mp3",
+      "generation_id": "RlVuxR309UTWNvfad7rE"
+    },
+    {
+      "cue": 9,
+      "speaker": "Slenderman",
+      "prompt": "[whispering] I have to do good. I have to bake this bread. I have to do good.",
+      "file": "pre09_slenderman.mp3",
+      "generation_id": "tJyJdqJw4ySBnXXTSJ3t"
+    },
+    {
+      "cue": 10,
+      "speaker": "Eli",
+      "prompt": "[concerned] Sir?",
+      "file": "pre10_eli.mp3",
+      "generation_id": "ueULViteYbLpJ7m8Dicd"
+    },
+    {
+      "cue": 12,
+      "speaker": "Slenderman",
+      "prompt": "[confused] What's going on?",
+      "file": "pre12_slenderman.mp3",
+      "generation_id": "8vUn6ZsdmmXkKRfVJYsa"
+    },
+    {
+      "cue": 13,
+      "speaker": "Ruth",
+      "prompt": "[concerned] The town was attacked last night. The soldiers have cleared most of it, but people are frightened.",
+      "file": "pre13_ruth.mp3",
+      "generation_id": "uk9zfFMQZDmh4qJdGV4U"
+    },
+    {
+      "cue": 14,
+      "speaker": "Tomas",
+      "prompt": "[frustrated] We've been trying to tell you!",
+      "file": "pre14_tomas.mp3",
+      "generation_id": "o7FzuFckfZgB9Wwv96aP"
+    },
+    {
+      "cue": 15,
+      "speaker": "Ben",
+      "prompt": "[grave] Monsters. All over the town.",
+      "file": "pre15_ben.mp3",
+      "generation_id": "dYr1d2jsUvn0sSgUlUZp"
+    },
+    {
+      "cue": 16,
+      "speaker": "Citizen 1",
+      "prompt": "[shouting] There he is!",
+      "file": "pre16_citizen_1.mp3",
+      "generation_id": "RK4IZDUvmMgKeDla3dU6"
+    },
+    {
+      "cue": 17,
+      "speaker": "Citizen 2",
+      "prompt": "[angry] They said it was him! They said he led them!",
+      "file": "pre17_citizen_2.mp3",
+      "generation_id": "mjo46dk3WvsYmkxhzgYz"
+    },
+    {
+      "cue": 18,
+      "speaker": "Citizen 3",
+      "prompt": "[heartbroken] My brother's shop is gone. People are dead!",
+      "file": "pre18_citizen_3.mp3",
+      "generation_id": "RuM1RT7PVQgpiIp42brm"
+    },
+    {
+      "cue": 19,
+      "speaker": "Ruth",
+      "prompt": "[firm] Please. One at a time. You cannot come in here and...",
+      "file": "pre19_ruth.mp3",
+      "generation_id": "uFrOz9MnNM9qN4harymE"
+    },
+    {
+      "cue": 20,
+      "speaker": "Citizen 1",
+      "prompt": "[angry] Don't tell us what we can do! Ask him what he's done!",
+      "file": "pre20_citizen_1.mp3",
+      "generation_id": "Xho89UgVyNZLJ5vT0dQj"
+    },
+    {
+      "cue": 21,
+      "speaker": "Slenderman",
+      "prompt": "[bewildered] I don't understand. I was here. I haven't left the bakery.",
+      "file": "pre21_slenderman.mp3",
+      "generation_id": "USxTFcPOVj32aa0pXJ69"
+    },
+    {
+      "cue": 22,
+      "speaker": "Citizen 2",
+      "prompt": "[incredulous] And we're meant to believe that?",
+      "file": "pre22_citizen_2.mp3",
+      "generation_id": "ZA72SXxDvuWoa5gur6yf"
+    },
+    {
+      "cue": 23,
+      "speaker": "Eli",
+      "prompt": "[urgent] Wait! He's been here the whole night. We saw him!",
+      "file": "pre23_eli.mp3",
+      "generation_id": "OmuSQ4LLYNd9YsHLXaLN"
+    },
+    {
+      "cue": 24,
+      "speaker": "Citizen 1",
+      "prompt": "[stern] Stay out of it, boy.",
+      "file": "pre24_citizen_1.mp3",
+      "generation_id": "Ln054y8Uvu2UeBhaEhSF"
+    },
+    {
+      "cue": 25,
+      "speaker": "Eli",
+      "prompt": "[defiant] No. You don't know him!",
+      "file": "pre25_eli.mp3",
+      "generation_id": "emhsnafe9L9PX6J3QsQy"
+    },
+    {
+      "cue": 26,
+      "speaker": "Slenderman",
+      "prompt": "[gently] Eli. Behind me, please.",
+      "file": "pre26_slenderman.mp3",
+      "generation_id": "HC9l0IUN4DhHNnSBKVSX"
+    },
+    {
+      "cue": 27,
+      "speaker": "Eli",
+      "prompt": "[protesting] But...",
+      "file": "pre27_eli.mp3",
+      "generation_id": "oeaKUcdcAM6KZLbJpoku"
+    },
+    {
+      "cue": 28,
+      "speaker": "Slenderman",
+      "prompt": "[reassuring] It's all right. You don't have to stand in front of me.",
+      "file": "pre28_slenderman.mp3",
+      "generation_id": "ocwDzl6ljxjDjQwu6D05"
+    },
+    {
+      "cue": 29,
+      "speaker": "Slenderman",
+      "prompt": "[serious] I did not do this.",
+      "file": "pre29_slenderman.mp3",
+      "generation_id": "n6zL6HZD6DGzov74QfB4"
+    },
+    {
+      "cue": 30,
+      "speaker": "Police Officer",
+      "prompt": "[commanding] Everybody, back from the door. Slenderman?",
+      "file": "pre30_police_officer.mp3",
+      "generation_id": "mZRxU08VzS6E0e5YFkmk"
+    },
+    {
+      "cue": 31,
+      "speaker": "Slenderman",
+      "prompt": "[hesitant] Yes.",
+      "file": "pre31_slenderman.mp3",
+      "generation_id": "VDJRNsFaWbdBILxRg4zZ"
+    },
+    {
+      "cue": 32,
+      "speaker": "Police Officer",
+      "prompt": "[formal] We need you to come with us. The court is hearing evidence about last night's attacks.",
+      "file": "pre32_police_officer.mp3",
+      "generation_id": "8M3bTi2h7Npin5uW9OpA"
+    },
+    {
+      "cue": 33,
+      "speaker": "Police Officer",
+      "prompt": "[serious] Your name has been given to us.",
+      "file": "pre33_police_officer.mp3",
+      "generation_id": "j4nnrHpPwEV3mbzqK0wG"
+    },
+    {
+      "cue": 34,
+      "speaker": "Slenderman",
+      "prompt": "[concerned] Am I being accused of something?",
+      "file": "pre34_slenderman.mp3",
+      "generation_id": "QU0TDLEioimFiYIAMaMD"
+    },
+    {
+      "cue": 35,
+      "speaker": "Police Officer",
+      "prompt": "[firm] Yes. The proceedings will give you a chance to answer. For now, come along quietly.",
+      "file": "pre35_police_officer.mp3",
+      "generation_id": "hFTySThDl6UHKbtPWZ6X"
+    },
+    {
+      "cue": 36,
+      "speaker": "Ruth",
+      "prompt": "[reassuring] Go. We'll take care of the bread.",
+      "file": "pre36_ruth.mp3",
+      "generation_id": "erQMKeFc6OqpKsxWH5q6"
+    },
+    {
+      "cue": 37,
+      "speaker": "Ben",
+      "prompt": "[determined] And we'll tell them where you were.",
+      "file": "pre37_ben.mp3",
+      "generation_id": "eb63o9LUpplImFCCc1Ou"
+    },
+    {
+      "cue": 38,
+      "speaker": "Tomas",
+      "prompt": "[insistent] They ought to hear us too!",
+      "file": "pre38_tomas.mp3",
+      "generation_id": "DYfyXbAifWvFKHqWVePX"
+    },
+    {
+      "cue": 39,
+      "speaker": "Eli",
+      "prompt": "[confident] I'm coming.",
+      "file": "pre39_eli.mp3",
+      "generation_id": "9JfwdvkB2vHyZz7qpjFG"
+    },
+    {
+      "cue": 40,
+      "speaker": "Slenderman",
+      "prompt": "[quietly] Thank you.",
+      "file": "pre40_slenderman.mp3",
+      "generation_id": "bmG7wjeKHrABtX706Pjg"
+    },
+    {
+      "cue": 43,
+      "speaker": "Bailiff",
+      "prompt": "[announcing] All rise.",
+      "file": "pre43_bailiff.mp3",
+      "generation_id": "AgZ0jBCkfnpRwqLtiJZ9"
+    },
+    {
+      "cue": 44,
+      "speaker": "Clerk",
+      "prompt": "[formal] The court is now hearing the allegations concerning the attacks upon this town last night.",
+      "file": "pre44_clerk.mp3",
+      "generation_id": "CvDndgIqNYPIClPoKU4y"
+    },
+    {
+      "cue": 45,
+      "speaker": "Clerk",
+      "prompt": "[formal] Witnesses will give their testimony under oath.",
+      "file": "pre45_clerk.mp3",
+      "generation_id": "wGHRjiyvoE1LxfGatmoB"
+    },
+    {
+      "cue": 46,
+      "speaker": "Judge",
+      "prompt": "[warmly] Thank you. Be seated.",
+      "file": "pre46_judge.mp3",
+      "generation_id": "cWNpuLCdsKV2ZaPQPa5c"
+    },
+    {
+      "cue": 47,
+      "speaker": "Judge",
+      "prompt": "[serious] Before anybody gets carried away, we will hear what happened, what was seen,",
+      "file": "pre47_judge.mp3",
+      "generation_id": "a8FA2ejiVQb4eZ625tOG"
+    },
+    {
+      "cue": 48,
+      "speaker": "Judge",
+      "prompt": "[firm] and what was merely said. Mr. Slenderman, you will have the opportunity to answer.",
+      "file": "pre48_judge.mp3",
+      "generation_id": "o4V6RSf655L19o8H4T1w"
+    },
+    {
+      "cue": 49,
+      "speaker": "Slenderman",
+      "prompt": "[quietly] Yes, Your Honour.",
+      "file": "pre49_slenderman.mp3",
+      "generation_id": "dTGecWDhte3pQbju7j9Z"
+    },
+    {
+      "cue": 50,
+      "speaker": "Judge",
+      "prompt": "[warmly] Good. Then let's begin.",
+      "file": "pre50_judge.mp3",
+      "generation_id": "A32HhCfUIDvq4waQLMVq"
+    }
+  ],
+  "effects": {
+    "gavel.wav": "Bakery bench tap with wood resonance and room reflections.",
+    "doors.wav": "Staggered impacts from the same tap with lower panel resonances and room reflections."
+  }
+}

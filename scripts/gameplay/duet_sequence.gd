@@ -49,7 +49,7 @@ func _setup_duet(game: RhythmGameController, entrance: float, charts: Dictionary
 	if game._chart:
 		_fade_at = game._chart.times[-1] + 0.85
 		game._judge.configure_timing(game.playback_rate, game.chart_path in [
-			charts[RhythmDifficulty.Level.SUPER_EASY],
+			charts.get(RhythmDifficulty.Level.SUPER_EASY, ""),
 			charts[RhythmDifficulty.Level.EASY],
 		])
 	_room.stream = room.duplicate()

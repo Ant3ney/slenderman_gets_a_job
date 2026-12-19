@@ -15,6 +15,7 @@ Read this index first. Choose the routes that match your task and open related t
 | Time the night duet | [Recording and chart timings](night-audio.md) | Find the vocal entrances, tempo drift and instrumental exit. |
 | Stage or retime Freddy’s Creed | [Burning town](creed.md) | Match both halves of the master to the dances, camera cuts, practice starts and spoken ending. |
 | Stage or retime We March Until It’s Done | [Military march](march.md) | Find the calls and replies, practice times, salutes and lift. |
+| Stage or retime The Trial of Slenderman | [Courtroom](courtroom.md) | Match the two live sets, testimony, practice pickups and final reveal to the recording. |
 | Stage the bakery sequence or prepare shot artwork | [Bakery screenplay](bakery-screenplay.md) | Read the opening dialogue, song staging, coda, and 36 storyboard prompts. |
 | Look up the setting or story background | [Game design document](../docs/Slenderman_Gets_a_Job_Ultra_Game_Design_Document.md) | Find the bakery, characters, and broader game design. |
 | Export or diagnose the browser build | [Web export](web-export.md) | Find the export settings and the browser lifecycle checks that matter for this game. |
