@@ -1,0 +1,21 @@
+assets/branding/web/game-shell.html
+  s_9fa3b75a4529ad::t_d0ce702b85aa06 32,127,413,448
+scripts/core/game_prefs.gd
+  s_9fa3b75a4529ad::t_d0ce702b85aa06 158
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "b6699f516e610bc800328a439d65f073ad30c2e2",
+  "prompts": {},
+  "sessions": {
+    "s_9fa3b75a4529ad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29264-554d-7d53-9d22-ba4b3cef0e21",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
