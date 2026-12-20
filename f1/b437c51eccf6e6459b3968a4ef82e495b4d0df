@@ -1,0 +1,80 @@
+scripts/gameplay/rhythm_game_controller.gd
+  s_9fa3b75a4529ad::t_3d7b3003c3c173 71-72
+  s_9fa3b75a4529ad::t_270eabd45b4706 293-294
+  s_9fa3b75a4529ad::t_01ef1b42f9418d 22,63,67,77-79,85,106-107,166,188,487-488,509
+scripts/gameplay/tea/performance.gd
+  s_9fa3b75a4529ad::t_3d7b3003c3c173 40,57,235,260-264,267
+scripts/gameplay/bakery_sequence.gd
+  s_9fa3b75a4529ad::t_3d7b3003c3c173 9,92,101,115-119,204-208
+  s_9fa3b75a4529ad::t_5eeae740ccc408 209-210
+ai_context/rhythm-and-audio.md
+  s_9fa3b75a4529ad::t_8579cfc5ac3c84 12
+ai_context/web-export.md
+  s_9fa3b75a4529ad::t_8579cfc5ac3c84 12-13
+tests/rhythm_rules.gd
+  s_9fa3b75a4529ad::t_8579cfc5ac3c84 3-4,76-77,87
+  s_9fa3b75a4529ad::t_699e13eb80968f 47,58-75,78-86,88-94
+  s_9fa3b75a4529ad::t_c9eaa4ba83d16b 95-96
+scripts/gameplay/night/performance.gd
+  s_9fa3b75a4529ad::t_3d7b3003c3c173 147
+scripts/gameplay/duet_sequence.gd
+  s_9fa3b75a4529ad::t_3d7b3003c3c173 51,112-113,128
+ai_context/preferences-and-input.md
+  s_9fa3b75a4529ad::t_8579cfc5ac3c84 12
+scripts/audio/song_transport.gd
+  s_9fa3b75a4529ad::t_36e851c659eaf7 49,75,231-233
+  s_9fa3b75a4529ad::t_4f212123a9d80a 234-235
+project.godot
+  s_9fa3b75a4529ad::t_bdefd180cb265f 14
+tests/web_song.test.cjs
+  s_9fa3b75a4529ad::t_699e13eb80968f 1-2,4-6,8-67
+  s_9fa3b75a4529ad::t_8579cfc5ac3c84 3,7
+scripts/gameplay/passage/performance.gd
+  s_9fa3b75a4529ad::t_3d7b3003c3c173 44
+assets/branding/web/game-shell.html
+  s_9fa3b75a4529ad::t_2474daa9a0887e 5,23-52,63-66,304-310,336-420
+scripts/ui/timing_settings.gd
+  s_9fa3b75a4529ad::t_35b374db72208b 8,14-17,20,24,26-33,35,39-40,43,45-46,54-55,61-62
+scripts/gameplay/shift_sequence.gd
+  s_9fa3b75a4529ad::t_01ef1b42f9418d 11
+DESIGN.md
+  s_9fa3b75a4529ad::t_8579cfc5ac3c84 65,73
+scripts/audio/web_song.js
+  s_9fa3b75a4529ad::t_8171c7982bbde6 5,26,40,53-56,58-62,64,71-73,151,246-247
+  s_9fa3b75a4529ad::t_49ccc9f64e5e23 248
+README.md
+  s_9fa3b75a4529ad::t_8579cfc5ac3c84 7,28-32
+scripts/core/game.gd
+  s_9fa3b75a4529ad::t_bdefd180cb265f 364,374-375,382,388-391
+  s_9fa3b75a4529ad::t_bf1c6abe4f6d46 57,87-88,93,95,97,99,101,103,105,107,109,111,113,115-116,150-151,219-221,224-230,254
+  s_9fa3b75a4529ad::t_471cde84e46fb2 392-393
+scripts/gameplay/confrontation/performance.gd
+  s_9fa3b75a4529ad::t_3d7b3003c3c173 76,108-111,133,169,183
+ai_context/screen-flow.md
+  s_9fa3b75a4529ad::t_8579cfc5ac3c84 3-4
+scripts/ui/settings_screen.gd
+  s_9fa3b75a4529ad::t_bdefd180cb265f 32
+scripts/ui/playbill.gd
+  s_9fa3b75a4529ad::t_35b374db72208b 10,46,52,54,56,58,60,62,64
+scripts/core/game_prefs.gd
+  s_9fa3b75a4529ad::t_bdefd180cb265f 131-133,137-142,151-155
+  s_9fa3b75a4529ad::t_36e851c659eaf7 7,14,34,91,236-241,309
+scripts/ui/main_menu.gd
+  s_9fa3b75a4529ad::t_35b374db72208b 23-27,39
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "f1b437c51eccf6e6459b3968a4ef82e495b4d0df",
+  "prompts": {},
+  "sessions": {
+    "s_9fa3b75a4529ad": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29264-554d-7d53-9d22-ba4b3cef0e21",
+        "model": "gpt-6.2-sol"
+      },
+      "human_author": "Anthony Cavuoti <anthonycavuoti@gmail.com>"
+    }
+  }
+}
