@@ -155,6 +155,7 @@ func apply_fullscreen() -> void:
 	if supports_fullscreen():
 		var display := _mobile_web_display()
 		if display:
+			display.autoFullscreen = fullscreen
 			display.setFullscreen(fullscreen)
 			return
 		var target := DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED

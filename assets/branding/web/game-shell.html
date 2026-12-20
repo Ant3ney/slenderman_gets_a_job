@@ -29,6 +29,7 @@
 			padding: env(safe-area-inset-top) env(safe-area-inset-right)
 				env(safe-area-inset-bottom) env(safe-area-inset-left);
 		}
+		[data-portrait] #game-viewport { z-index: 2; }
 		[data-portrait] #canvas { visibility: hidden; }
 
 		#orientation-gate:not([hidden]) {
@@ -123,6 +124,7 @@
 			#baker { animation: none; }
 		}
 
+		#loading[data-failed] { z-index: 3; }
 		[data-failed] #baker { animation: none; }
 
 		.feedback {
@@ -408,7 +410,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 					root.toggleAttribute('data-portrait', portrait);
 					orientationGate.hidden = !portrait;
 					canvas.inert = portrait;
-					overlay.inert = portrait;
+					overlay.inert = portrait && !overlay.hasAttribute('data-failed');
 					window.dispatchEvent(new Event('bakeryorientationchange'));
 				}
 			}
@@ -443,6 +445,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 			function showFailure(error, message = 'The game couldn’t load.') {
 				console.error(error);
 				overlay.setAttribute('data-failed', '');
+				overlay.inert = false;
 				document.getElementById('download').hidden = true;
 				failure.hidden = false;
 				errorText.textContent = message;
