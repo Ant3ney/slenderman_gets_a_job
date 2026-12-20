@@ -2,6 +2,7 @@
     const START_LEAD = 0.025;
     const TRANSPORT_FADE = 0.01;
     const PARAM_FADE = 0.025;
+    const MAX_TIMESTAMP_AGE = 0.25;
     const OVERDRIVE_CURVATURE = 90;
     const OVERDRIVE_LEVEL = 0.105;
     const CURVE_RADIUS = 4096;
@@ -22,6 +23,7 @@
     let playback;
     let offset = 0;
     let playbackRate = 1;
+    let extraOutputDelay = 0;
     let requested = false;
     let volume = 1;
     let trim = 1;
@@ -35,7 +37,7 @@
                 failure = "This browser could not open Web Audio.";
                 return;
             }
-            context = new AudioContext();
+            context = new AudioContext({ latencyHint: "interactive" });
             master = context.createGain();
             master.gain.value = volume * trim;
             master.connect(context.destination);
@@ -48,19 +50,27 @@
     }
 
     function outputTime() {
+        const now = context.currentTime;
+        const baseLatency = Math.max(0, context.baseLatency || 0);
+        const outputLatency = Math.max(0, context.outputLatency || 0);
+        const fromLatency = now - baseLatency - outputLatency;
         const stamp = context.getOutputTimestamp?.();
-        if (stamp?.performanceTime > 0) {
-            const estimate = stamp.contextTime + (performance.now() - stamp.performanceTime) / 1000;
-            return Math.min(context.currentTime, estimate);
+        const age = (performance.now() - stamp?.performanceTime) / 1000;
+        if (stamp?.performanceTime > 0 && age >= 0 && age <= MAX_TIMESTAMP_AGE &&
+            Number.isFinite(stamp.contextTime) && stamp.contextTime >= 0 && stamp.contextTime <= now) {
+            // Some browsers report a fresh timestamp ahead of the device latency estimate.
+            return Math.min(fromLatency, stamp.contextTime + age) - extraOutputDelay;
         }
-        return context.currentTime - (context.baseLatency || 0) - (context.outputLatency || 0);
+        return fromLatency - extraOutputDelay;
     }
 
     function position() {
         if (!playback) {
             return offset;
         }
-        return Math.min(duration, offset + Math.max(0, outputTime() - playback.startAt) * playbackRate);
+        const audible = offset + Math.max(0, outputTime() - playback.startAt) * playbackRate;
+        playback.position = Math.max(playback.position, Math.min(duration, audible));
+        return playback.position;
     }
 
     function ramp(param, value, now, seconds) {
@@ -138,7 +148,7 @@
             gate.gain.linearRampToValueAtTime(1, startAt + TRANSPORT_FADE);
             source.start(startAt, offset, duration - offset);
         }
-        playback = { startAt, voices };
+        playback = { startAt, voices, position: offset };
     }
 
     function decodedBytes(encoded) {
@@ -232,6 +242,9 @@
         setVolume(value) {
             volume = value;
             applyVolume();
+        },
+        setOutputDelay(seconds) {
+            extraOutputDelay = seconds;
         },
         setMix(vocal, instrumental, vocalFx, instrumentalFx) {
             levels = [vocal, instrumental];

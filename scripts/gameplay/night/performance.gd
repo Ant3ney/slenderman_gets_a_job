@@ -144,7 +144,7 @@ func _skip_scene() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not _waiting or _paused or event.is_echo():
+	if theater or not _waiting or _paused or event.is_echo():
 		return
 	var lane: int = Dialogue.ACTIONS[_cue][0]
 	if event.is_action_pressed(GamePrefs.RHYTHM_ACTIONS[lane]) or event.is_action_pressed(&"ui_up"):

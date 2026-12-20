@@ -73,7 +73,7 @@ func _begin(cue: int) -> void:
 
 
 func _prompt() -> void:
-	if not _waiting:
+	if not _waiting or theater:
 		return
 	var action: Array = Dialogue.ACTIONS[_cue]
 	var key := GamePrefs.active_lane_label(action[0])
@@ -105,6 +105,10 @@ func _process(delta: float) -> void:
 		if _waiting:
 			_stage_dialogue(0)
 	if _waiting:
+		if theater:
+			if _elapsed >= 1.6:
+				_perform()
+			return
 		if before < 2.0 and _elapsed >= 2.0:
 			_prompt()
 		if _cue == 36 and _elapsed >= 4.0:
@@ -126,7 +130,7 @@ func _process(delta: float) -> void:
 	var p := minf(1, _elapsed / Dialogue.DURATIONS[_cue])
 	_stage_dialogue(p)
 	if p >= 1.0 and not _voice.playing:
-		if _cue == 37:
+		if _cue == 37 and not theater:
 			set_process(false)
 		else:
 			_next()
@@ -162,7 +166,7 @@ func sync(seconds: float) -> void:
 	if seconds >= 0.215 and seconds < 2.85:
 		demo = 0 if seconds < Sheet.SECOND[0] else 2
 	_highway.guide_lane(demo)
-	_lesson.visible = seconds < 2.85 or seconds < _entrance
+	_lesson.visible = not theater and (seconds < 2.85 or seconds < _entrance)
 	if _lesson.visible:
 		_lesson.text = "Follow the two voices" if _entrance == 0 else str(ceili(_entrance - seconds))
 	var line := int(seconds >= Sheet.SECOND[q])
@@ -176,7 +180,7 @@ func sync(seconds: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _paused or not _revealed or not _waiting or event.is_echo():
+	if theater or _paused or not _revealed or not _waiting or event.is_echo():
 		return
 	var lane: int = Dialogue.ACTIONS[_cue][0]
 	if event.is_action_pressed(GamePrefs.RHYTHM_ACTIONS[lane]):

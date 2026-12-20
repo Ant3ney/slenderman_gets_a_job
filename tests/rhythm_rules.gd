@@ -1,5 +1,7 @@
 extends Node
 
+const ConfrontationSequence := preload("res://scripts/gameplay/confrontation/performance.gd")
+
 class ClockTransport extends SongTransport:
 	var recorded_position := 0.0
 
@@ -42,6 +44,7 @@ func _ready() -> void:
 	_check_controller_chord()
 	_check_pointer_chord()
 	_check_practice_lesson()
+	_check_theater_mode()
 	_check_sustains()
 	_check_combo_and_zero_input()
 	_check_clock_and_cinematics()
@@ -50,6 +53,45 @@ func _ready() -> void:
 	await _check_stem_transport()
 	print("Rhythm rules: %d failure(s)." % _failures)
 	get_tree().quit(_failures)
+
+
+func _check_theater_mode() -> void:
+	var bakery := preload("res://scenes/gameplay/rhythm_game.tscn").instantiate() as RhythmGameController
+	bakery.theater = true
+	add_child(bakery)
+	bakery.reveal_finished()
+	var door := bakery._sequence as BakerySequence
+	_expect(not door.entry.visible and not door._wait.is_stopped(), "Open the theater bakery without an input prompt")
+	door._wait.timeout.emit()
+	_expect(door._scene == BakerySequence.Scene.OPENING, "Keep the bakery entrance action")
+	bakery.stop_gameplay()
+	bakery.free()
+
+	var game := preload("res://scenes/gameplay/confrontation.tscn").instantiate() as RhythmGameController
+	game.theater = true
+	var destinations: Array[StringName] = []
+	game.requested.connect(func(to: StringName) -> void: destinations.append(to))
+	add_child(game)
+	game.reveal_finished()
+	var sequence := game._sequence as ConfrontationSequence
+	for _step in 60:
+		if game._started:
+			break
+		_expect(not sequence._action.visible, "Keep lane prompts hidden during theater dialogue")
+		sequence._voice.stop()
+		sequence._process(20.0)
+	_expect(game._started and game._hud.visible and not game._highway.visible, "Play the theater song with its HUD and no lanes")
+	_expect(game._judge == null and not game._accepting_notes() and not sequence._lesson.visible,
+		"Ignore note input and hide lesson prompts in theater")
+	game._transport.seek(game._clock.duration())
+	for _step in 30:
+		if not destinations.is_empty():
+			break
+		sequence._voice.stop()
+		sequence._process(20.0)
+	_expect(destinations == [&"theater"] and game.result == null, "Finish the theater coda without a Continue prompt or results")
+	game.stop_gameplay()
+	game.free()
 
 
 func _check_bundled_chart() -> void:

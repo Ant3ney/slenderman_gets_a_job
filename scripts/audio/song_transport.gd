@@ -46,6 +46,7 @@ static func _web_interface() -> JavaScriptObject:
 func _ready() -> void:
 	_player.finished.connect(_on_finished)
 	GamePrefs.audio_changed.connect(_apply_music_volume)
+	GamePrefs.output_delay_changed.connect(_apply_output_delay)
 	set_process(false)
 
 
@@ -71,6 +72,7 @@ func set_recording(recording: ShiftRecording) -> void:
 			_web.setTrim(STEM_TRIM if _stems else 1.0)
 			_apply_web_mix()
 			_apply_music_volume()
+			_apply_output_delay()
 			_player.stream = null
 			_instrumental.stream = null
 			return
@@ -224,6 +226,11 @@ func _process(_delta: float) -> void:
 func _apply_music_volume() -> void:
 	if _web:
 		_web.setVolume(0.0 if GamePrefs.muted else GamePrefs.master * GamePrefs.music)
+
+
+func _apply_output_delay() -> void:
+	if _web:
+		_web.setOutputDelay(GamePrefs.output_delay_ms * 0.001)
 
 
 func _apply_web_mix() -> void:

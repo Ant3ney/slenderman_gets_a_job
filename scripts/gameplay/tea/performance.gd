@@ -37,6 +37,7 @@ var _first_note := 0.0
 var _fade_at := INF
 var _misses := 0
 var _guide := -1
+var _theater_note := 0
 var _paused := false
 
 
@@ -53,6 +54,7 @@ func setup(game: RhythmGameController) -> void:
 		var chart := game._chart
 		_first_note = chart.times[chart.times.bsearch(game.scoring_start)]
 		_fade_at = chart.ends[-1] + 0.8
+	if game._judge:
 		var story := game.chart_path in [
 			RhythmDifficulty.TAKE_IT_EASY_CHARTS[RhythmDifficulty.Level.SUPER_EASY],
 			RhythmDifficulty.TAKE_IT_EASY_CHARTS[RhythmDifficulty.Level.EASY]
@@ -230,6 +232,7 @@ func show_song() -> void:
 func reset() -> void:
 	_index = -2
 	_bench.reset()
+	_theater_note = 0
 	_misses = 0
 	_set_guide(-1)
 	_count.hide()
@@ -254,9 +257,14 @@ func sync(seconds: float) -> void:
 		rhythm_visibility_changed.emit(working, _fade_at if not working else seconds - 1.0)
 	_inset.visible = working
 	if working:
+		if theater and _game._chart:
+			var chart := _game._chart
+			while _theater_note < chart.size() and chart.times[_theater_note] <= seconds:
+				_bench.strike(chart.lanes[_theater_note], chart.times[_theater_note], chart.ends[_theater_note])
+				_theater_note += 1
 		_bench.frame(seconds, current >= 109)
 		var until := _first_note - seconds
-		_count.visible = until > 0.0 and until <= COUNT_IN
+		_count.visible = not theater and until > 0.0 and until <= COUNT_IN
 		if _count.visible:
 			_count.text = str(ceili(until))
 		if _misses >= 3:

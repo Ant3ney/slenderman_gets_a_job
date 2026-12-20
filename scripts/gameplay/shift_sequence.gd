@@ -8,6 +8,7 @@ signal pause_requested
 signal rhythm_visibility_changed(visible: bool, seconds: float)
 
 var entry: Button
+var theater := false
 
 
 @abstract func setup(game: RhythmGameController) -> void

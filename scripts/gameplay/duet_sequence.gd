@@ -48,6 +48,7 @@ func _setup_duet(game: RhythmGameController, entrance: float, charts: Dictionary
 		game._transport.start_offset = _entrance - 3.0
 	if game._chart:
 		_fade_at = game._chart.times[-1] + 0.85
+	if game._judge:
 		game._judge.configure_timing(game.playback_rate, game.chart_path in [
 			charts.get(RhythmDifficulty.Level.SUPER_EASY, ""),
 			charts[RhythmDifficulty.Level.EASY],
@@ -108,8 +109,8 @@ func _show_dialogue(cue: int, lines: Dictionary, waiting: bool, last := false) -
 	_elapsed = 0.0
 	_controls.show()
 	_waiting = waiting
-	_action.visible = _waiting
-	entry.visible = not _waiting
+	_action.visible = _waiting and not theater
+	entry.visible = not _waiting and not (last and theater)
 	entry.text = "Continue" if last else "Next"
 	_skip.visible = not _waiting and not last
 	_skip.text = "Skip"
@@ -124,7 +125,7 @@ func _show_dialogue(cue: int, lines: Dictionary, waiting: bool, last := false) -
 
 
 func _focus() -> void:
-	if _waiting:
+	if _action.visible:
 		_action.grab_focus()
 	elif entry.visible:
 		entry.grab_focus()

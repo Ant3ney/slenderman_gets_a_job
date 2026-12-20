@@ -6,6 +6,7 @@ enum Scene { EXTERIOR, OPENING, SONG, CODA }
 const ART := "res://assets/art/screenplay/%s.webp"
 const AUDIO := "res://assets/audio/dialogue/%s.mp3"
 const LINE_GAP := 0.22
+const THEATER_DOOR_DELAY := 1.6
 const ORDER_Y := 265.0
 const MARKET_ORDER_BOUNDS := Rect2(996, 524, 253, 114)
 const COMPANY_ORDER_Y := 438.0
@@ -88,7 +89,7 @@ func setup(game: RhythmGameController) -> void:
 	add_child(_effects)
 	add_child(_wait)
 	_wait.one_shot = true
-	_wait.timeout.connect(_advance_dialogue)
+	_wait.timeout.connect(_on_wait_finished)
 	_voice.finished.connect(func() -> void: _wait.start(LINE_GAP))
 
 
@@ -97,7 +98,7 @@ func prepare_opening() -> void:
 	_scene = Scene.EXTERIOR
 	_show_shot("rt01" if _morning_rush else "s01")
 	entry.disabled = true
-	entry.show()
+	entry.visible = not theater
 	_pause.show()
 	_skip.tooltip_text = "Skip opening"
 	_skip.disabled = true
@@ -111,7 +112,11 @@ func reveal_opening() -> void:
 	entry.disabled = _paused
 	_skip.disabled = _paused
 	if not _paused:
-		entry.grab_focus()
+		if theater:
+			_wait.start(THEATER_DOOR_DELAY)
+			_skip.grab_focus()
+		else:
+			entry.grab_focus()
 		_play_effect("bakery_street", -18.0 if _morning_rush else -10.0, true)
 
 
@@ -194,6 +199,13 @@ func _skip_dialogue() -> void:
 		coda_finished.emit()
 	else:
 		opening_finished.emit()
+
+
+func _on_wait_finished() -> void:
+	if _scene == Scene.EXTERIOR:
+		_open_door()
+	else:
+		_advance_dialogue()
 
 
 func _advance_dialogue() -> void:

@@ -62,7 +62,7 @@ Set the title in the game’s Cinzel Decorative. Set download status, errors and
 
 ## Layout
 
-Place the title and progress to the left of the figure at wide sizes. Stack the title, figure and progress at phone widths. Keep all three visible in a landscape game embed. Frame the baker with a single arch reminiscent of the oven in the gameplay reference.
+Place the title and progress to the left of the figure at wide sizes. Stack the title, figure and progress in a narrow desktop window. Keep all three visible in a landscape game embed. Frame the baker with a single arch reminiscent of the oven in the gameplay reference. On a phone in portrait, center the rotate instruction on the ink background. In landscape, fit the 16:9 game to the visible area and align it with the top safe edge.
 
 ## Motion & Micro-interaction
 
@@ -70,7 +70,7 @@ Turn Slenderman about his vertical axis at a steady pace. With reduced motion, h
 
 ## Voice & Content Strategy
 
-Use the game title and short status text. Show a retry action if startup fails.
+Use the game title and short status text. Show a retry action if startup fails. Ask the player to turn the phone sideways and show the landscape button when fullscreen orientation locking is available.
 
 ## Components
 

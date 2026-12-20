@@ -20,10 +20,11 @@ func _ready() -> void:
 
 	var choices: Array[Control] = []
 	choices.append(_menu_choice("Play", &"shifts", 278))
-	choices.append(_menu_choice("Practice", &"practice", 341))
-	choices.append(_menu_choice("Settings", &"settings", 404))
-	choices.append(_menu_choice("Credits", &"credits", 467))
-	choices.append(_menu_choice("Quit", &"quit", 530))
+	choices.append(_menu_choice("Theater Mode", &"theater", 331))
+	choices.append(_menu_choice("Practice", &"practice", 384))
+	choices.append(_menu_choice("Settings", &"settings", 437))
+	choices.append(_menu_choice("Credits", &"credits", 490))
+	choices.append(_menu_choice("Quit", &"quit", 543))
 	primary = choices[0]
 	BakeryUI.link_vertical(choices)
 
@@ -35,7 +36,7 @@ func _ready() -> void:
 
 
 func _menu_choice(copy: String, destination: StringName, y: int) -> Button:
-	var control := action(copy, Rect2(96, y, 289, 54), destination, &"MenuChoice")
+	var control := action(copy, Rect2(96, y, 289, 49), destination, &"MenuChoice")
 	control.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	return control
 

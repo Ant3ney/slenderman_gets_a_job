@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="theme-color" content="#0b141b">
 	<title>$GODOT_PROJECT_NAME</title>
 	<style>
@@ -20,6 +20,36 @@
 		#canvas { display: block; border: 0; touch-action: none; }
 		#canvas:focus { outline: none; }
 
+		[data-mobile] body { overflow: hidden; }
+		[data-mobile] #game-viewport {
+			position: fixed;
+			display: flex;
+			align-items: flex-start;
+			justify-content: center;
+			padding: env(safe-area-inset-top) env(safe-area-inset-right)
+				env(safe-area-inset-bottom) env(safe-area-inset-left);
+		}
+		[data-portrait] #canvas { visibility: hidden; }
+
+		#orientation-gate:not([hidden]) {
+			position: absolute;
+			inset: 0;
+			z-index: 2;
+			display: grid;
+			place-content: center;
+			justify-items: center;
+			gap: 24px;
+			padding: 24px;
+			background: var(--ink);
+			text-align: center;
+			font: 500 1rem/1.5 system-ui, sans-serif;
+		}
+
+		#orientation-gate p {
+			margin: 0;
+			font: 700 1.5rem/1.25 "Cinzel Decorative", Georgia, serif;
+		}
+
 		#loading {
 			position: fixed;
 			inset: 0;
@@ -29,6 +59,10 @@
 			padding: clamp(16px, 4vw, 48px);
 			background: var(--ink);
 			font: 500 0.875rem/1.5 system-ui, sans-serif;
+		}
+		[data-mobile] #loading {
+			padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+				max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 		}
 
 		.loading-layout {
@@ -267,7 +301,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 	$GODOT_HEAD_INCLUDE
 </head>
 <body>
-	<canvas id="canvas">This browser does not support the game canvas.</canvas>
+	<div id="game-viewport">
+		<canvas id="canvas">This browser does not support the game canvas.</canvas>
+		<section id="orientation-gate" aria-label="Landscape mode" hidden>
+			<p>Turn your phone sideways</p>
+			<button id="landscape-fullscreen" type="button" hidden>Play in Landscape</button>
+		</section>
+	</div>
 	<main id="loading">
 		<div class="loading-layout">
 			<h1>Slenderman <span>Gets a Job</span></h1>
@@ -293,7 +333,107 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 	<script>
 		(() => {
 			const config = $GODOT_CONFIG;
+			const root = document.documentElement;
+			const viewport = document.getElementById('game-viewport');
+			const canvas = document.getElementById('canvas');
 			const overlay = document.getElementById('loading');
+			const orientationGate = document.getElementById('orientation-gate');
+			const landscapeButton = document.getElementById('landscape-fullscreen');
+			const mobile = matchMedia('(pointer: coarse)').matches || navigator.userAgentData?.mobile === true;
+			const visual = window.visualViewport;
+			const canLock = mobile && document.fullscreenEnabled && typeof screen.orientation?.lock === 'function';
+			let portrait = false;
+			let layoutFrame = 0;
+			let enteringFullscreen = false;
+			let fullscreenRequested = false;
+			const display = { mobile, autoFullscreen: canLock, isPortrait: () => portrait, setFullscreen };
+			globalThis.BakeryDisplay = display;
+
+			async function setFullscreen(enabled) {
+				fullscreenRequested = enabled;
+				if (enteringFullscreen || (!enabled && !document.fullscreenElement)) {
+					return;
+				}
+				enteringFullscreen = true;
+				try {
+					if (enabled) {
+						if (!document.fullscreenElement) {
+							await root.requestFullscreen({ navigationUI: 'hide' });
+						}
+						if (canLock) {
+							const locked = await screen.orientation.lock('landscape').then(() => true, () => false);
+							if (!locked && portrait) {
+								await document.exitFullscreen();
+							}
+						}
+					} else {
+						await document.exitFullscreen();
+					}
+				} catch {
+					// The rotate screen still keeps play in landscape when locking is unavailable.
+				} finally {
+					enteringFullscreen = false;
+					if (fullscreenRequested !== enabled) {
+						await setFullscreen(fullscreenRequested);
+					}
+				}
+			}
+
+			function applyViewport() {
+				layoutFrame = 0;
+				const width = visual?.width || innerWidth;
+				const height = visual?.height || innerHeight;
+				viewport.style.left = (visual?.offsetLeft || 0) + 'px';
+				viewport.style.top = (visual?.offsetTop || 0) + 'px';
+				viewport.style.width = width + 'px';
+				viewport.style.height = height + 'px';
+
+				const safe = getComputedStyle(viewport);
+				const playWidth = width - parseFloat(safe.paddingLeft) - parseFloat(safe.paddingRight);
+				const playHeight = height - parseFloat(safe.paddingTop) - parseFloat(safe.paddingBottom);
+				const aspect = 16 / 9;
+				const canvasWidth = Math.max(1, Math.floor(Math.min(playWidth, playHeight * aspect)));
+				const renderWidth = Math.max(1, Math.min(1280, Math.round(canvasWidth * devicePixelRatio)));
+				const renderHeight = Math.max(1, Math.round(renderWidth / aspect));
+				canvas.style.width = canvasWidth + 'px';
+				canvas.style.height = (canvasWidth / aspect) + 'px';
+				if (canvas.width !== renderWidth || canvas.height !== renderHeight) {
+					canvas.width = renderWidth;
+					canvas.height = renderHeight;
+				}
+
+				const nextPortrait = width <= height;
+				if (nextPortrait !== portrait) {
+					portrait = nextPortrait;
+					root.toggleAttribute('data-portrait', portrait);
+					orientationGate.hidden = !portrait;
+					canvas.inert = portrait;
+					overlay.inert = portrait;
+					window.dispatchEvent(new Event('bakeryorientationchange'));
+				}
+			}
+
+			if (mobile) {
+				root.setAttribute('data-mobile', '');
+				config.canvasResizePolicy = 0;
+				const queueViewport = () => { layoutFrame ||= requestAnimationFrame(applyViewport); };
+				window.addEventListener('resize', queueViewport);
+				window.addEventListener('orientationchange', queueViewport);
+				screen.orientation?.addEventListener('change', queueViewport);
+				document.addEventListener('fullscreenchange', queueViewport);
+				visual?.addEventListener('resize', queueViewport);
+				visual?.addEventListener('scroll', queueViewport);
+				if (canLock) {
+					landscapeButton.hidden = false;
+					landscapeButton.addEventListener('click', () => setFullscreen(true));
+					canvas.addEventListener('pointerup', () => {
+						if (display.autoFullscreen) {
+							setFullscreen(true);
+						}
+					}, {once: true});
+				}
+				applyViewport();
+			}
 			const status = document.getElementById('status-text');
 			const progress = document.getElementById('progress');
 			const percentage = document.getElementById('percentage');

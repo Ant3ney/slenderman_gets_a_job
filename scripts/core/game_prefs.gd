@@ -4,12 +4,14 @@ signal accessibility_changed
 signal bindings_changed
 signal save_failed
 signal audio_changed
+signal output_delay_changed
 
 const SAVE_PATH := "user://preferences.cfg"
 const RHYTHM_ACTIONS: Array[StringName] = [&"rhythm_press", &"rhythm_fold", &"rhythm_slide", &"rhythm_check"]
 const ACTION_NAMES: Array[String] = ["Lane 1", "Lane 2", "Lane 3", "Lane 4"]
 const DEFAULT_KEYS: Array[int] = [KEY_D, KEY_F, KEY_J, KEY_K]
 const MAX_TIMING_OFFSET_MS := 250
+const MAX_OUTPUT_DELAY_MS := 1500
 
 var master := 0.85
 var music := 1.0
@@ -29,6 +31,7 @@ var truth_complete := false
 var ruth_complete := false
 var input_offset_ms := 0
 var visual_offset_ms := 0
+var output_delay_ms := 0
 
 var _keys: Array[int] = []
 var _config := ConfigFile.new()
@@ -38,7 +41,12 @@ var _changed := false
 
 
 func _ready() -> void:
+	var display := _mobile_web_display()
+	if display:
+		fullscreen = bool(display.autoFullscreen)
 	_read_preferences()
+	if display:
+		display.autoFullscreen = fullscreen
 	_apply_bindings()
 	_apply_audio()
 
@@ -85,6 +93,7 @@ func _read_preferences() -> void:
 	intro_seen = bool(_config.get_value("startup", "intro_seen", intro_seen))
 	input_offset_ms = _read_timing_offset("input_ms")
 	visual_offset_ms = _read_timing_offset("visual_ms")
+	output_delay_ms = clampi(int(_config.get_value("timing", "output_delay_ms", 0)), 0, MAX_OUTPUT_DELAY_MS)
 
 	for lane in RHYTHM_ACTIONS.size():
 		var key := int(_config.get_value("controls", RHYTHM_ACTIONS[lane], DEFAULT_KEYS[lane]))
@@ -124,8 +133,16 @@ func play_click() -> void:
 
 func supports_fullscreen() -> bool:
 	if OS.has_feature("web"):
-		return bool(JavaScriptBridge.eval("Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled)", true))
+		return bool(JavaScriptBridge.eval(
+			"Boolean(document.fullscreenEnabled || (!globalThis.BakeryDisplay?.mobile && document.webkitFullscreenEnabled))", true
+		))
 	return DisplayServer.get_name() != "headless"
+
+
+func is_fullscreen() -> bool:
+	if _mobile_web_display():
+		return bool(JavaScriptBridge.eval("Boolean(document.fullscreenElement)", true))
+	return fullscreen
 
 
 func set_fullscreen(value: bool) -> void:
@@ -136,8 +153,19 @@ func set_fullscreen(value: bool) -> void:
 
 func apply_fullscreen() -> void:
 	if supports_fullscreen():
+		var display := _mobile_web_display()
+		if display:
+			display.setFullscreen(fullscreen)
+			return
 		var target := DisplayServer.WINDOW_MODE_FULLSCREEN if fullscreen else DisplayServer.WINDOW_MODE_WINDOWED
 		DisplayServer.window_set_mode(target)
+
+
+func _mobile_web_display() -> JavaScriptObject:
+	if not OS.has_feature("web"):
+		return null
+	var display := JavaScriptBridge.get_interface("BakeryDisplay")
+	return display if display and bool(display.mobile) else null
 
 
 func set_reduced_motion(value: bool) -> void:
@@ -216,6 +244,12 @@ func set_visual_offset(milliseconds: int) -> void:
 	_queue_save()
 
 
+func set_output_delay(milliseconds: int) -> void:
+	output_delay_ms = clampi(milliseconds, 0, MAX_OUTPUT_DELAY_MS)
+	output_delay_changed.emit()
+	_queue_save()
+
+
 func is_bindable_key(key: int) -> bool:
 	return (
 		(key >= KEY_A and key <= KEY_Z)
@@ -283,6 +317,7 @@ func flush() -> void:
 	_config.set_value("startup", "intro_seen", intro_seen)
 	_config.set_value("timing", "input_ms", input_offset_ms)
 	_config.set_value("timing", "visual_ms", visual_offset_ms)
+	_config.set_value("timing", "output_delay_ms", output_delay_ms)
 	for lane in RHYTHM_ACTIONS.size():
 		_config.set_value("controls", RHYTHM_ACTIONS[lane], _keys[lane])
 	if _config.save(SAVE_PATH) == OK:

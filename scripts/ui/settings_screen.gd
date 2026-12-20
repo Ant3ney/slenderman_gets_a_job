@@ -29,7 +29,7 @@ func _ready() -> void:
 	var fullscreen_available := GamePrefs.supports_fullscreen()
 	var fullscreen := _check(
 		"Fullscreen" if fullscreen_available else "Fullscreen unavailable",
-		167, 483, 410, GamePrefs.fullscreen and fullscreen_available, GamePrefs.set_fullscreen
+		167, 483, 410, GamePrefs.is_fullscreen() and fullscreen_available, GamePrefs.set_fullscreen
 	)
 	fullscreen.disabled = not fullscreen_available
 	if fullscreen_available:

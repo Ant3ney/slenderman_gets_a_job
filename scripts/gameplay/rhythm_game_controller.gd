@@ -19,6 +19,7 @@ const FIRST_TOUCH_SOURCE := -3
 @onready var _sequence: ShiftSequence = $Sequence
 
 var practice := false
+var theater := false
 var practice_movement := 0
 var playback_rate := 1.0
 var scoring_start := 0.0
@@ -59,26 +60,29 @@ func _ready() -> void:
 	_music = AdaptiveMusic.new(music_settings)
 	_transport.set_stem_mix(_music.mix)
 	_load_chart()
+	_sequence.theater = theater
 	_sequence.rhythm_visibility_changed.connect(_set_rhythm_visibility)
 	_sequence.setup(self)
 	_sequence.opening_finished.connect(_start_once)
-	_sequence.coda_finished.connect(func() -> void: requested.emit(&"results"))
+	_sequence.coda_finished.connect(func() -> void: requested.emit(&"theater" if theater else &"results"))
 	_sequence.pause_requested.connect(func() -> void: requested.emit(&"pause"))
 
 	BakeryUI.place(self, _highway, BakeryUI.STAGE)
-	_highway.setup(_chart, _judge)
+	if not theater:
+		_highway.setup(_chart, _judge)
 	_hud.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	BakeryUI.place(self, _hud, BakeryUI.STAGE)
 	_hud.setup(recording.title if recording else "Bakery Shift", _clock.duration(), practice, _score)
 	_hud.pause_requested.connect(func() -> void: requested.emit(&"pause"))
-	_setup_music_debug()
-	if allow_collapse:
+	if not theater:
+		_setup_music_debug()
+	if allow_collapse and not theater:
 		_horror = horror_effects.instantiate() as HorrorFeedback
 		BakeryUI.place(self, _horror, BakeryUI.STAGE)
 		_horror.scare_finished.connect(_finish_loss)
 	if not _transport.available():
 		_hud.show_notice("Recording unavailable.")
-	elif _chart == null:
+	elif _chart == null and not theater:
 		_hud.show_notice("Chart unavailable. The recording will still play.")
 	if teach_practice:
 		_lesson = PracticeLesson.new()
@@ -98,6 +102,8 @@ func _load_chart() -> void:
 	_chart = loader.load_file(chart_path, _clock.duration())
 	if _chart == null:
 		push_warning(loader.error)
+		return
+	if theater:
 		return
 	_judge = InputJudge.new()
 	_judge.setup(_chart)
@@ -157,7 +163,7 @@ func _start_once() -> void:
 			_judge.setup(_chart, scoring_start)
 		_judge.restore_held(_judgment_time(start), _held_mask)
 	_render(start)
-	_highway.show()
+	_highway.visible = not theater
 	_hud.show()
 
 
@@ -179,7 +185,7 @@ func pause_gameplay() -> void:
 func resume_gameplay() -> void:
 	paused = false
 	_hud.set_paused(false)
-	if resume_count_in and _started and not _song_ended and _rhythm_visible:
+	if not theater and resume_count_in and _started and not _song_ended and _rhythm_visible:
 		_resume_in = 3.0
 		_hud.count_in(3)
 		return
@@ -284,6 +290,8 @@ func _render(time: float) -> void:
 	_hud.modulate.a = alpha
 	_hud.set_readout_alpha(rhythm_alpha)
 	_hud.frame(time, _clock.duration())
+	if theater:
+		return
 	if resume_count_in and time < scoring_start:
 		_hud.count_in(ceili(scoring_start - time))
 	_highway.render(time, time + GamePrefs.visual_offset_ms * 0.001 * playback_rate, _held_mask)
@@ -476,6 +484,8 @@ func _reset_held() -> void:
 
 func _sync_held() -> void:
 	_reset_held()
+	if theater:
+		return
 	var controllers := Input.get_connected_joypads()
 	for lane in Beatmap.LANE_COUNT:
 		if Input.is_physical_key_pressed(GamePrefs.physical_key(lane)):
@@ -496,7 +506,7 @@ func _on_controller_connection(device: int, connected: bool) -> void:
 
 
 func _accepting_notes() -> bool:
-	return not (paused or _leaving or lost or _song_ended or _resume_in > 0.0) and (
+	return not (theater or paused or _leaving or lost or _song_ended or _resume_in > 0.0) and (
 		_started or (_lesson != null and _lesson.handles_lane_input())
 	)
 

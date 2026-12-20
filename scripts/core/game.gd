@@ -54,12 +54,14 @@ var _practice := false
 var _movement := 0
 var _speed := 1.0
 var _teach_practice := false
+var _theater := false
 var _shift := &"first_shift"
 var _difficulty := RhythmDifficulty.Level.NORMAL
 var _result: ScoreManager
 var _result_recording: ShiftRecording
 var _result_was_loss := false
 var _foreground := true
+var _portrait := false
 var _browser_focus_callback: JavaScriptObject
 
 
@@ -83,34 +85,36 @@ func _mount(packed: PackedScene, layer: Control) -> StageScreen:
 	if instance is RhythmGameController:
 		instance.practice = _practice
 		instance.teach_practice = _teach_practice
+		instance.theater = _theater
+		var difficulty := RhythmDifficulty.Level.NORMAL if _theater else _difficulty
 		match _shift:
 			&"morning_rush":
 				instance.morning_rush = true
 				instance.recording = load(MORNING_RUSH_RECORDING) as ShiftRecording
-				instance.chart_path = RhythmDifficulty.MORNING_RUSH_CHARTS[_difficulty]
+				instance.chart_path = RhythmDifficulty.MORNING_RUSH_CHARTS[difficulty]
 			&"slender_must_fall":
-				instance.chart_path = RhythmDifficulty.SLENDER_MUST_FALL_CHARTS[_difficulty]
+				instance.chart_path = RhythmDifficulty.SLENDER_MUST_FALL_CHARTS[difficulty]
 			&"take_it_easy":
-				instance.chart_path = RhythmDifficulty.TAKE_IT_EASY_CHARTS[_difficulty]
+				instance.chart_path = RhythmDifficulty.TAKE_IT_EASY_CHARTS[difficulty]
 			&"weight_of_a_name":
-				instance.chart_path = RhythmDifficulty.WEIGHT_OF_A_NAME_CHARTS[_difficulty]
+				instance.chart_path = RhythmDifficulty.WEIGHT_OF_A_NAME_CHARTS[difficulty]
 			&"confrontation":
-				instance.chart_path = RhythmDifficulty.CONFRONTATION_CHARTS[_difficulty]
+				instance.chart_path = RhythmDifficulty.CONFRONTATION_CHARTS[difficulty]
 			&"night":
-				instance.chart_path = RhythmDifficulty.NIGHT_CHARTS[_difficulty]
+				instance.chart_path = RhythmDifficulty.NIGHT_CHARTS[difficulty]
 			&"creed":
-				instance.chart_path = RhythmDifficulty.CREED_CHARTS[_difficulty]
+				instance.chart_path = RhythmDifficulty.CREED_CHARTS[difficulty]
 			&"march":
-				instance.chart_path = RhythmDifficulty.MARCH_CHARTS[_difficulty]
+				instance.chart_path = RhythmDifficulty.MARCH_CHARTS[difficulty]
 			&"courtroom":
-				instance.chart_path = RhythmDifficulty.COURTROOM_CHARTS[_difficulty]
+				instance.chart_path = RhythmDifficulty.COURTROOM_CHARTS[difficulty]
 			&"truth":
-				instance.chart_path = RhythmDifficulty.TRUTH_CHARTS[_difficulty]
+				instance.chart_path = RhythmDifficulty.TRUTH_CHARTS[difficulty]
 			&"ruth":
-				instance.chart_path = RhythmDifficulty.RUTH_CHARTS[_difficulty]
+				instance.chart_path = RhythmDifficulty.RUTH_CHARTS[difficulty]
 			&"first_shift":
-				if _difficulty != RhythmDifficulty.Level.NORMAL:
-					instance.chart_path = RhythmDifficulty.CHARTS[_difficulty]
+				if difficulty != RhythmDifficulty.Level.NORMAL:
+					instance.chart_path = RhythmDifficulty.CHARTS[difficulty]
 		if _practice and _shift in [&"take_it_easy", &"confrontation", &"night", &"creed", &"march", &"courtroom", &"truth", &"ruth"]:
 			instance.practice_movement = _movement
 			instance.playback_rate = _speed
@@ -144,6 +148,8 @@ func _mount(packed: PackedScene, layer: Control) -> StageScreen:
 			instance.offer_rehearsal = true
 			instance.duet = true
 		instance.selected.connect(_select_difficulty)
+	elif instance is Playbill and instance.page == Playbill.Page.SHIFTS:
+		instance.theater = _theater
 	elif instance is Playbill and instance.page == Playbill.Page.RESULTS:
 		instance.performance = _result
 		instance.practice_result = _practice
@@ -180,8 +186,9 @@ func _route(destination: StringName) -> void:
 		&"resume":
 			_resume()
 		&"restart":
-			_clear_overlay()
-			(_screen as RhythmGameController).restart_gameplay()
+			if _foreground:
+				_clear_overlay()
+				(_screen as RhythmGameController).restart_gameplay()
 		&"settings":
 			if _screen is RhythmGameController:
 				_show_overlay(SETTINGS)
@@ -211,9 +218,18 @@ func _route(destination: StringName) -> void:
 				(_screen as RhythmGameController).stop_gameplay()
 			GamePrefs.flush()
 			get_tree().quit()
+		&"shifts", &"theater":
+			_theater = destination == &"theater"
+			_switch(SCREENS[&"shifts"])
 		&"first_shift", &"morning_rush", &"slender_must_fall", &"take_it_easy", &"weight_of_a_name", &"confrontation", &"night", &"creed", &"march", &"courtroom", &"truth", &"ruth":
 			_shift = destination
-			_switch(SCREENS[&"difficulty"])
+			if _theater:
+				_practice = false
+				_teach_practice = false
+				_result = null
+				_switch(SCREENS[_shift])
+			else:
+				_switch(SCREENS[&"difficulty"])
 		&"gameplay", &"practice_play", &"rehearse", &"replay", &"next_shift":
 			_teach_practice = destination == &"practice_play"
 			if destination != &"replay":
@@ -237,6 +253,7 @@ func _route(destination: StringName) -> void:
 			_switch(SCREENS[&"results"])
 		_:
 			if SCREENS.has(destination):
+				_theater = false
 				_switch(SCREENS[destination])
 
 
@@ -330,6 +347,11 @@ func _resume() -> void:
 		(_screen as RhythmGameController).resume_gameplay()
 
 
+func _input(_event: InputEvent) -> void:
+	if _portrait:
+		get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if _switching:
 		get_viewport().set_input_as_handled()
@@ -346,7 +368,7 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		_lost_focus()
 	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
-		_foreground = true
+		_foreground = not _portrait
 
 
 func _connect_browser_focus() -> void:
@@ -356,16 +378,26 @@ func _connect_browser_focus() -> void:
 	document.addEventListener("visibilitychange", _browser_focus_callback)
 	window.addEventListener("blur", _browser_focus_callback)
 	window.addEventListener("focus", _browser_focus_callback)
+	window.addEventListener("bakeryorientationchange", _browser_focus_callback)
+	_portrait = _browser_in_portrait()
+	_foreground = not _portrait and not bool(document.hidden)
 
 
 func _on_browser_focus_event(arguments: Array) -> void:
 	var event: JavaScriptObject = arguments[0]
 	var blurred := String(event.type) == "blur"
 	var hidden := bool(JavaScriptBridge.eval("document.hidden", true))
-	if blurred or hidden:
+	_portrait = _browser_in_portrait()
+	if blurred or hidden or _portrait:
 		_lost_focus()
 	else:
 		_foreground = true
+
+
+func _browser_in_portrait() -> bool:
+	return OS.has_feature("web") and bool(JavaScriptBridge.eval(
+		"Boolean(globalThis.BakeryDisplay?.isPortrait())", true
+	))
 
 
 func _lost_focus() -> void:

@@ -7,6 +7,7 @@ enum Page { PRACTICE, CREDITS, RESULTS, EXIT, SHIFTS }
 @export var recording: ShiftRecording = preload("res://resources/audio/bakery_shift.tres")
 
 var performance: ScoreManager
+var theater := false
 var practice_result := false
 var failed_result := false
 var duet_result := false
@@ -42,25 +43,25 @@ func _practice() -> void:
 
 
 func _shifts() -> void:
-	_centered_title("Choose a Shift", 6, 66)
+	_centered_title("Theater Mode" if theater else "Choose a Shift", 6, 66)
 	primary = _shift_choice("Eli’s First Day", recording.title, &"first_shift", 0)
 	var rush := _shift_choice("The Morning Rush", "Knead and Shape", &"morning_rush", 1)
 	var tribunal := _shift_choice("Slender Must Fall", "", &"slender_must_fall", 2)
 	var tea := _shift_choice("Take It Easy, Do It Well", "", &"take_it_easy", 3)
 	var passage := _shift_choice("The Weight of a Name", "", &"weight_of_a_name", 4)
-	var status := "Completed" if GamePrefs.confrontation_complete else ""
+	var status := "Completed" if not theater and GamePrefs.confrontation_complete else ""
 	var duet := _shift_choice("The Confrontation", status, &"confrontation", 5)
-	status = "Completed" if GamePrefs.night_complete else ""
+	status = "Completed" if not theater and GamePrefs.night_complete else ""
 	var night := _shift_choice("Let the Night Unfold", status, &"night", 6)
-	status = "Completed" if GamePrefs.creed_complete else ""
+	status = "Completed" if not theater and GamePrefs.creed_complete else ""
 	var creed := _shift_choice("Freddy’s Creed", status, &"creed", 7)
-	status = "Completed" if GamePrefs.march_complete else ""
+	status = "Completed" if not theater and GamePrefs.march_complete else ""
 	var march := _shift_choice("We March Until It’s Done", status, &"march", 8)
-	status = "Completed" if GamePrefs.courtroom_complete else ""
+	status = "Completed" if not theater and GamePrefs.courtroom_complete else ""
 	var trial := _shift_choice("The Trial of Slenderman", status, &"courtroom", 9)
-	status = "Completed" if GamePrefs.truth_complete else ""
+	status = "Completed" if not theater and GamePrefs.truth_complete else ""
 	var truth := _shift_choice("I Choose the Truth", status, &"truth", 10)
-	status = "Completed" if GamePrefs.ruth_complete else ""
+	status = "Completed" if not theater and GamePrefs.ruth_complete else ""
 	var dawn := _shift_choice("We Shall Rise With Each New Dawn", status, &"ruth", 11)
 	var back := action("Main Menu", Rect2(530, 649, 220, 53), &"main_menu")
 	BakeryUI.link_vertical([primary, rush, tribunal, tea, passage, duet, night, creed, march, trial, truth, dawn, back])

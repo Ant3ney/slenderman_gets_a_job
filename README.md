@@ -4,7 +4,7 @@ A four-lane Godot rhythm game set at Morrow Street Bakery. Meet the crew on Eli 
 
 ## Launch
 
-Open [project.godot](project.godot) in Godot **4.7.2 Stable** and press **F5**. The project uses GDScript, the Compatibility renderer, and a 1280 × 720 viewport that scales as a unit. Use landscape orientation on a phone for a larger view.
+Open [project.godot](project.godot) in Godot **4.7.2 Stable** and press **F5**. The project uses GDScript, the Compatibility renderer, and a 1280 × 720 viewport that scales as a unit. The phone browser edition plays in landscape. A supported browser can lock the orientation after a tap. Turning a phone to portrait during a shift pauses the performance.
 
 Run the complete flow from the project folder with Godot.
 
@@ -25,7 +25,11 @@ The first keyboard press or click at the headphone screen enables browser audio.
 
 Press each lane as its note crosses the receptor. Hold a sustain until its tail reaches the line. Perfect covers the first 50 ms on either side of the note, Good covers the remaining window through 110 ms, and a miss resets the combo. Sustains settle once, with a 50 ms early-release allowance. A paused sustain gives you 180 ms to pick up the hold again after resuming.
 
-Perfect earns 1,000 points and Good earns 700. Every ten consecutive hits raises the multiplier up to x4. Accuracy uses those same weights across the judged notes. Open **Settings → Timing Calibration** for the input and visual offsets. Positive input values compensate for late key presses. Positive visual values bring notes to the line sooner.
+Perfect earns 1,000 points and Good earns 700. Every ten consecutive hits raises the multiplier up to x4. Accuracy uses those same weights across the judged notes. Open **Settings → Timing Calibration** for the input and visual offsets. Positive input values compensate for late key presses. Positive visual values bring notes to the line sooner. On the Web, increase **Audio delay** if the notes or stage move before you hear the music.
+
+## Theater Mode
+
+Choose **Theater Mode** from the main menu and pick any shift. The opening, song and ending play automatically with the usual stage, captions and playback controls. The mode hides the note lanes and key prompts and returns to the shift list at the end.
 
 ## Practice with Ruth
 

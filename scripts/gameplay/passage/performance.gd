@@ -41,6 +41,7 @@ func setup(game: RhythmGameController) -> void:
 		_fade_at = game._chart.ends[0] + 0.7
 		for ending in game._chart.ends:
 			_fade_at = maxf(_fade_at, ending + 0.7)
+	if game._judge:
 		game._judge.configure_timing(game.playback_rate, game.chart_path in [
 			RhythmDifficulty.WEIGHT_OF_A_NAME_CHARTS[RhythmDifficulty.Level.SUPER_EASY],
 			RhythmDifficulty.WEIGHT_OF_A_NAME_CHARTS[RhythmDifficulty.Level.EASY],
