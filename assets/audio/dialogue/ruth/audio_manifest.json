@@ -1,0 +1,152 @@
+{
+  "provider": "ElevenLabs",
+  "timing": "res://scripts/gameplay/ruth/ruth_audio.gd",
+  "model_id": "eleven_v4",
+  "dialogue": [
+    {
+      "file": "quiet.mp3",
+      "speaker": "Ruth",
+      "voice": "Matilda",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX",
+      "prompt": "[hesitantly] Quiet in here today, isn't it?"
+    },
+    {
+      "file": "dough.mp3",
+      "speaker": "Ruth",
+      "voice": "Matilda",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX",
+      "prompt": "[nervously playful] Well, at least the dough's rising to the occasion."
+    },
+    {
+      "file": "talk.mp3",
+      "speaker": "Ruth",
+      "voice": "Matilda",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX",
+      "prompt": "[gently pleading] Come on, everyone. We can talk to each other."
+    },
+    {
+      "file": "look.mp3",
+      "speaker": "Ruth",
+      "voice": "Matilda",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX",
+      "prompt": "[softly] [sad] Look at us."
+    },
+    {
+      "file": "loaf.mp3",
+      "speaker": "Customer",
+      "voice": "Laura",
+      "voice_id": "FGY2WhTYpPnrIDTdsKH5",
+      "prompt": "[warmly] A loaf of bread, please."
+    },
+    {
+      "file": "course.mp3",
+      "speaker": "Slenderman",
+      "voice": "Brian",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "prompt": "[softly] [warmly] Of course."
+    }
+  ],
+  "effects": {
+    "model_id": "eleven_text_to_sound_v2",
+    "sources": {
+      "oven": {
+        "prompt": "Low soft mechanical hum of a bakery oven fan running steadily in a quiet small kitchen, natural room tone."
+      },
+      "clock": {
+        "prompt": "Analog wall clock ticking at one-second intervals, dry crisp alternating tick and tock close in a silent room."
+      },
+      "broom": {
+        "prompt": "Slow irregular sweeping with a stiff straw broom on wooden floorboards, close dry foley."
+      },
+      "knead": {
+        "prompt": "Rhythmic soft sticky thuds of hands kneading bread dough on a floured wooden board, close dry foley."
+      },
+      "steps": {
+        "prompt": "A woman walks four paces in soft leather shoes over creaky wooden floorboards and stops, close indoor foley."
+      },
+      "tray": {
+        "prompt": "A baker setting a thin metal baking sheet down on a wooden worktop, one short metallic clatter, close dry foley."
+      },
+      "apron": {
+        "prompt": "Cotton apron rustling and being pulled straight with two little tugs, close dry fabric foley."
+      },
+      "shelf": {
+        "prompt": "Heavy wooden shop counter sliding across plank floor, short low wood scrape then a muffled bump as it settles."
+      },
+      "claps": {
+        "prompt": "A few people begin clapping one by one in a small room, scattered distinct hand claps gradually becoming applause."
+      },
+      "whoop": {
+        "prompt": "A single adult in a small audience lets out a delighted rising whoop of approval, wordless, close room recording."
+      },
+      "ovation": {
+        "prompt": "Enthusiastic applause and joyful wordless cheering swell from a crowd of twenty adults in a small room, sustained with individual whoops."
+      },
+      "crowd": {
+        "prompt": "Sustained natural theatre audience applause with joyful wordless adult cheering and irregular whoops from all sides, intimate lively room."
+      }
+    },
+    "mix": [
+      {
+        "file": "res://assets/audio/sfx/ruth/opening.mp3",
+        "timeline": "PRE",
+        "start_seconds": 0,
+        "sources": [
+          "oven",
+          "clock",
+          "broom",
+          "knead",
+          "steps",
+          "tray",
+          "apron"
+        ],
+        "note": "Clock ticks start at 0.5 seconds and recur every second. Ruth speaks at 12, 22, 39 and 57 seconds. The tray lands at 30.55 seconds and the spoon at 43.70. Her steps cross the aisle from 45 to 56 seconds. Music starts at 65 seconds and the room fades through 68."
+      },
+      {
+        "file": "res://assets/audio/sfx/ruth/after.mp3",
+        "timeline": "OUT",
+        "start_seconds": 0,
+        "sources": [
+          "oven",
+          "steps",
+          "apron",
+          "shelf",
+          "knead",
+          "tray"
+        ]
+      },
+      {
+        "file": "res://assets/audio/sfx/ruth/wings.mp3",
+        "timeline": "song",
+        "start_seconds": 126.805,
+        "sources": [
+          "shelf",
+          "steps",
+          "tray"
+        ]
+      },
+      {
+        "file": "res://assets/audio/sfx/ruth/approach.mp3",
+        "timeline": "song",
+        "start_seconds": 244.47,
+        "sources": [
+          "steps",
+          "apron",
+          "knead"
+        ]
+      },
+      {
+        "file": "res://assets/audio/sfx/ruth/audience.mp3",
+        "timeline": "song",
+        "start_seconds": 180.395,
+        "sources": [
+          "claps",
+          "whoop",
+          "ovation",
+          "crowd"
+        ],
+        "note": "The applause continues for 4.6 seconds after the recording ends."
+      }
+    ]
+  }
+}

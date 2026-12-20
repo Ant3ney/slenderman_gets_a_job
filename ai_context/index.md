@@ -16,6 +16,8 @@ Read this index first. Choose the routes that match your task and open related t
 | Stage or retime Freddy’s Creed | [Burning town](creed.md) | Match both halves of the master to the dances, camera cuts, practice starts and spoken ending. |
 | Stage or retime We March Until It’s Done | [Military march](march.md) | Find the calls and replies, practice times, salutes and lift. |
 | Stage or retime The Trial of Slenderman | [Courtroom](courtroom.md) | Match the two live sets, testimony, practice pickups and final reveal to the recording. |
+| Stage or retime I Choose the Truth | [The Accuser’s testimony](truth.md) | Find the entrance, solo, pressure waves, verdict and return to the bakery. |
+| Stage or retime We Shall Rise With Each New Dawn | [Ruth’s bakery number](ruth.md) | Follow the cue clock from the quiet bakery through the ensemble, applause and lift. |
 | Stage the bakery sequence or prepare shot artwork | [Bakery screenplay](bakery-screenplay.md) | Read the opening dialogue, song staging, coda, and 36 storyboard prompts. |
 | Look up the setting or story background | [Game design document](../docs/Slenderman_Gets_a_Job_Ultra_Game_Design_Document.md) | Find the bakery, characters, and broader game design. |
 | Export or diagnose the browser build | [Web export](web-export.md) | Find the export settings and the browser lifecycle checks that matter for this game. |

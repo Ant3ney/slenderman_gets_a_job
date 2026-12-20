@@ -1,6 +1,6 @@
 # Slenderman Gets a Job
 
-A four-lane Godot rhythm game set at Morrow Street Bakery. Meet the crew on Eli Turner's first day, then return for market day in The Morning Rush. Slender Must Fall takes the third shift to an abandoned party restaurant. For the fourth, return to the bench for Take It Easy, Do It Well. In The Weight of a Name, Eli joins Slenderman for a quiet break outside the bakery. In The Confrontation, a customer recognizes Slenderman at the counter. Let the Night Unfold follows him outside into the passage. In Freddy’s Creed, Freddy leads the monsters in a waltz through town. In We March Until It’s Done, the officer and his men arrive to get the townspeople home. The Trial of Slenderman opens at dawn, with another batch of bread on the bench and a crowd at the door.
+A four-lane Godot rhythm game set at Morrow Street Bakery. Meet the crew on Eli Turner's first day, then return for market day in The Morning Rush. Slender Must Fall takes the third shift to an abandoned party restaurant. For the fourth, return to the bench for Take It Easy, Do It Well. In The Weight of a Name, Eli joins Slenderman for a quiet break outside the bakery. In The Confrontation, a customer recognizes Slenderman at the counter. Let the Night Unfold follows him outside into the passage. In Freddy’s Creed, Freddy leads the monsters in a waltz through town. In We March Until It’s Done, the officer and his men arrive to get the townspeople home. The Trial of Slenderman opens at dawn, with another batch of bread on the bench and a crowd at the door. In I Choose the Truth, the Accuser takes the stand. Back at the bakery, Ruth breaks the silence in We Shall Rise With Each New Dawn.
 
 ## Launch
 
@@ -54,6 +54,15 @@ Vercel builds the GitHub repository with [the Web build script](scripts/build_ve
 ### itch.io cover
 
 Use the [itch.io thumbnail](assets/branding/web/slenderman-gets-a-job-itch-cover.png) for **Cover image** on the game's itch.io edit page. [itch.io creator guide](https://itch.io/docs/creators/getting-started#basic-information)
+
+## Windows export
+
+Use the **Windows Desktop** preset with the matching Godot release template.
+
+    mkdir -p builds/windows
+    godot --headless --path . --export-release "Windows Desktop" "builds/windows/Slenderman Gets a Job.exe"
+
+Keep the executable and its PCK file in the same directory when distributing the build.
 
 ## Slender Must Fall
 
@@ -147,6 +156,30 @@ Run the [courtroom checks](tests/courtroom.gd) after editing the [vocal timings]
 
     godot --headless --path . res://tests/courtroom.tscn
 
+## I Choose the Truth
+
+Choose **Play → I Choose the Truth** or **Next Shift** after The Trial of Slenderman. Listen for the footsteps. **Next** advances one action or line. **Skip** takes you straight to the music or from the ending to Timing.
+
+Play the Accuser’s solo across all four lanes, from the cello pickup to the last chord. Easy (Story) has 372 taps. Normal (Standard) adds pairs and holds for 620 targets. Hard (Showtime) has 1,077 targets, including every sung word. **C** or **CC** toggles the lyrics. Your score leaves the verdict and the walk home unchanged.
+
+Choose **Practice** for Oath, Memories, Grief, Revelation, The plan or Truth at 75%, 90% or full speed. **Reduced motion** steadies the camera. **Reduced effects** softens the entrance light and the storm.
+
+Check the [chart audit](docs/truth-chart-audit.md) and [in-game shots](docs/art-style/truth/storyboard.jpg) when changing the [testimony](ai_context/truth.md). Run the [level checks](tests/truth.gd) from the project folder.
+
+    godot --headless --path . res://tests/truth.tscn
+
+## We Shall Rise With Each New Dawn
+
+Choose **Play → We Shall Rise With Each New Dawn** or **Next Shift** after I Choose the Truth. The quiet opening lasts 65 seconds. **Next** advances one action or line. **Skip** takes you to the song or from the closing scene to Timing.
+
+Play the strings before Ruth starts singing. **C** or **CC** toggles the lyrics. Keep playing through the applause and the lift. Easy (Story) has 380 taps. Normal (Standard) has 665 targets, including pairs and holds. Hard (Showtime) has 1,125 targets and covers every sung word. On Normal and Hard, hold the last chord as it fades.
+
+Choose **Practice** for Opening, The broom, Eli, The bench, Ensemble, Finale or Applause at 75%, 90% or full speed. Every start after Opening gives you three seconds before scoring begins. **Reduced motion** turns off the handheld camera and sweeping lights. **Reduced effects** dims the stage lights.
+
+Check the [chart audit](docs/ruth-chart-audit.md) and [in-game shots](docs/art-style/ruth/storyboard.jpg) when changing the [bakery staging](ai_context/ruth.md). Run the [level checks](tests/ruth.gd) from the project folder.
+
+    godot --headless --path . res://tests/ruth.tscn
+
 ## Music mix
 
 The first two songs play from separate vocal and instrumental stems. By default, the mix stays clean through three net misses. The fourth starts lowering the vocal. Further misses add distortion and bring up the static and eerie ambience. Hits offset misses and restore the mix.
@@ -167,13 +200,13 @@ Check chart timing against the replacement audio before exporting. The [song clo
 
 ## Art and branding
 
-The title, menus and secondary screens use original illustrations. All ten shifts run in live 3D. The [shot images and screenplay](ai_context/presentation.md) set the composition, props and lighting for each scene. To change a performance, edit the corresponding staging script and check the result with the note lanes visible. Keep the title artwork open on the left and put the bakers’ hands above the gameplay HUD. Assign a studio image to **Studio Logo** in [LogoIntro](scenes/startup/logo_intro.tscn) to replace the temporary Anthony’s Games wordmark. The headphone image is set on [HeadphoneRecommendation](scenes/startup/headphones.tscn).
+The title, menus and secondary screens use original illustrations. All twelve shifts run in live 3D. The [shot images and screenplay](ai_context/presentation.md) set the composition, props and lighting for each scene. To change a performance, edit the corresponding staging script and check the result with the note lanes visible. Keep the title artwork open on the left and put the bakers’ hands above the gameplay HUD. Assign a studio image to **Studio Logo** in [LogoIntro](scenes/startup/logo_intro.tscn) to replace the temporary Anthony’s Games wordmark. The headphone image is set on [HeadphoneRecommendation](scenes/startup/headphones.tscn).
 
 [Art inventory and generation prompts](docs/art-direction.md) records the source and role of each image. [The shared theme](resources/themes/bakery.tres) styles the menus and HUD. Font licenses are included in [assets/fonts/](assets/fonts/).
 
 ## Edit the chart
 
-Choose **Play**, pick a shift, then select a difficulty. Normal is recommended and starts in focus. Super Easy uses two lanes for single taps, Easy leaves more space, and Hard and Super Hard add faster phrases and more chords. The [chart folder](resources/charts/) holds five difficulties for each of the first nine shifts and three for the trial. Restart, retry, and replay keep the song and difficulty. **Next Shift** carries the difficulty into the next song.
+Choose **Play**, pick a shift, then select a difficulty. Normal is recommended and starts in focus. Super Easy uses two lanes for single taps, Easy leaves more space, and Hard and Super Hard add faster phrases and more chords. The [chart folder](resources/charts/) holds five difficulties for each of the first nine shifts and three for each of the last three shifts. Restart, retry, and replay keep the song and difficulty. **Next Shift** carries the difficulty into the next song.
 
 Every note has a timestamp in seconds and a zero-based lane from 0 through 3. Notes use `type` of `tap` or `hold`. Holds also include a positive `duration` in seconds. Give notes distinct IDs and give simultaneous notes on different lanes the same timestamp. The optional `beat_markers` array contains timestamps for visible guides. The [loader](scripts/gameplay/beatmap_loader.gd) checks the chart's time bounds and overlapping notes within each lane.
 

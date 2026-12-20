@@ -12,6 +12,7 @@ const FIRST_TOUCH_SOURCE := -3
 @export var music_settings := AdaptiveMusicSettings.new()
 @export var allow_collapse := true
 @export var resume_count_in := false
+@export var fade_in_lanes := true
 @export var horror_effects: PackedScene = HORROR_EFFECTS
 
 @onready var _transport: SongTransport = $SongTransport
@@ -139,7 +140,7 @@ func _start_once() -> void:
 		_lesson.stop()
 		_lesson.hide()
 	_started = true
-	_fade_rhythm = not GamePrefs.reduced_motion and _transport.available()
+	_fade_rhythm = fade_in_lanes and not GamePrefs.reduced_motion and _transport.available()
 	_sequence.show_song()
 	var start := _transport.start_offset
 	_sequence.sync(start)

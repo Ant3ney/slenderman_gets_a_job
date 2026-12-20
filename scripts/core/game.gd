@@ -16,6 +16,8 @@ const NEXT_SHIFT: Dictionary[StringName, StringName] = {
 	&"night": &"creed",
 	&"creed": &"march",
 	&"march": &"courtroom",
+	&"courtroom": &"truth",
+	&"truth": &"ruth",
 }
 const SCREENS := {
 	&"headphones": preload("res://scenes/startup/headphones.tscn"),
@@ -35,6 +37,8 @@ const SCREENS := {
 	&"creed": preload("res://scenes/gameplay/creed.tscn"),
 	&"march": preload("res://scenes/gameplay/march.tscn"),
 	&"courtroom": preload("res://scenes/gameplay/courtroom.tscn"),
+	&"truth": preload("res://scenes/gameplay/truth.tscn"),
+	&"ruth": preload("res://scenes/gameplay/ruth.tscn"),
 	&"results": preload("res://scenes/menus/results.tscn"),
 	&"exit": preload("res://scenes/menus/exit.tscn"),
 }
@@ -100,10 +104,14 @@ func _mount(packed: PackedScene, layer: Control) -> StageScreen:
 				instance.chart_path = RhythmDifficulty.MARCH_CHARTS[_difficulty]
 			&"courtroom":
 				instance.chart_path = RhythmDifficulty.COURTROOM_CHARTS[_difficulty]
+			&"truth":
+				instance.chart_path = RhythmDifficulty.TRUTH_CHARTS[_difficulty]
+			&"ruth":
+				instance.chart_path = RhythmDifficulty.RUTH_CHARTS[_difficulty]
 			&"first_shift":
 				if _difficulty != RhythmDifficulty.Level.NORMAL:
 					instance.chart_path = RhythmDifficulty.CHARTS[_difficulty]
-		if _practice and _shift in [&"take_it_easy", &"confrontation", &"night", &"creed", &"march", &"courtroom"]:
+		if _practice and _shift in [&"take_it_easy", &"confrontation", &"night", &"creed", &"march", &"courtroom", &"truth", &"ruth"]:
 			instance.practice_movement = _movement
 			instance.playback_rate = _speed
 	elif instance is DifficultyMenu:
@@ -116,8 +124,10 @@ func _mount(packed: PackedScene, layer: Control) -> StageScreen:
 			instance.offer_rehearsal = true
 		elif _shift == &"weight_of_a_name":
 			instance.shift_title = "The Weight of a Name"
-		elif _shift == &"courtroom":
-			instance.shift_title = preload("res://resources/audio/courtroom.tres").title
+		elif _shift in [&"courtroom", &"truth", &"ruth"]:
+			instance.truth = _shift == &"truth"
+			instance.ruth = _shift == &"ruth"
+			instance.shift_title = _three_chart_recording().title
 			instance.offer_rehearsal = true
 			instance.courtroom = true
 		elif _shift == &"march":
@@ -138,7 +148,7 @@ func _mount(packed: PackedScene, layer: Control) -> StageScreen:
 		instance.performance = _result
 		instance.practice_result = _practice
 		instance.failed_result = _result_was_loss
-		instance.duet_result = _shift in [&"confrontation", &"night", &"creed", &"march", &"courtroom"]
+		instance.duet_result = _shift in [&"confrontation", &"night", &"creed", &"march", &"courtroom", &"truth", &"ruth"]
 		instance.next_shift_available = NEXT_SHIFT.has(_shift) and not (_practice or _result_was_loss)
 		instance.recording = _result_recording
 		_result_recording = null
@@ -201,7 +211,7 @@ func _route(destination: StringName) -> void:
 				(_screen as RhythmGameController).stop_gameplay()
 			GamePrefs.flush()
 			get_tree().quit()
-		&"first_shift", &"morning_rush", &"slender_must_fall", &"take_it_easy", &"weight_of_a_name", &"confrontation", &"night", &"creed", &"march", &"courtroom":
+		&"first_shift", &"morning_rush", &"slender_must_fall", &"take_it_easy", &"weight_of_a_name", &"confrontation", &"night", &"creed", &"march", &"courtroom", &"truth", &"ruth":
 			_shift = destination
 			_switch(SCREENS[&"difficulty"])
 		&"gameplay", &"practice_play", &"rehearse", &"replay", &"next_shift":
@@ -237,7 +247,7 @@ func _switch(packed: PackedScene) -> void:
 		(_screen as RhythmGameController).stop_gameplay()
 	await _fade_to(1.0, 0.17)
 	var title_card: Control
-	if OS.has_feature("web") and packed in [SCREENS[&"march"], SCREENS[&"courtroom"]]:
+	if OS.has_feature("web") and packed in [SCREENS[&"march"], SCREENS[&"courtroom"], SCREENS[&"truth"], SCREENS[&"ruth"]]:
 		# Paint the title before building the cast and compiling the stage shaders.
 		title_card = _loading_title()
 		await RenderingServer.frame_post_draw
@@ -261,12 +271,20 @@ func _switch(packed: PackedScene) -> void:
 		(_screen as RhythmGameController).reveal_finished()
 
 
+func _three_chart_recording() -> ShiftRecording:
+	if _shift == &"ruth":
+		return preload("res://resources/audio/ruth.tres")
+	if _shift == &"truth":
+		return preload("res://resources/audio/truth.tres")
+	return preload("res://resources/audio/courtroom.tres")
+
+
 func _loading_title() -> Control:
 	var card := Control.new()
 	BakeryUI.place(_curtain, card, BakeryUI.STAGE)
 	var song := preload("res://resources/audio/march.tres")
-	if _shift == &"courtroom":
-		song = preload("res://resources/audio/courtroom.tres")
+	if _shift != &"march":
+		song = _three_chart_recording()
 	BakeryUI.label(card, song.title, Rect2(60, 282, 1160, 92), 57, &"Heading", true)
 	BakeryUI.rule(card, Vector2(640, 389), 402)
 	BakeryUI.label(card, "Loading", Rect2(400, 401, 480, 44), 26, &"Accent", true)

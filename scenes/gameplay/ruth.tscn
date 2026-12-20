@@ -1,0 +1,53 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/gameplay/rhythm_game_controller.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/components/song_transport.tscn" id="2"]
+[ext_resource type="Script" path="res://scripts/gameplay/ruth/performance.gd" id="3"]
+[ext_resource type="Resource" path="res://resources/audio/ruth.tres" id="4"]
+[ext_resource type="Script" path="res://scripts/gameplay/ruth/staging.gd" id="5"]
+
+[node name="Ruth" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+recording = ExtResource("4")
+chart_path = "res://resources/charts/ruth_normal.chart.json"
+allow_collapse = false
+resume_count_in = true
+fade_in_lanes = false
+
+[node name="Sequence" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("3")
+
+[node name="Stage" type="Control" parent="Sequence"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+script = ExtResource("5")
+
+[node name="Voice" type="AudioStreamPlayer" parent="Sequence"]
+bus = &"SFX"
+playback_type = 1
+
+[node name="Room" type="AudioStreamPlayer" parent="Sequence"]
+bus = &"SFX"
+playback_type = 1
+
+[node name="Effect" type="AudioStreamPlayer" parent="Sequence"]
+bus = &"SFX"
+playback_type = 1
+
+[node name="SongTransport" parent="." instance=ExtResource("2")]

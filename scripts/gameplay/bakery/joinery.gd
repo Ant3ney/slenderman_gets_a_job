@@ -11,6 +11,8 @@ const STONE := Color("#724e48")
 const LIGHT := Color("#ffe2ac")
 
 var stock: Node3D
+var shelf: Node3D
+var leaves: Array[Node3D] = []
 var right_wall: Node3D
 var sack: Node3D
 var _flames: Array[Node3D] = []
@@ -18,14 +20,17 @@ var _embers := OmniLight3D.new()
 var _random := RandomNumberGenerator.new()
 
 
-func furnish(bench: Node3D, dressing: Node3D) -> void:
+func furnish(bench: Node3D, dressing: Node3D, moving_set := false) -> void:
 	_random.seed = 4512
-	_table(bench, dressing)
+	_table(bench, dressing, moving_set)
 	var walls := Kit.new()
 	_shell(walls)
 	_window(walls)
 	_oven(walls)
-	_shelves(walls)
+	var rack := Kit.new() if moving_set else walls
+	_shelves(rack, walls)
+	if moving_set:
+		shelf = rack.build(self)
 	_lamps(walls)
 	walls.build(self)
 
@@ -38,15 +43,26 @@ func firelight(t: float) -> void:
 	_embers.light_energy = 1.32 + 0.19 * sin(t * 11.3) + 0.152 * cos(t * 7.4)
 
 
-func _table(bench: Node3D, dressing: Node3D) -> void:
-	var k := Kit.new()
+func _top(k: Kit, side: float) -> void:
+	var width := 0.5 if side != 0 else 1.0
 	for i in 5:
-		k.box(Vector3(0, 0.847, 0.324 + 0.228 * i), Vector3(5.45, 0.126, 0.227),
+		k.box(Vector3(1.3625 * side, 0.847, 0.324 + 0.228 * i), Vector3(5.45 * width, 0.126, 0.227),
 			WOOD.lightened(0.102 + 0.033 * (i % 2)), Kit.WOOD)
-	k.box(Vector3(0, 0.699, 0.78), Vector3(5.2, 0.186, 0.99), WOOD, Kit.WOOD)
-	k.box(Vector3(0, 0.76, 1.285), Vector3(5.31, 0.055, 0.063), BEAM, Kit.WOOD)
+	k.box(Vector3(1.3 * side, 0.699, 0.78), Vector3(5.2 * width, 0.186, 0.99), WOOD, Kit.WOOD)
+	k.box(Vector3(1.3275 * side, 0.76, 1.285), Vector3(5.31 * width, 0.055, 0.063), BEAM, Kit.WOOD)
+
+
+func _table(bench: Node3D, dressing: Node3D, split: bool) -> void:
+	var k := Kit.new()
+	if not split:
+		_top(k, 0)
 	for s in [-1.0, 1.0]:
+		if split:
+			k = Kit.new()
+			_top(k, s)
 		for z in [0.432, 1.139]:
+			if split:
+				k.box(Vector3(0.217 * s, 0.367, z), Vector3(0.207, 0.754, 0.191), WOOD, Kit.WOOD)
 			k.box(Vector3(2.337 * s, 0.367, z), Vector3(0.207, 0.754, 0.191), WOOD, Kit.WOOD)
 			k.box(Vector3(2.123 * s, 0.477, z), Vector3(0.104, 0.572, 0.138),
 				WOOD, Kit.WOOD, Vector3(0, 0, 0.805 * s))
@@ -55,9 +71,14 @@ func _table(bench: Node3D, dressing: Node3D) -> void:
 			var z := _random.randfn(0.66, 0.167)
 			if absf(z - 0.78) > 0.534:
 				continue
+			if split:
+				x = maxf(x, 0.072)
 			k.box(Vector3(s * x, 0.9115, z), Vector3(0.024 + 0.113 * _random.randf(), 0.002, 0.021),
 				Color("#e7bd89").lightened(0.38 * _random.randf()))
-	k.build(bench)
+		if split:
+			leaves.append(k.build(bench))
+	if not split:
+		k.build(bench)
 	var scale_kit := Kit.new()
 	scale_kit.lathe(Vector3.ZERO, [Vector3(0, 0.231, 0.164), Vector3(0.053, 0.221, 0.16),
 		Vector3(0.298, 0.111, 0.113), Vector3(0.402, 0.063, 0.07)], 8, METAL, Kit.STONE)
@@ -177,7 +198,7 @@ func _oven(k: Kit) -> void:
 	add_child(_embers)
 
 
-func _shelves(k: Kit) -> void:
+func _shelves(k: Kit, walls: Kit) -> void:
 	var loaves := Kit.new()
 	for x in [-1.771, 1.097]:
 		k.box(Vector3(x, 1.464, -3.479), Vector3(0.133, 2.928, 0.421), BEAM, Kit.WOOD)
@@ -190,9 +211,9 @@ func _shelves(k: Kit) -> void:
 			Goods.bread(loaves, Vector3(-1.401 + i * 0.537, h + 0.044, -3.363), "loaf")
 	stock = loaves.build(self)
 	for x in [-2.343, -2.036, 1.296]:
-		k.lathe(Vector3(x, 0.891, -2.444), [Vector3(0, 0.123, 0.125), Vector3(0.326, 0.132, 0.137),
+		walls.lathe(Vector3(x, 0.891, -2.444), [Vector3(0, 0.123, 0.125), Vector3(0.326, 0.132, 0.137),
 			Vector3(0.388, 0.085, 0.085)], 10, Color("#ce9861"), Kit.STONE)
-		k.oval(Vector3(x, 1.295, -2.44), Vector3(0.105, 0.038, 0.102), BEAM)
+		walls.oval(Vector3(x, 1.295, -2.44), Vector3(0.105, 0.038, 0.102), BEAM)
 
 
 func _lamps(k: Kit) -> void:

@@ -59,7 +59,7 @@ func setup(title: String, duration: float, practice: bool, scores: ScoreManager)
 
 func _compact_score(title: String) -> void:
 	BakeryUI.plaque(_readouts, Rect2(32, 22, 354, 112))
-	BakeryUI.label(_readouts, title, Rect2(48, 21, 320, 51), 31 if title.length() > 18 else 36, &"Heading")
+	BakeryUI.label(_readouts, title, Rect2(48, 21, 320, 51), 22 if title.length() > 26 else (31 if title.length() > 18 else 36), &"Heading")
 	BakeryUI.tint(_readouts, Color(BakeryUI.BRASS, 0.35), Rect2(49, 70, 319, 1))
 	BakeryUI.label(_readouts, "Score", Rect2(49, 74, 94, 20), 17, &"Quiet")
 	BakeryUI.label(_readouts, "Combo", Rect2(207, 74, 76, 20), 17, &"Quiet")

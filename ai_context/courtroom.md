@@ -12,6 +12,6 @@ Practice uses the first five entries in `ACTS`. The later starts play three seco
 
 The [stage](../scripts/gameplay/courtroom/staging.gd) renders the [court](../scripts/gameplay/courtroom/court.gd) over a second viewport containing the [bakery](../scripts/gameplay/courtroom/bakery.gd) and [street](../scripts/gameplay/courtroom/memories.gd). The [timeline](../scripts/gameplay/courtroom/timeline.gd) selects the layers. A memory removes the court wall behind the witness. A cutaway hides the entire court. Switch viewport updates on the same frame as visibility or the previous background can flash through on a seek.
 
-Check the [shot board](../docs/art-style/courtroom/storyboard.jpg) in both motion modes. M.07 replays the officer's release from the ninth shift. B.03C cuts to the bread. B.06C returns to court. The [last witness](../scripts/gameplay/courtroom/herald.gd) stays backlit through the audio tail. Nothing after the song resolves the case.
+Check the [shot board](../docs/art-style/courtroom/storyboard.jpg) in both motion modes. M.07 replays the officer's release from the ninth shift. B.03C cuts to the bread. B.06C returns to court. The [last witness](../scripts/gameplay/courtroom/herald.gd) stays backlit through the audio tail. The court delivers its verdict in [I Choose the Truth](truth.md).
 
 Run the [regression scene](../tests/courtroom.tscn) after changing either set. The [checks](../tests/courtroom.gd) cover dialogue, camera restores, captions, remapped keys, touch and controller input, all three charts, rehearsal and the ending.

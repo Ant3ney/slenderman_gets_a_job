@@ -1,0 +1,2272 @@
+{
+  "master": {
+    "file": "res://assets/audio/music/truth.mp3",
+    "sha256": "c9c7903e5e2ab5df7c1fab6982567e5344600da80a5cf77cbdde350cf6c8bab1",
+    "duration": 258.4,
+    "sample_rate_hz": 48000
+  },
+  "entrance": {
+    "file": "res://assets/audio/music/truth_entrance.mp3",
+    "sha256": "709fe530ac7f91e6e6fb51fc274cbe30215646159f2bbc06fd14035c9001d137",
+    "duration": 25.325351473922904,
+    "sample_rate_hz": 44100,
+    "start_in_opening": 3.0
+  },
+  "timing": "res://scripts/gameplay/truth/score.gd",
+  "steps": {
+    "file": "steps.mp3",
+    "model_id": "eleven_text_to_sound_v2",
+    "offscreen_heel_seconds": [
+      1.7,
+      3.68,
+      5.53,
+      7.35,
+      8.96,
+      10.52,
+      12.71,
+      14.89,
+      16.96,
+      19.03,
+      19.85
+    ],
+    "visible_heel_seconds": [
+      20.35,
+      20.85,
+      21.35,
+      21.85,
+      22.35,
+      22.85,
+      23.35,
+      23.85,
+      24.35,
+      24.85,
+      25.35,
+      25.85,
+      26.35,
+      26.85,
+      27.35,
+      27.85,
+      28.35
+    ],
+    "mix": "Leather on stone with stereo early reflections and progressively closer perspective."
+  },
+  "steps_to_witness_rail": {
+    "file": "rail_steps.mp3",
+    "model_id": "eleven_text_to_sound_v2"
+  },
+  "pressure": {
+    "model_id": "eleven_text_to_sound_v2",
+    "mix": "A stronger midrange strike followed by sustained indoor wind. Peak control on the strike leaves headroom for the score. Each stereo take fades over approximately 8.7 seconds.",
+    "major_mix": "Extended edits use the same strike and stereo wind takes. The wind holds through 12 seconds and fades out over the remainder of the 14.35-second clip.",
+    "takes": [
+      {
+        "file": "pressure_1.mp3",
+        "major_file": "pressure_major_1.mp3"
+      },
+      {
+        "file": "pressure_2.mp3",
+        "major_file": "pressure_major_2.mp3"
+      },
+      {
+        "file": "pressure_3.mp3",
+        "major_file": "pressure_major_3.mp3"
+      }
+    ]
+  },
+  "provider": "ElevenLabs",
+  "model_id": "eleven_v4",
+  "dialogue": [
+    {
+      "file": "p03_judge.mp3",
+      "speaker": "Judge",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "prompt": "[measured] You are the witness this gentleman has brought before the court?"
+    },
+    {
+      "file": "p05_accuser.mp3",
+      "speaker": "Accuser",
+      "voice_id": "iP95p4xoKVk53GoZ742B",
+      "prompt": "[weary] Yes, Your Honor."
+    },
+    {
+      "file": "p06_judge.mp3",
+      "speaker": "Judge",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "prompt": "[curious] And you know the defendant?"
+    },
+    {
+      "file": "p08_accuser.mp3",
+      "speaker": "Accuser",
+      "voice_id": "iP95p4xoKVk53GoZ742B",
+      "prompt": "[solemn] I do. I knew him long before the bakery. I have come to tell the court what I know."
+    },
+    {
+      "file": "p09_judge.mp3",
+      "speaker": "Judge",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "prompt": "[formal] Very well. Take the witness stand, please."
+    },
+    {
+      "file": "p11_clerk.mp3",
+      "speaker": "Clerk",
+      "voice_id": "ImnfuV8oxhB7ya99oJfc",
+      "prompt": "[formal] Do you swear that the testimony you give before this court will be the truth?"
+    },
+    {
+      "file": "o02_judge.mp3",
+      "speaker": "Judge",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "prompt": "[firmly] Order. We will have order."
+    },
+    {
+      "file": "o03_judge.mp3",
+      "speaker": "Judge",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "prompt": "[grave] Is what you have told this court the truth?"
+    },
+    {
+      "file": "o04_accuser.mp3",
+      "speaker": "Accuser",
+      "voice_id": "iP95p4xoKVk53GoZ742B",
+      "prompt": "[quietly] Yes, Your Honor."
+    },
+    {
+      "file": "o05_accuser.mp3",
+      "speaker": "Accuser",
+      "voice_id": "iP95p4xoKVk53GoZ742B",
+      "prompt": "[somber] I agreed to say something that was not true. I cannot do that."
+    },
+    {
+      "file": "o06_judge.mp3",
+      "speaker": "Judge",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "prompt": "[grave] Very well. Let it be entered in the record."
+    },
+    {
+      "file": "o07_judge.mp3",
+      "speaker": "Judge",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "prompt": "[measured] The commander reported what the raiders claimed."
+    },
+    {
+      "file": "o08_judge.mp3",
+      "speaker": "Judge",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "prompt": "[measured] The two bakery workers placed the defendant at the bakery throughout the attack."
+    },
+    {
+      "file": "o09_judge.mp3",
+      "speaker": "Judge",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "prompt": "[serious] And this witness has now testified that those claims were part of a deception."
+    },
+    {
+      "file": "o10_judge.mp3",
+      "speaker": "Judge",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "prompt": "[grave] This court has heard of terrible wrongs in the defendant's past. Those are not the charges before us today."
+    },
+    {
+      "file": "o11_judge.mp3",
+      "speaker": "Judge",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "prompt": "[formal] On the charges arising from the attack upon this town,"
+    },
+    {
+      "file": "o12_judge.mp3",
+      "speaker": "Judge",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "prompt": "[solemn] the court finds the defendant not guilty."
+    },
+    {
+      "file": "o13_judge.mp3",
+      "speaker": "Judge",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "prompt": "[formal] The defendant is acquitted and is free to go."
+    },
+    {
+      "file": "o16_judge.mp3",
+      "speaker": "Judge",
+      "voice_id": "pqHfZKP75CvOlQylNhV4",
+      "prompt": "[firmly] The court will take the witness's further testimony into consideration. This proceeding is adjourned."
+    },
+    {
+      "file": "o18_eli.mp3",
+      "speaker": "Eli",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "prompt": "[quietly] Come on. Let's go home."
+    },
+    {
+      "file": "o20_citizen_1.mp3",
+      "speaker": "Citizen 1",
+      "voice_id": "SOYHLrjzK2X1ezoPC6cr",
+      "prompt": "[incredulous] They let him go?"
+    },
+    {
+      "file": "o21_citizen_2.mp3",
+      "speaker": "Citizen 2",
+      "voice_id": "CwhRBWXzGAHq8TQ4Fs17",
+      "prompt": "[angry] After everything that's happened?"
+    },
+    {
+      "file": "o22_citizen_3.mp3",
+      "speaker": "Citizen 3",
+      "voice_id": "EXAVITQu4vr4xnSDxMaL",
+      "prompt": "[shouting] We don't want monsters here!"
+    },
+    {
+      "file": "o23_ben.mp3",
+      "speaker": "Ben",
+      "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+      "prompt": "[quietly] Keep walking. We're with you."
+    },
+    {
+      "file": "o24_tomas.mp3",
+      "speaker": "Tomas",
+      "voice_id": "cjVigY5qzO86Huf0OWal",
+      "prompt": "[gently] You don't have to explain yourself to them right now."
+    },
+    {
+      "file": "o25_slenderman.mp3",
+      "speaker": "Slenderman",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "prompt": "[somber] I understand why they are afraid."
+    },
+    {
+      "file": "o26_eli.mp3",
+      "speaker": "Eli",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "prompt": "[sadly] Still. You shouldn't have to walk alone."
+    },
+    {
+      "file": "o28_ruth.mp3",
+      "speaker": "Ruth",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX",
+      "prompt": "[softly] You're back."
+    },
+    {
+      "file": "o29_slenderman.mp3",
+      "speaker": "Slenderman",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "prompt": "[quietly] Yes, ma'am."
+    },
+    {
+      "file": "o30_ruth.mp3",
+      "speaker": "Ruth",
+      "voice_id": "XrExE9yKIg1WjnnlVkGX",
+      "prompt": "[gently] All right. Come in. You're home from court now."
+    },
+    {
+      "file": "o34_eli.mp3",
+      "speaker": "Eli",
+      "voice_id": "bIHbv24MWmeRgasZH58o",
+      "prompt": "[softly] There's room here."
+    },
+    {
+      "file": "o35_slenderman.mp3",
+      "speaker": "Slenderman",
+      "voice_id": "nPczCjzI2devNBz1zQrb",
+      "prompt": "[softly] Then I had better get to work."
+    }
+  ],
+  "effects": [
+    {
+      "name": "record",
+      "prompt": "An official turns one sheet of thick paper and writes a few firm strokes with a scratchy nib pen at a wooden desk. Dry close foley, single sound, silence at the end.",
+      "model_id": "eleven_text_to_sound_v2",
+      "takes": [
+        "mWJjKHo2opM3lwnzotLP",
+        "5Ofc9xsjhlJxvB1AAJaS",
+        "gvEwdp3Snn4iTot5V9mA",
+        "6qTuLsAkWBkOJZyx98zF"
+      ]
+    },
+    {
+      "name": "crowd",
+      "prompt": "Exterior angry murmuring crowd of townsfolk. Overlapping distant disapproving voices, unintelligible, a few sharp raised voices, no intelligible words, no chant, soft cold breeze. Natural location ambience. No music.",
+      "model_id": "eleven_text_to_sound_v2",
+      "takes": [
+        "iDiurUrvdCDK0xm9Eec8",
+        "e4KcKxFiOan2qTvO25Wk",
+        "N6UMPvUQ5zNlaFcJAoIP",
+        "9hzdZMKmtPHhpCA8jdEQ"
+      ]
+    },
+    {
+      "name": "bakery",
+      "prompt": "Small quiet old bakery at dusk. A wood fire crackles gently inside a stone oven, a creak of the board, slow soft rhythmic thumps of dough kneaded on a wooden bench. Close intimate room ambience, no voices, no music.",
+      "model_id": "eleven_text_to_sound_v2",
+      "takes": [
+        "Ywc42cbacvmBGb3njIEn",
+        "uQusVMbpDO0lboxhOl7l",
+        "GFFZt9k08ayCBQ3Cmnw8",
+        "zrNCuc5de7IXvrFFU5k2"
+      ]
+    }
+  ],
+  "alignment_notes": "Seconds from song start. The signed phrase_pickup is vocal_in minus the nearest beat. Negative values lead the beat. The sung pronoun at T01.C sounds ambiguous. Captions follow the screenplay. Short instrumental links run from vocal_out until the next phrase. The final string run overlaps the last vowel.",
+  "stage": "res://scripts/gameplay/truth/timeline.gd",
+  "camera": "res://scripts/gameplay/truth/camera.gd",
+  "alignment": [
+    {
+      "phrase_id": "IN00",
+      "start": 0,
+      "end": 5.245,
+      "first_target": 2.195,
+      "visual_cue_ids": [
+        "oath"
+      ],
+      "dynamic_state": [
+        "W0"
+      ],
+      "beat_markers": [
+        0.0,
+        0.715,
+        1.43,
+        2.18,
+        2.935,
+        3.675,
+        4.41,
+        5.155
+      ],
+      "attack_markers": [
+        1.245,
+        2.935,
+        3.68,
+        4.41
+      ]
+    },
+    {
+      "phrase_id": "T01.A",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "I swear to tell the truth.",
+      "vocal_in": 5.245,
+      "vocal_out": 10.755,
+      "phrase_pickup": 0.09,
+      "word_attacks": [
+        5.245,
+        5.635,
+        7.795,
+        8.055,
+        8.535,
+        8.83
+      ],
+      "beat_markers": [
+        5.9,
+        6.66,
+        7.42,
+        8.18,
+        8.935,
+        9.695,
+        10.455
+      ],
+      "attack_markers": [
+        5.245,
+        5.635,
+        8.055,
+        8.83,
+        9.35,
+        10.455
+      ],
+      "dynamic_state": [
+        "W0"
+      ],
+      "visual_cue_ids": [
+        "oath"
+      ],
+      "cut_times": [
+        5.245
+      ]
+    },
+    {
+      "phrase_id": "T01.B",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "I know this man well.",
+      "vocal_in": 11.215,
+      "vocal_out": 16.705,
+      "phrase_pickup": -0.005,
+      "word_attacks": [
+        11.215,
+        11.965,
+        14.285,
+        14.575,
+        14.935
+      ],
+      "beat_markers": [
+        11.22,
+        11.99,
+        12.76,
+        13.525,
+        14.295,
+        15.035,
+        15.77,
+        16.51
+      ],
+      "attack_markers": [
+        11.215,
+        11.965,
+        14.29,
+        14.935
+      ],
+      "dynamic_state": [
+        "W0"
+      ],
+      "visual_cue_ids": [
+        "witness",
+        "slender",
+        "nod"
+      ],
+      "cut_times": [
+        11.215,
+        14.286,
+        15.998
+      ]
+    },
+    {
+      "phrase_id": "T01.C",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "He took her life.",
+      "vocal_in": 17.12,
+      "vocal_out": 21.965,
+      "phrase_pickup": -0.13,
+      "word_attacks": [
+        17.12,
+        17.885,
+        20.035,
+        20.84
+      ],
+      "beat_markers": [
+        17.25,
+        18.0,
+        18.75,
+        19.495,
+        20.245,
+        20.995,
+        21.745,
+        22.495
+      ],
+      "attack_markers": [
+        17.12,
+        17.885,
+        20.245,
+        20.84,
+        21.39,
+        21.95
+      ],
+      "dynamic_state": [
+        "W0",
+        "W1"
+      ],
+      "visual_cue_ids": [
+        "close"
+      ],
+      "cut_times": [
+        17.12
+      ]
+    },
+    {
+      "phrase_id": "T01.D",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "I lay in the dark and thought that I would die.",
+      "vocal_in": 22.595,
+      "vocal_out": 28.465,
+      "phrase_pickup": 0.1,
+      "word_attacks": [
+        22.595,
+        22.95,
+        23.31,
+        23.645,
+        23.9,
+        25.075,
+        25.47,
+        25.96,
+        26.275,
+        26.6,
+        26.96
+      ],
+      "beat_markers": [
+        23.23,
+        23.965,
+        24.72,
+        25.47,
+        26.22,
+        26.975,
+        27.73,
+        28.48
+      ],
+      "attack_markers": [
+        22.595,
+        22.95,
+        23.645,
+        24.725,
+        25.96,
+        26.96,
+        28.495
+      ],
+      "dynamic_state": [
+        "W0"
+      ],
+      "visual_cue_ids": [
+        "memory"
+      ],
+      "cut_times": [
+        22.595
+      ]
+    },
+    {
+      "phrase_id": "T02.A",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "She filled my days with joy.",
+      "vocal_in": 29.015,
+      "vocal_out": 34.65,
+      "phrase_pickup": -0.215,
+      "word_attacks": [
+        29.015,
+        29.67,
+        31.77,
+        32.17,
+        32.555,
+        32.92
+      ],
+      "beat_markers": [
+        29.23,
+        29.985,
+        30.73,
+        31.48,
+        32.225,
+        32.98,
+        33.74,
+        34.495
+      ],
+      "attack_markers": [
+        29.015,
+        29.67,
+        30.385,
+        31.66,
+        32.17,
+        32.92,
+        33.93,
+        34.485
+      ],
+      "dynamic_state": [
+        "W0"
+      ],
+      "visual_cue_ids": [
+        "memory"
+      ],
+      "cut_times": [
+        29.015
+      ]
+    },
+    {
+      "phrase_id": "T02.B",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "She would call my name.",
+      "vocal_in": 34.965,
+      "vocal_out": 40.665,
+      "phrase_pickup": -0.29,
+      "word_attacks": [
+        34.965,
+        35.685,
+        37.88,
+        38.305,
+        38.835
+      ],
+      "beat_markers": [
+        35.255,
+        36.01,
+        36.76,
+        37.505,
+        38.25,
+        39.0,
+        39.745,
+        40.495
+      ],
+      "attack_markers": [
+        34.965,
+        35.685,
+        37.885,
+        38.835
+      ],
+      "dynamic_state": [
+        "W0"
+      ],
+      "visual_cue_ids": [
+        "warm"
+      ],
+      "cut_times": [
+        34.965
+      ]
+    },
+    {
+      "phrase_id": "T02.C",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "We laughed so much.",
+      "vocal_in": 41.12,
+      "vocal_out": 46.125,
+      "phrase_pickup": -0.125,
+      "word_attacks": [
+        41.12,
+        41.72,
+        43.825,
+        44.985
+      ],
+      "beat_markers": [
+        41.245,
+        42.0,
+        42.75,
+        43.5,
+        44.25,
+        45.0,
+        45.755,
+        46.505
+      ],
+      "attack_markers": [
+        41.12,
+        41.72,
+        43.5,
+        44.985,
+        45.935
+      ],
+      "dynamic_state": [
+        "W0"
+      ],
+      "visual_cue_ids": [
+        "warm"
+      ],
+      "cut_times": [
+        41.12
+      ]
+    },
+    {
+      "phrase_id": "T02.D",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "I never knew what all those little things meant.",
+      "vocal_in": 46.79,
+      "vocal_out": 52.185,
+      "phrase_pickup": 0.285,
+      "word_attacks": [
+        46.79,
+        47.125,
+        47.855,
+        48.985,
+        49.385,
+        49.655,
+        50.125,
+        50.8,
+        51.04
+      ],
+      "beat_markers": [
+        47.25,
+        48.0,
+        48.75,
+        49.5,
+        50.25,
+        51.0,
+        51.75,
+        52.5,
+        53.245
+      ],
+      "attack_markers": [
+        46.79,
+        47.125,
+        48.985,
+        49.655,
+        50.515,
+        51.04,
+        51.945,
+        52.5
+      ],
+      "dynamic_state": [
+        "W0"
+      ],
+      "visual_cue_ids": [
+        "memory",
+        "witness",
+        "eli"
+      ],
+      "cut_times": [
+        46.79,
+        51.07,
+        52.321
+      ]
+    },
+    {
+      "phrase_id": "T03.A",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "I still go home each night.",
+      "vocal_in": 53.375,
+      "vocal_out": 58.655,
+      "phrase_pickup": 0.13,
+      "word_attacks": [
+        53.375,
+        53.685,
+        55.82,
+        56.275,
+        56.61,
+        56.905
+      ],
+      "beat_markers": [
+        54.0,
+        54.75,
+        55.5,
+        56.255,
+        57.01,
+        57.76,
+        58.51,
+        59.26
+      ],
+      "attack_markers": [
+        53.375,
+        53.685,
+        54.585,
+        56.09,
+        56.905,
+        58.565
+      ],
+      "dynamic_state": [
+        "W1"
+      ],
+      "visual_cue_ids": [
+        "memory"
+      ],
+      "cut_times": [
+        53.375
+      ]
+    },
+    {
+      "phrase_id": "T03.B",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "I call out her name.",
+      "vocal_in": 59.335,
+      "vocal_out": 64.595,
+      "phrase_pickup": 0.075,
+      "word_attacks": [
+        59.335,
+        59.715,
+        62.12,
+        62.545,
+        62.855
+      ],
+      "beat_markers": [
+        60.0,
+        60.735,
+        61.49,
+        62.245,
+        62.995,
+        63.75,
+        64.5
+      ],
+      "attack_markers": [
+        59.335,
+        59.715,
+        62.855,
+        64.33
+      ],
+      "dynamic_state": [
+        "W1"
+      ],
+      "visual_cue_ids": [
+        "wave",
+        "rows"
+      ],
+      "cut_times": [
+        59.335,
+        62.535
+      ]
+    },
+    {
+      "phrase_id": "T03.C",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "No voice calls back.",
+      "vocal_in": 65.05,
+      "vocal_out": 69.63,
+      "phrase_pickup": -0.2,
+      "word_attacks": [
+        65.05,
+        65.9,
+        68.16,
+        68.79
+      ],
+      "beat_markers": [
+        65.25,
+        66.0,
+        66.755,
+        67.505,
+        68.255,
+        69.01,
+        69.76
+      ],
+      "attack_markers": [
+        65.05,
+        65.9,
+        66.39,
+        68.125,
+        68.79
+      ],
+      "dynamic_state": [
+        "W1"
+      ],
+      "visual_cue_ids": [
+        "memory"
+      ],
+      "cut_times": [
+        65.05
+      ]
+    },
+    {
+      "phrase_id": "T03.D",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "I sit in the room where she would laugh with me.",
+      "vocal_in": 70.045,
+      "vocal_out": 76.75,
+      "phrase_pickup": 0.285,
+      "word_attacks": [
+        70.045,
+        70.25,
+        70.83,
+        71.305,
+        71.64,
+        72.75,
+        73.285,
+        73.65,
+        73.925,
+        74.4,
+        74.825
+      ],
+      "beat_markers": [
+        70.515,
+        71.265,
+        72.02,
+        72.765,
+        73.51,
+        74.26,
+        75.005,
+        75.765,
+        76.525
+      ],
+      "attack_markers": [
+        70.045,
+        70.25,
+        71.305,
+        72.38,
+        72.945,
+        73.65,
+        74.825,
+        75.385,
+        76.525
+      ],
+      "dynamic_state": [
+        "W1",
+        "W2"
+      ],
+      "visual_cue_ids": [
+        "witness",
+        "eli"
+      ],
+      "cut_times": [
+        70.045,
+        75.579
+      ]
+    },
+    {
+      "phrase_id": "T04.A",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "He gets to live his life.",
+      "vocal_in": 77.14,
+      "vocal_out": 82.225,
+      "phrase_pickup": -0.13,
+      "word_attacks": [
+        77.14,
+        77.79,
+        79.78,
+        80.155,
+        80.43,
+        80.84
+      ],
+      "beat_markers": [
+        77.27,
+        78.015,
+        78.78,
+        79.545,
+        80.285,
+        81.03,
+        81.775,
+        82.515
+      ],
+      "attack_markers": [
+        77.14,
+        77.79,
+        79.545,
+        80.84,
+        82.515
+      ],
+      "dynamic_state": [
+        "W2"
+      ],
+      "visual_cue_ids": [
+        "track",
+        "slender",
+        "nod"
+      ],
+      "cut_times": [
+        77.14,
+        79.38,
+        81.384
+      ]
+    },
+    {
+      "phrase_id": "T04.B",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "She will not come home.",
+      "vocal_in": 83.035,
+      "vocal_out": 88.73,
+      "phrase_pickup": -0.235,
+      "word_attacks": [
+        83.035,
+        83.855,
+        85.885,
+        86.42,
+        86.82
+      ],
+      "beat_markers": [
+        83.27,
+        84.03,
+        84.785,
+        85.54,
+        86.28,
+        87.02,
+        87.76,
+        88.5
+      ],
+      "attack_markers": [
+        83.035,
+        83.855,
+        85.095,
+        85.875,
+        86.82,
+        87.365,
+        88.09
+      ],
+      "dynamic_state": [
+        "W2",
+        "W3"
+      ],
+      "visual_cue_ids": [
+        "wave",
+        "bench",
+        "rows",
+        "officer"
+      ],
+      "cut_times": [
+        83.035,
+        85.22,
+        86.798,
+        88.073
+      ]
+    },
+    {
+      "phrase_id": "T04.C",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "Where is her voice?",
+      "vocal_in": 89.105,
+      "vocal_out": 94.105,
+      "phrase_pickup": -0.145,
+      "word_attacks": [
+        89.105,
+        91.81,
+        92.175,
+        92.93
+      ],
+      "beat_markers": [
+        89.25,
+        90.0,
+        90.75,
+        91.5,
+        92.25,
+        93.0,
+        93.74,
+        94.475
+      ],
+      "attack_markers": [
+        89.105,
+        89.59,
+        90.36,
+        91.09,
+        91.81,
+        92.93
+      ],
+      "dynamic_state": [
+        "W3",
+        "W4"
+      ],
+      "visual_cue_ids": [
+        "fold",
+        "sweep"
+      ],
+      "cut_times": [
+        89.105,
+        90.132
+      ]
+    },
+    {
+      "phrase_id": "T04.D",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "I'd give all I have for one more day with her!",
+      "vocal_in": 94.51,
+      "vocal_out": 100.385,
+      "phrase_pickup": 0.035,
+      "word_attacks": [
+        94.51,
+        94.765,
+        95.245,
+        95.56,
+        95.935,
+        96.945,
+        97.47,
+        97.82,
+        98.165,
+        98.535,
+        98.93
+      ],
+      "beat_markers": [
+        95.23,
+        95.98,
+        96.73,
+        97.485,
+        98.235,
+        98.985,
+        99.735,
+        100.485
+      ],
+      "attack_markers": [
+        94.51,
+        94.765,
+        95.56,
+        96.39,
+        96.93,
+        97.82,
+        98.435,
+        98.93,
+        99.555,
+        100.485
+      ],
+      "dynamic_state": [
+        "W4"
+      ],
+      "visual_cue_ids": [
+        "hero",
+        "eli",
+        "nod",
+        "officer",
+        "hero"
+      ],
+      "cut_times": [
+        94.51,
+        95.713,
+        96.783,
+        97.919,
+        99.056
+      ]
+    },
+    {
+      "phrase_id": "T05.A",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "And yet I took an oath.",
+      "vocal_in": 101.195,
+      "vocal_out": 106.085,
+      "phrase_pickup": -0.035,
+      "word_attacks": [
+        101.195,
+        101.875,
+        103.81,
+        104.09,
+        104.62,
+        104.91
+      ],
+      "beat_markers": [
+        101.23,
+        101.98,
+        102.725,
+        103.47,
+        104.22,
+        104.965,
+        105.71,
+        106.46
+      ],
+      "attack_markers": [
+        101.195,
+        101.875,
+        102.36,
+        103.09,
+        103.86,
+        104.91,
+        105.895,
+        106.46
+      ],
+      "dynamic_state": [
+        "W5"
+      ],
+      "visual_cue_ids": [
+        "restore"
+      ],
+      "cut_times": [
+        101.195
+      ]
+    },
+    {
+      "phrase_id": "T05.B",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "I know what is right.",
+      "vocal_in": 107.135,
+      "vocal_out": 112.705,
+      "phrase_pickup": -0.08,
+      "word_attacks": [
+        107.135,
+        107.815,
+        110.015,
+        110.385,
+        110.775
+      ],
+      "beat_markers": [
+        107.215,
+        107.97,
+        108.72,
+        109.475,
+        110.23,
+        110.98,
+        111.73,
+        112.485,
+        113.23
+      ],
+      "attack_markers": [
+        107.135,
+        107.815,
+        108.535,
+        109.09,
+        110.225,
+        110.775,
+        111.35,
+        112.49
+      ],
+      "dynamic_state": [
+        "W5",
+        "W0"
+      ],
+      "visual_cue_ids": [
+        "wide",
+        "bench",
+        "nod"
+      ],
+      "cut_times": [
+        107.135,
+        109.105,
+        111.505
+      ]
+    },
+    {
+      "phrase_id": "T05.C",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "A lie is wrong.",
+      "vocal_in": 113.29,
+      "vocal_out": 117.985,
+      "phrase_pickup": 0.06,
+      "word_attacks": [
+        113.29,
+        113.805,
+        115.815,
+        116.815
+      ],
+      "beat_markers": [
+        113.98,
+        114.725,
+        115.47,
+        116.22,
+        116.97,
+        117.725,
+        118.475
+      ],
+      "attack_markers": [
+        113.29,
+        113.805,
+        114.54,
+        115.47,
+        116.22,
+        116.815,
+        117.355,
+        118.08
+      ],
+      "dynamic_state": [
+        "W0"
+      ],
+      "visual_cue_ids": [
+        "close"
+      ],
+      "cut_times": [
+        113.29
+      ]
+    },
+    {
+      "phrase_id": "T05.D",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "Grief does not give me the right to tell a lie.",
+      "vocal_in": 118.655,
+      "vocal_out": 124.01,
+      "phrase_pickup": 0.18,
+      "word_attacks": [
+        118.655,
+        119.18,
+        119.46,
+        119.74,
+        120.3,
+        121.025,
+        121.45,
+        121.835,
+        122.165,
+        122.58,
+        122.995
+      ],
+      "beat_markers": [
+        119.225,
+        119.975,
+        120.725,
+        121.475,
+        122.23,
+        122.98,
+        123.73,
+        124.485
+      ],
+      "attack_markers": [
+        118.655,
+        119.18,
+        119.74,
+        120.54,
+        121.1,
+        121.835,
+        122.995,
+        124.19
+      ],
+      "dynamic_state": [
+        "W0"
+      ],
+      "visual_cue_ids": [
+        "witness",
+        "slender"
+      ],
+      "cut_times": [
+        118.655,
+        124.008
+      ]
+    },
+    {
+      "phrase_id": "T06.A",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "You blame the wrong man here!",
+      "vocal_in": 125.105,
+      "vocal_out": 129.92,
+      "phrase_pickup": -0.135,
+      "word_attacks": [
+        125.105,
+        125.795,
+        127.765,
+        128.04,
+        128.55,
+        128.865
+      ],
+      "beat_markers": [
+        125.24,
+        125.99,
+        126.74,
+        127.495,
+        128.25,
+        129.0,
+        129.75,
+        130.505
+      ],
+      "attack_markers": [
+        125.105,
+        125.795,
+        128.195,
+        128.865,
+        129.935,
+        130.65
+      ],
+      "dynamic_state": [
+        "W1",
+        "W2"
+      ],
+      "visual_cue_ids": [
+        "track",
+        "sweep",
+        "nod"
+      ],
+      "cut_times": [
+        125.105,
+        126.493,
+        129.692
+      ]
+    },
+    {
+      "phrase_id": "T06.B",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "He led no attack!",
+      "vocal_in": 131.14,
+      "vocal_out": 135.355,
+      "phrase_pickup": -0.105,
+      "word_attacks": [
+        131.14,
+        131.945,
+        134.055,
+        134.6
+      ],
+      "beat_markers": [
+        131.245,
+        131.985,
+        132.725,
+        133.465,
+        134.215,
+        134.965,
+        135.715,
+        136.465
+      ],
+      "attack_markers": [
+        131.14,
+        131.945,
+        132.75,
+        133.835,
+        134.6,
+        135.185,
+        135.715,
+        136.465
+      ],
+      "dynamic_state": [
+        "W2"
+      ],
+      "visual_cue_ids": [
+        "slender",
+        "eli",
+        "wave"
+      ],
+      "cut_times": [
+        131.14,
+        133.66,
+        135.52
+      ]
+    },
+    {
+      "phrase_id": "T06.C",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "I know who did!",
+      "vocal_in": 137.14,
+      "vocal_out": 141.525,
+      "phrase_pickup": -0.08,
+      "word_attacks": [
+        137.14,
+        137.815,
+        140.055,
+        140.915
+      ],
+      "beat_markers": [
+        137.22,
+        137.97,
+        138.725,
+        139.48,
+        140.225,
+        140.97,
+        141.71
+      ],
+      "attack_markers": [
+        137.14,
+        137.815,
+        138.73,
+        139.48,
+        140.22,
+        140.915,
+        141.54
+      ],
+      "dynamic_state": [
+        "W2",
+        "W3"
+      ],
+      "visual_cue_ids": [
+        "witness"
+      ],
+      "cut_times": [
+        137.14
+      ]
+    },
+    {
+      "phrase_id": "T06.D",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "Freddy Fazbear led the beasts that struck the town!",
+      "vocal_in": 142.015,
+      "vocal_out": 148.035,
+      "phrase_pickup": 0.305,
+      "word_attacks": [
+        142.015,
+        143.4,
+        144.525,
+        145.005,
+        145.325,
+        145.84,
+        146.08,
+        146.695,
+        147.015
+      ],
+      "beat_markers": [
+        142.455,
+        143.21,
+        143.965,
+        144.72,
+        145.475,
+        146.225,
+        146.975,
+        147.725,
+        148.475
+      ],
+      "attack_markers": [
+        142.015,
+        143.115,
+        143.6,
+        144.35,
+        145.005,
+        145.84,
+        146.405,
+        147.015,
+        147.72,
+        148.475
+      ],
+      "dynamic_state": [
+        "W3",
+        "W4"
+      ],
+      "visual_cue_ids": [
+        "fury",
+        "hero",
+        "rows"
+      ],
+      "cut_times": [
+        142.015,
+        145.354,
+        147.841
+      ]
+    },
+    {
+      "phrase_id": "T07.A",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "He found me by the shop.",
+      "vocal_in": 149.12,
+      "vocal_out": 153.87,
+      "phrase_pickup": -0.12,
+      "word_attacks": [
+        149.12,
+        149.865,
+        152.055,
+        152.245,
+        152.64,
+        152.925
+      ],
+      "beat_markers": [
+        149.24,
+        150.01,
+        150.775,
+        151.54,
+        152.29,
+        153.04,
+        153.79,
+        154.54
+      ],
+      "attack_markers": [
+        149.12,
+        149.865,
+        151.155,
+        152.295,
+        152.925,
+        153.41,
+        154.15
+      ],
+      "dynamic_state": [
+        "W4"
+      ],
+      "visual_cue_ids": [
+        "memory",
+        "fury"
+      ],
+      "cut_times": [
+        149.12,
+        153.44
+      ]
+    },
+    {
+      "phrase_id": "T07.B",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "He knew of my grief.",
+      "vocal_in": 155.205,
+      "vocal_out": 160.655,
+      "phrase_pickup": -0.085,
+      "word_attacks": [
+        155.205,
+        155.97,
+        158.045,
+        158.47,
+        158.79
+      ],
+      "beat_markers": [
+        155.29,
+        156.04,
+        156.785,
+        157.535,
+        158.265,
+        159.0,
+        159.73,
+        160.46
+      ],
+      "attack_markers": [
+        155.205,
+        155.97,
+        157.14,
+        158.79,
+        159.38,
+        160.125
+      ],
+      "dynamic_state": [
+        "W4"
+      ],
+      "visual_cue_ids": [
+        "memory"
+      ],
+      "cut_times": [
+        155.205
+      ]
+    },
+    {
+      "phrase_id": "T07.C",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "He shared his plan.",
+      "vocal_in": 161.205,
+      "vocal_out": 165.895,
+      "phrase_pickup": -0.03,
+      "word_attacks": [
+        161.205,
+        161.79,
+        164.18,
+        164.815
+      ],
+      "beat_markers": [
+        161.235,
+        162.01,
+        162.78,
+        163.555,
+        164.3,
+        165.04,
+        165.78,
+        166.525
+      ],
+      "attack_markers": [
+        161.205,
+        161.79,
+        162.435,
+        163.14,
+        164.115,
+        164.815,
+        165.415,
+        166.14
+      ],
+      "dynamic_state": [
+        "W4"
+      ],
+      "visual_cue_ids": [
+        "hero",
+        "fury"
+      ],
+      "cut_times": [
+        161.205,
+        164.904
+      ]
+    },
+    {
+      "phrase_id": "T07.D",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "He told me they would strike the town that same night.",
+      "vocal_in": 166.895,
+      "vocal_out": 172.245,
+      "phrase_pickup": -0.365,
+      "word_attacks": [
+        166.895,
+        167.19,
+        167.555,
+        168.015,
+        169.075,
+        169.385,
+        169.7,
+        169.87,
+        170.3,
+        170.715,
+        171.02
+      ],
+      "beat_markers": [
+        167.26,
+        168.0,
+        168.74,
+        169.475,
+        170.24,
+        171.01,
+        171.775,
+        172.545,
+        173.31
+      ],
+      "attack_markers": [
+        166.895,
+        167.19,
+        168.015,
+        168.655,
+        169.15,
+        169.87,
+        171.02,
+        172.145
+      ],
+      "dynamic_state": [
+        "W4",
+        "W5"
+      ],
+      "visual_cue_ids": [
+        "witness",
+        "officer",
+        "hero"
+      ],
+      "cut_times": [
+        166.895,
+        168.959,
+        170.314
+      ]
+    },
+    {
+      "phrase_id": "T08.A",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "He wanted me to lie.",
+      "vocal_in": 173.345,
+      "vocal_out": 178.075,
+      "phrase_pickup": 0.035,
+      "word_attacks": [
+        173.345,
+        174.085,
+        176.085,
+        176.615,
+        176.985
+      ],
+      "beat_markers": [
+        174.07,
+        174.835,
+        175.6,
+        176.35,
+        177.1,
+        177.85,
+        178.6,
+        179.35
+      ],
+      "attack_markers": [
+        173.345,
+        174.085,
+        175.845,
+        176.345,
+        176.985,
+        178.6
+      ],
+      "dynamic_state": [
+        "W5",
+        "W0"
+      ],
+      "visual_cue_ids": [
+        "restore",
+        "judge"
+      ],
+      "cut_times": [
+        173.345,
+        177.395
+      ]
+    },
+    {
+      "phrase_id": "T08.B",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "He gave me my part.",
+      "vocal_in": 179.39,
+      "vocal_out": 184.025,
+      "phrase_pickup": 0.04,
+      "word_attacks": [
+        179.39,
+        180.025,
+        182.08,
+        182.6,
+        183.03
+      ],
+      "beat_markers": [
+        180.105,
+        180.86,
+        181.61,
+        182.355,
+        183.105,
+        183.85,
+        184.595
+      ],
+      "attack_markers": [
+        179.39,
+        180.025,
+        181.61,
+        182.355,
+        183.03,
+        184.005,
+        184.595
+      ],
+      "dynamic_state": [
+        "W0"
+      ],
+      "visual_cue_ids": [
+        "memory",
+        "fury"
+      ],
+      "cut_times": [
+        179.39,
+        183.019
+      ]
+    },
+    {
+      "phrase_id": "T08.C",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "I knew the plan.",
+      "vocal_in": 185.34,
+      "vocal_out": 189.805,
+      "phrase_pickup": -0.005,
+      "word_attacks": [
+        185.34,
+        186.035,
+        188.05,
+        189.025
+      ],
+      "beat_markers": [
+        185.345,
+        186.1,
+        186.85,
+        187.605,
+        188.355,
+        189.11,
+        189.87
+      ],
+      "attack_markers": [
+        185.34,
+        186.035,
+        189.025
+      ],
+      "dynamic_state": [
+        "W0"
+      ],
+      "visual_cue_ids": [
+        "close"
+      ],
+      "cut_times": [
+        185.34
+      ]
+    },
+    {
+      "phrase_id": "T08.D",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "He'd have me claim Slenderman had led the raid.",
+      "vocal_in": 190.565,
+      "vocal_out": 196.01,
+      "phrase_pickup": -0.05,
+      "word_attacks": [
+        190.565,
+        190.875,
+        191.21,
+        191.555,
+        191.865,
+        193.985,
+        194.29,
+        194.785,
+        195.065
+      ],
+      "beat_markers": [
+        190.615,
+        191.36,
+        192.1,
+        192.86,
+        193.625,
+        194.395,
+        195.17,
+        195.925,
+        196.68
+      ],
+      "attack_markers": [
+        190.565,
+        190.875,
+        191.555,
+        192.1,
+        192.865,
+        193.985,
+        195.065,
+        195.55,
+        196.285
+      ],
+      "dynamic_state": [
+        "W0",
+        "W3"
+      ],
+      "visual_cue_ids": [
+        "wave",
+        "slender",
+        "alibi",
+        "hero"
+      ],
+      "cut_times": [
+        190.565,
+        193.668,
+        194.814,
+        196.298
+      ]
+    },
+    {
+      "phrase_id": "T09.A",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "He knew just what I felt.",
+      "vocal_in": 197.31,
+      "vocal_out": 201.88,
+      "phrase_pickup": -0.125,
+      "word_attacks": [
+        197.31,
+        198.2,
+        200.05,
+        200.48,
+        200.87,
+        201.32
+      ],
+      "beat_markers": [
+        197.435,
+        198.21,
+        198.99,
+        199.765,
+        200.54,
+        201.31,
+        202.08,
+        202.855
+      ],
+      "attack_markers": [
+        197.31,
+        198.2,
+        200.54,
+        201.32,
+        202.13,
+        202.845
+      ],
+      "dynamic_state": [
+        "W4"
+      ],
+      "visual_cue_ids": [
+        "close"
+      ],
+      "cut_times": [
+        197.31
+      ]
+    },
+    {
+      "phrase_id": "T09.B",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "My grief served his plan.",
+      "vocal_in": 203.39,
+      "vocal_out": 208.095,
+      "phrase_pickup": -0.235,
+      "word_attacks": [
+        203.39,
+        204.16,
+        206.305,
+        207.08,
+        207.4
+      ],
+      "beat_markers": [
+        203.625,
+        204.4,
+        205.175,
+        205.95,
+        206.725,
+        207.5,
+        208.27,
+        209.045
+      ],
+      "attack_markers": [
+        203.39,
+        204.16,
+        206.325,
+        207.4,
+        207.895,
+        208.455,
+        209.055
+      ],
+      "dynamic_state": [
+        "W4"
+      ],
+      "visual_cue_ids": [
+        "fury",
+        "predator"
+      ],
+      "cut_times": [
+        203.39,
+        205.87
+      ]
+    },
+    {
+      "phrase_id": "T09.C",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "He faked remorse.",
+      "vocal_in": 209.75,
+      "vocal_out": 214.215,
+      "phrase_pickup": -0.07,
+      "word_attacks": [
+        209.75,
+        210.56,
+        212.695
+      ],
+      "beat_markers": [
+        209.82,
+        210.645,
+        211.47,
+        212.295,
+        213.12,
+        213.835,
+        214.55
+      ],
+      "attack_markers": [
+        209.75,
+        210.56,
+        212.695,
+        213.645,
+        214.155
+      ],
+      "dynamic_state": [
+        "W4"
+      ],
+      "visual_cue_ids": [
+        "fury",
+        "fury"
+      ],
+      "cut_times": [
+        209.75,
+        211.943
+      ]
+    },
+    {
+      "phrase_id": "T09.D",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "He called this man's new life a ruse to fool you.",
+      "vocal_in": 214.735,
+      "vocal_out": 221.58,
+      "phrase_pickup": 0.185,
+      "word_attacks": [
+        214.735,
+        215.11,
+        215.48,
+        215.905,
+        216.27,
+        216.565,
+        217.765,
+        218.195,
+        218.575,
+        219.01,
+        219.49
+      ],
+      "beat_markers": [
+        215.27,
+        215.985,
+        216.7,
+        217.475,
+        218.25,
+        219.03,
+        219.805,
+        220.62,
+        221.44,
+        222.275
+      ],
+      "attack_markers": [
+        214.735,
+        215.11,
+        215.905,
+        216.7,
+        217.455,
+        218.195,
+        219.49,
+        220.635,
+        221.445
+      ],
+      "dynamic_state": [
+        "W4"
+      ],
+      "visual_cue_ids": [
+        "track",
+        "slender",
+        "rows",
+        "hero"
+      ],
+      "cut_times": [
+        214.735,
+        218.086,
+        219.532,
+        220.979
+      ]
+    },
+    {
+      "phrase_id": "T10.A",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "I said that I would lie.",
+      "vocal_in": 222.35,
+      "vocal_out": 227.91,
+      "phrase_pickup": 0.075,
+      "word_attacks": [
+        222.35,
+        223.11,
+        225.36,
+        225.745,
+        226.115,
+        226.475
+      ],
+      "beat_markers": [
+        223.11,
+        223.88,
+        224.655,
+        225.43,
+        226.21,
+        226.99,
+        227.765,
+        228.54
+      ],
+      "attack_markers": [
+        222.35,
+        223.11,
+        224.655,
+        226.475,
+        227.18,
+        227.765
+      ],
+      "dynamic_state": [
+        "W4"
+      ],
+      "visual_cue_ids": [
+        "witness",
+        "predator"
+      ],
+      "cut_times": [
+        222.35,
+        226.552
+      ]
+    },
+    {
+      "phrase_id": "T10.B",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "I came here to lie.",
+      "vocal_in": 228.915,
+      "vocal_out": 234.385,
+      "phrase_pickup": 0.375,
+      "word_attacks": [
+        228.915,
+        229.6,
+        231.83,
+        232.34,
+        232.825
+      ],
+      "beat_markers": [
+        229.31,
+        230.095,
+        230.88,
+        231.655,
+        232.43,
+        233.21,
+        233.99,
+        234.78
+      ],
+      "attack_markers": [
+        228.915,
+        229.6,
+        230.88,
+        231.675,
+        232.825,
+        234.405
+      ],
+      "dynamic_state": [
+        "W4"
+      ],
+      "visual_cue_ids": [
+        "hero",
+        "eli"
+      ],
+      "cut_times": [
+        228.915,
+        232.358
+      ]
+    },
+    {
+      "phrase_id": "T10.C",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "I choose the truth!",
+      "vocal_in": 235.175,
+      "vocal_out": 239.94,
+      "phrase_pickup": -0.395,
+      "word_attacks": [
+        235.175,
+        235.8,
+        238.365,
+        239.005
+      ],
+      "beat_markers": [
+        235.57,
+        236.36,
+        237.15,
+        237.96,
+        238.765,
+        239.58,
+        240.4
+      ],
+      "attack_markers": [
+        235.175,
+        235.8,
+        236.405,
+        237.57,
+        238.405,
+        239.005,
+        239.79
+      ],
+      "dynamic_state": [
+        "W4"
+      ],
+      "visual_cue_ids": [
+        "hero",
+        "predator",
+        "hero"
+      ],
+      "cut_times": [
+        235.175,
+        236.911,
+        238.255
+      ]
+    },
+    {
+      "phrase_id": "T10.D",
+      "occurrence": 1,
+      "singer": "Accuser",
+      "actual_words": "Judge him for his sins, not for what Freddy did!",
+      "vocal_in": 240.775,
+      "vocal_out": 247.94,
+      "phrase_pickup": 0.375,
+      "word_attacks": [
+        240.775,
+        241.175,
+        241.64,
+        242.085,
+        242.38,
+        243.79,
+        244.285,
+        244.99,
+        245.29,
+        246.675
+      ],
+      "beat_markers": [
+        241.28,
+        242.155,
+        242.97,
+        243.79,
+        244.54,
+        245.29,
+        245.98,
+        246.675,
+        247.465
+      ],
+      "attack_markers": [
+        240.775,
+        241.175,
+        242.085,
+        243.355,
+        244.285,
+        246.675,
+        247.17
+      ],
+      "dynamic_state": [
+        "W4"
+      ],
+      "visual_cue_ids": [
+        "final"
+      ],
+      "cut_times": [
+        240.775
+      ]
+    },
+    {
+      "phrase_id": "TAIL",
+      "start": 247.865,
+      "end": 258.4,
+      "final_chord": 253.245,
+      "visual_cue_ids": [
+        "final"
+      ],
+      "dynamic_state": [
+        "W4",
+        "W5",
+        "W0"
+      ],
+      "beat_markers": [
+        248.255,
+        249.015,
+        249.775,
+        250.59,
+        251.41,
+        252.245,
+        253.245
+      ],
+      "attack_markers": [
+        247.865,
+        248.455,
+        249.015,
+        249.775,
+        250.405,
+        250.99,
+        251.635,
+        252.245,
+        252.72,
+        253.245
+      ]
+    }
+  ]
+}

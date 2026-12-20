@@ -15,11 +15,11 @@ var props: Dictionary[String, Node3D] = {}
 var _time := -INF
 
 
-func _init() -> void:
+func _init(moving_set := false) -> void:
 	add_child(room)
 	add_child(bench)
 	add_child(dressing)
-	room.furnish(bench, dressing)
+	room.furnish(bench, dressing, moving_set)
 	add_child(camera)
 	camera.environment = Environment.new()
 	camera.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR

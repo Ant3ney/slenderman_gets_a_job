@@ -60,6 +60,8 @@ const COURTROOM_DESCRIPTIONS: Dictionary[RhythmDifficulty.Level, String] = {
 }
 
 var courtroom := false
+var truth := false
+var ruth := false
 var shift_title := "Eli’s First Day"
 var offer_rehearsal := false
 var duet := false
@@ -100,6 +102,10 @@ func _add_rehearsal(choices: Array[Control], heading: Label) -> void:
 		movements = ["Arrival", "Clearing town", "The officer", "Dawn"]
 	if courtroom:
 		movements = ["Opening", "Commander", "Reprise", "Bakers", "Confession"]
+	if truth:
+		movements = ["Oath", "Memories", "Grief", "Revelation", "The plan", "Truth"]
+	if ruth:
+		movements = ["Opening", "The broom", "Eli", "The bench", "Ensemble", "Finale", "Applause"]
 	const SPEEDS := [1.0, 0.75, 0.9]
 	var toggle := BakeryUI.button("Practice")
 	var section := BakeryUI.button(movements[0])
